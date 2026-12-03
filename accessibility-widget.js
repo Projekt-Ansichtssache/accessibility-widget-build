@@ -4690,7 +4690,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   function setupControls(ctx, hooks) {
     const { shadow } = ctx;
     const searchInput = shadow.querySelector("#settings-search");
-    const searchEmpty = shadow.querySelector("#settings-search-empty");
+    const searchEmpty = shadow.querySelector(
+      "#settings-search-empty"
+    );
     const tabButtons = Array.from(
       shadow.querySelectorAll("button.tab")
     );
@@ -4767,9 +4769,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           (button) => button.getAttribute("aria-controls") === panel.id
         );
         const tabMatches = tabButton ? `${tabButton.textContent ?? ""}`.toLocaleLowerCase().includes(query) : false;
-        const hasMatch = tabMatches || Array.from(panel.querySelectorAll(searchableSelector)).some(
-          (candidate) => matches.has(candidate)
-        );
+        const hasMatch = tabMatches || Array.from(
+          panel.querySelectorAll(searchableSelector)
+        ).some((candidate) => matches.has(candidate));
         panel.hidden = !hasMatch;
         panel.classList.toggle("hidden", !hasMatch);
         if (hasMatch && !firstMatchingPanel) firstMatchingPanel = panel;
