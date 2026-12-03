@@ -2039,7 +2039,6 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   var FONT_STYLESHEET_ID, GOOGLE_FONTS, OPEN_DYSLEXIC_FACES, fontElement;
   var init_fonts = __esm({
     "src/styles/fonts.ts"() {
-      "use strict";
       FONT_STYLESHEET_ID = "a11y-reading-fonts";
       GOOGLE_FONTS = {
         atkinson: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
