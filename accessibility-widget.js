@@ -274,7 +274,9 @@
         visualHighlightHeadings: "Überschriften für Sehbehinderung hervorheben",
         visualLimitLines: "Lange Textzeilen für Sehbehinderung begrenzen",
         visualGrayscale: "Graustufen für Sehbehinderung aktivieren",
-        readingTimeApprox: "ca. {minutes} Min."
+        readingTimeApprox: "ca. {minutes} Min.",
+        searchSettings: "Einstellungen suchen",
+        noSettingsFound: "Keine passenden Einstellungen gefunden"
       };
     }
   });
@@ -455,7 +457,9 @@
         visualHighlightHeadings: "Highlight headings for visual impairment",
         visualLimitLines: "Limit long text lines for visual impairment",
         visualGrayscale: "Enable grayscale for visual impairment",
-        readingTimeApprox: "approx. {minutes} min"
+        readingTimeApprox: "approx. {minutes} min",
+        searchSettings: "Search settings",
+        noSettingsFound: "No matching settings found"
       };
     }
   });
@@ -636,7 +640,9 @@
         visualHighlightHeadings: "Resaltar encabezados por discapacidad visual",
         visualLimitLines: "Limitar líneas largas por discapacidad visual",
         visualGrayscale: "Activar escala de grises por discapacidad visual",
-        readingTimeApprox: "aprox. {minutes} min"
+        readingTimeApprox: "aprox. {minutes} min",
+        searchSettings: "Buscar ajustes",
+        noSettingsFound: "No se encontraron ajustes"
       };
     }
   });
@@ -817,7 +823,9 @@
         visualHighlightHeadings: "Surligner les titres pour déficience visuelle",
         visualLimitLines: "Limiter les longues lignes pour déficience visuelle",
         visualGrayscale: "Activer les niveaux de gris pour déficience visuelle",
-        readingTimeApprox: "env. {minutes} min"
+        readingTimeApprox: "env. {minutes} min",
+        searchSettings: "Rechercher dans les paramètres",
+        noSettingsFound: "Aucun paramètre correspondant"
       };
     }
   });
@@ -998,7 +1006,9 @@
         visualHighlightHeadings: "Koppen voor visuele beperking markeren",
         visualLimitLines: "Lange regels voor visuele beperking beperken",
         visualGrayscale: "Grijstinten voor visuele beperking inschakelen",
-        readingTimeApprox: "ca. {minutes} min"
+        readingTimeApprox: "ca. {minutes} min",
+        searchSettings: "Instellingen zoeken",
+        noSettingsFound: "Geen overeenkomende instellingen gevonden"
       };
     }
   });
@@ -1192,7 +1202,7 @@
           constrainLineWidth: true
         },
         adhs: {
-          focusMode: false,
+          focusMode: true,
           readingRuler: false,
           reduceDistractions: true,
           hideDistractions: false,
@@ -2304,7 +2314,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       attributeBindings = [
         ["data-i18n-label", "aria-label"],
         ["data-i18n-title", "title"],
-        ["data-i18n-valuetext", "aria-valuetext"]
+        ["data-i18n-valuetext", "aria-valuetext"],
+        ["data-i18n-placeholder", "placeholder"]
       ];
     }
   });
@@ -3509,6 +3520,46 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         flex: 1;
       }
 
+      /* ── Settings Search ────────────────────────────────────── */
+      .settings-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        margin: 14px 0 12px;
+        padding: 0 11px;
+        border: 2px solid #d6dae1;
+        border-radius: 10px;
+        background: #fff;
+        color: #667085;
+      }
+      .settings-search:focus-within {
+        border-color: #005fcc;
+        outline: 3px solid rgba(0, 95, 204, 0.18);
+      }
+      .settings-search input {
+        min-width: 0;
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #1a1a2e;
+        font: inherit;
+        font-size: 16px;
+      }
+      .settings-search input::placeholder {
+        color: #667085;
+        opacity: 1;
+      }
+      .settings-search-empty {
+        margin: 8px 0 14px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #f2f4f7;
+        color: #475467;
+        text-align: center;
+      }
+
       /* ── Tabs ───────────────────────────────────────────────── */
       .tabs {
         display: flex;
@@ -4330,6 +4381,15 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       ]
     })}
 
+            <div class="settings-search">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="m14.5 14.5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input id="settings-search" type="search" data-i18n-placeholder="searchSettings" placeholder="${t2("searchSettings")}" data-i18n-label="searchSettings" aria-label="${t2("searchSettings")}" autocomplete="off">
+            </div>
+            <p id="settings-search-empty" class="settings-search-empty" hidden data-i18n="noSettingsFound">${t2("noSettingsFound")}</p>
+
             <nav class="tabs" role="tablist" data-i18n-label="settingsCategories" aria-label="${t2("settingsCategories")}">
               <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-profiles" id="btn-profiles" data-i18n="profiles">${t2("profiles")}</button>
               <button class="tab" role="tab" aria-selected="false" aria-controls="tab-display" id="btn-display" tabindex="-1" data-i18n="display">${t2("display")}</button>
@@ -4621,6 +4681,99 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   // src/ui/controls.ts
   function setupControls(ctx, hooks) {
     const { shadow } = ctx;
+    const searchInput = shadow.querySelector("#settings-search");
+    const searchEmpty = shadow.querySelector("#settings-search-empty");
+    const tabButtons = Array.from(
+      shadow.querySelectorAll("button.tab")
+    );
+    const tabPanels = Array.from(
+      shadow.querySelectorAll(".tab-panel")
+    );
+    const originalDetails = /* @__PURE__ */ new Map();
+    const searchableSelector = ".profile-btn, .toggle-row, .range-row, .select-row, .stepper-row, .contrast-btn, .align-btn, .action-row, .timer-settings, .info-row, .section-label, .profile-disclosure > summary";
+    searchInput?.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      if (!query) {
+        searchEmpty?.setAttribute("hidden", "");
+        tabButtons.forEach((button) => {
+          button.hidden = false;
+        });
+        tabPanels.forEach((panel) => {
+          panel.hidden = false;
+        });
+        shadow.querySelectorAll(searchableSelector).forEach((element) => {
+          element.hidden = false;
+        });
+        shadow.querySelectorAll(".profile-disclosure").forEach((details) => {
+          details.hidden = false;
+          details.open = originalDetails.get(details) ?? false;
+        });
+        const activeTab = tabButtons.find(
+          (button) => button.classList.contains("active")
+        );
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle(
+            "hidden",
+            panel.id !== activeTab?.getAttribute("aria-controls")
+          );
+        });
+        return;
+      }
+      const candidates = Array.from(
+        shadow.querySelectorAll(searchableSelector)
+      );
+      const matches = /* @__PURE__ */ new Set();
+      candidates.forEach((candidate) => {
+        const haystack = `${candidate.textContent ?? ""} ${candidate.getAttribute("aria-label") ?? ""}`.toLocaleLowerCase();
+        const matched = haystack.includes(query);
+        candidate.hidden = !matched;
+        if (matched) matches.add(candidate);
+      });
+      shadow.querySelectorAll(".profile-disclosure").forEach((details) => {
+        if (!originalDetails.has(details)) {
+          originalDetails.set(details, details.open);
+        }
+        const summary = details.querySelector("summary");
+        const summaryMatched = summary && `${summary.textContent ?? ""} ${summary.getAttribute("aria-label") ?? ""}`.toLocaleLowerCase().includes(query);
+        const childMatches = candidates.filter(
+          (candidate) => details.contains(candidate) && matches.has(candidate)
+        );
+        const matched = Boolean(summaryMatched) || childMatches.length > 0;
+        details.hidden = !matched;
+        if (matched) details.open = true;
+        if (summaryMatched) {
+          candidates.forEach((candidate) => {
+            if (details.contains(candidate)) {
+              candidate.hidden = false;
+              matches.add(candidate);
+            }
+          });
+        }
+      });
+      tabButtons.forEach((button) => {
+        button.hidden = false;
+      });
+      let firstMatchingPanel = null;
+      tabPanels.forEach((panel) => {
+        const tabButton = tabButtons.find(
+          (button) => button.getAttribute("aria-controls") === panel.id
+        );
+        const tabMatches = tabButton ? `${tabButton.textContent ?? ""}`.toLocaleLowerCase().includes(query) : false;
+        const hasMatch = tabMatches || Array.from(panel.querySelectorAll(searchableSelector)).some(
+          (candidate) => matches.has(candidate)
+        );
+        panel.hidden = !hasMatch;
+        panel.classList.toggle("hidden", !hasMatch);
+        if (hasMatch && !firstMatchingPanel) firstMatchingPanel = panel;
+      });
+      tabButtons.forEach((button) => {
+        const active = button.getAttribute("aria-controls") === firstMatchingPanel?.id;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+        button.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      searchEmpty?.toggleAttribute("hidden", firstMatchingPanel !== null);
+    });
     ctx.shadow.querySelector("#language-select")?.addEventListener("change", (event) => {
       const value = event.currentTarget.value;
       const language = value === "auto" || isLocaleCode(value) ? value : "auto";
