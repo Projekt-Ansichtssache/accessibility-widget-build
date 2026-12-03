@@ -28,7 +28,7 @@
         textSelectors: "p, li, blockquote, figcaption, td, th"
       };
       DEFAULTS = {
-        language: "de-DE",
+        language: "auto",
         widgetTheme: "system",
         profile: null,
         contrast: "normal",
