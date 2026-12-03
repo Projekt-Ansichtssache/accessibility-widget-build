@@ -1089,7 +1089,10 @@
   function fallbackLanguageName(locale) {
     return LANGUAGE_NAME_FALLBACKS[primarySubtag(locale)] ?? locale;
   }
-  function getLanguageName(locale, _displayLocale) {
+  function getLanguageName(locale, displayLocale) {
+    if (typeof Intl.DisplayNames === "function") {
+      return new Intl.DisplayNames([displayLocale], { type: "language" }).of(locale) ?? fallbackLanguageName(locale);
+    }
     return fallbackLanguageName(locale);
   }
   function getLanguageOptions(displayLocale) {
