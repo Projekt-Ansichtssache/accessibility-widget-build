@@ -176,7 +176,7 @@
         readingMagnifier: "Leselupe",
         enableReadingMagnifier: "Leselupe aktivieren",
         readAloud: "Vorlesen",
-        readAloudSelection: "Markierten Text oder Abschnitt vorlesen",
+        readAloudSelection: "Markierten Text vorlesen",
         pauseReading: "Vorlesen pausieren",
         pause: "Pause",
         stopReading: "Vorlesen beenden",
@@ -255,7 +255,7 @@
         saveFailed: "Speichern nicht möglich",
         speechUnsupported: "Vorlesen wird von diesem Browser nicht unterstützt.",
         speechResumed: "Vorlesen fortgesetzt.",
-        noReadableText: "Kein lesbarer Text gefunden.",
+        noReadableText: "Bitte markiere zuerst eine Textstelle.",
         speechFinished: "Vorlesen beendet.",
         speechStartFailed: "Vorlesen konnte nicht gestartet werden.",
         speechRunning: "Vorlesen läuft.",
@@ -276,7 +276,8 @@
         visualGrayscale: "Graustufen für Sehbehinderung aktivieren",
         readingTimeApprox: "ca. {minutes} Min.",
         searchSettings: "Einstellungen suchen",
-        noSettingsFound: "Keine passenden Einstellungen gefunden"
+        noSettingsFound: "Keine passenden Einstellungen gefunden",
+        speechStartHint: "Markiere die gewünschte Textstelle, um sie vorzulesen."
       };
     }
   });
@@ -359,7 +360,7 @@
         readingMagnifier: "Reading magnifier",
         enableReadingMagnifier: "Enable reading magnifier",
         readAloud: "Read aloud",
-        readAloudSelection: "Read aloud selected text or section",
+        readAloudSelection: "Read selected text aloud",
         pauseReading: "Pause reading",
         pause: "Pause",
         stopReading: "Stop reading",
@@ -438,7 +439,7 @@
         saveFailed: "Unable to save",
         speechUnsupported: "Reading aloud is not supported by this browser.",
         speechResumed: "Reading resumed.",
-        noReadableText: "No readable text found.",
+        noReadableText: "Select text to read aloud.",
         speechFinished: "Reading finished.",
         speechStartFailed: "Reading could not be started.",
         speechRunning: "Reading is in progress.",
@@ -459,7 +460,8 @@
         visualGrayscale: "Enable grayscale for visual impairment",
         readingTimeApprox: "approx. {minutes} min",
         searchSettings: "Search settings",
-        noSettingsFound: "No matching settings found"
+        noSettingsFound: "No matching settings found",
+        speechStartHint: "Select the text you want read aloud, then press Read aloud."
       };
     }
   });
@@ -542,7 +544,7 @@
         readingMagnifier: "Lupa de lectura",
         enableReadingMagnifier: "Activar lupa de lectura",
         readAloud: "Leer en voz alta",
-        readAloudSelection: "Leer el texto seleccionado o la sección",
+        readAloudSelection: "Leer en voz alta el texto seleccionado",
         pauseReading: "Pausar lectura",
         pause: "Pausar",
         stopReading: "Detener lectura",
@@ -621,7 +623,7 @@
         saveFailed: "No se pudo guardar",
         speechUnsupported: "Este navegador no admite la lectura en voz alta.",
         speechResumed: "Lectura reanudada.",
-        noReadableText: "No se encontró texto legible.",
+        noReadableText: "Selecciona el texto que quieres escuchar.",
         speechFinished: "Lectura finalizada.",
         speechStartFailed: "No se pudo iniciar la lectura.",
         speechRunning: "La lectura está en curso.",
@@ -642,7 +644,8 @@
         visualGrayscale: "Activar escala de grises por discapacidad visual",
         readingTimeApprox: "aprox. {minutes} min",
         searchSettings: "Buscar ajustes",
-        noSettingsFound: "No se encontraron ajustes"
+        noSettingsFound: "No se encontraron ajustes",
+        speechStartHint: "Selecciona el texto que quieres escuchar y pulsa «Leer en voz alta»."
       };
     }
   });
@@ -725,7 +728,7 @@
         readingMagnifier: "Loupe de lecture",
         enableReadingMagnifier: "Activer la loupe de lecture",
         readAloud: "Lire à voix haute",
-        readAloudSelection: "Lire le texte sélectionné ou la section",
+        readAloudSelection: "Lire le texte sélectionné à voix haute",
         pauseReading: "Mettre la lecture en pause",
         pause: "Pause",
         stopReading: "Arrêter la lecture",
@@ -804,7 +807,7 @@
         saveFailed: "Impossible d'enregistrer",
         speechUnsupported: "La lecture à voix haute n'est pas prise en charge par ce navigateur.",
         speechResumed: "Lecture reprise.",
-        noReadableText: "Aucun texte lisible trouvé.",
+        noReadableText: "Sélectionnez le texte à lire à voix haute.",
         speechFinished: "Lecture terminée.",
         speechStartFailed: "La lecture n'a pas pu démarrer.",
         speechRunning: "Lecture en cours.",
@@ -825,7 +828,8 @@
         visualGrayscale: "Activer les niveaux de gris pour déficience visuelle",
         readingTimeApprox: "env. {minutes} min",
         searchSettings: "Rechercher dans les paramètres",
-        noSettingsFound: "Aucun paramètre correspondant"
+        noSettingsFound: "Aucun paramètre correspondant",
+        speechStartHint: "Sélectionnez le texte à lire, puis appuyez sur « Lire à voix haute »."
       };
     }
   });
@@ -908,7 +912,7 @@
         readingMagnifier: "Leesvergrootglas",
         enableReadingMagnifier: "Leesvergrootglas inschakelen",
         readAloud: "Voorlezen",
-        readAloudSelection: "Geselecteerde tekst of sectie voorlezen",
+        readAloudSelection: "Geselecteerde tekst voorlezen",
         pauseReading: "Voorlezen pauzeren",
         pause: "Pauze",
         stopReading: "Voorlezen stoppen",
@@ -987,7 +991,7 @@
         saveFailed: "Opslaan mislukt",
         speechUnsupported: "Voorlezen wordt niet ondersteund door deze browser.",
         speechResumed: "Voorlezen hervat.",
-        noReadableText: "Geen leesbare tekst gevonden.",
+        noReadableText: "Selecteer tekst om voor te lezen.",
         speechFinished: "Voorlezen voltooid.",
         speechStartFailed: "Voorlezen kon niet worden gestart.",
         speechRunning: "Voorlezen wordt uitgevoerd.",
@@ -1008,7 +1012,8 @@
         visualGrayscale: "Grijstinten voor visuele beperking inschakelen",
         readingTimeApprox: "ca. {minutes} min",
         searchSettings: "Instellingen zoeken",
-        noSettingsFound: "Geen overeenkomende instellingen gevonden"
+        noSettingsFound: "Geen overeenkomende instellingen gevonden",
+        speechStartHint: "Selecteer de tekst die je wilt horen en druk op ‘Voorlezen’."
       };
     }
   });
@@ -1852,10 +1857,10 @@ html.a11y-page-filter body > :not(#a11y-widget-root) {
 }
 
 /* ── Text alignment ────────────────────────────────────────── */
-body.a11y-align-left ${EXCLUDE} * {
+body.a11y-align-left ${EXCLUDE} *:not(img):not(picture):not(svg):not(video):not(canvas):not(iframe):not(object):not(embed):not(:has(img, picture, svg, video, canvas, iframe, object, embed)) {
   text-align: left !important;
 }
-body.a11y-align-center ${EXCLUDE} * {
+body.a11y-align-center ${EXCLUDE} *:not(img):not(picture):not(svg):not(video):not(canvas):not(iframe):not(object):not(embed):not(:has(img, picture, svg, video, canvas, iframe, object, embed)) {
   text-align: center !important;
 }
 
@@ -3119,7 +3124,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     range.setEnd(endNode, Math.min(endOffset, endNode.nodeValue?.length ?? 0));
     return range;
   }
-  function createTextToSpeech(status, getState2, t2, getCurrentParagraph) {
+  function createTextToSpeech(status, getState2, t2) {
     let utterance = null;
     let speechRoot = null;
     let baseOffset = 0;
@@ -3152,25 +3157,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     function getSource() {
       const selection = window.getSelection();
-      if (selection && !selection.isCollapsed && selection.toString().trim()) {
+      if (selection?.rangeCount && !selection.isCollapsed && selection.toString().trim()) {
         const range = selection.getRangeAt(0);
         const ancestor = range.commonAncestorContainer;
         const element = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
-        const root2 = element?.closest(CONFIG.textSelectors) || element?.closest("main, [role='main'], article") || document.body;
-        const selectedText = selection.toString();
+        const root = element?.closest(CONFIG.textSelectors) || element?.closest("main, [role='main'], article") || document.body;
         let offset = -1;
         try {
           const prefix = document.createRange();
-          prefix.selectNodeContents(root2);
+          prefix.selectNodeContents(root);
           prefix.setEnd(range.startContainer, range.startOffset);
           offset = prefix.toString().length;
         } catch {
         }
-        return { root: root2, text: selectedText, offset };
+        return { root, text: selection.toString(), offset };
       }
-      const focused = document.activeElement instanceof Element ? document.activeElement.closest(CONFIG.textSelectors) : null;
-      const root = getCurrentParagraph() || focused || document.querySelector("main, [role='main'], article") || document.body;
-      return { root, text: root.textContent ?? "", offset: 0 };
+      return { root: document.body, text: "", offset: -1 };
     }
     function start() {
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
@@ -3851,6 +3853,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         gap: 8px;
         margin: 8px 0;
       }
+      .speech-hint {
+        margin: 0 0 10px;
+        color: #555;
+        font-size: 13px;
+      }
       .action-btn,
       .reset-all-btn {
         min-height: 44px;
@@ -4476,6 +4483,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                     <button class="action-btn" type="button" data-speech="pause" data-i18n-label="pauseReading" aria-label="${t2("pauseReading")}" data-i18n="pause">${t2("pause")}</button>
                     <button class="action-btn" type="button" data-speech="stop" data-i18n-label="stopReading" aria-label="${t2("stopReading")}" data-i18n="stop">${t2("stop")}</button>
                   </div>
+                  <p class="speech-hint" data-i18n="speechStartHint">${t2("speechStartHint")}</p>
                   ${rangeRow(state2, t2, { id: "speech-rate", labelKey: "speechRate", setting: "speechRate", ariaKey: "speechRate", min: 0.7, max: 1.5, step: 0.1 })}
                   <div id="speech-status" class="inline-status" role="status" aria-live="polite"></div>
                 </div>
@@ -5091,8 +5099,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     const speech = createTextToSpeech(
       get(shadow, "#speech-status"),
       getState,
-      t2,
-      dynamic.getCurrentParagraph
+      t2
     );
     const tabs = setupTabs(shadow);
     const theme = setupWidgetTheme(host, getState);
