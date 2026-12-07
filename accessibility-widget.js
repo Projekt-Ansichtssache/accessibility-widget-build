@@ -30,6 +30,9 @@
       DEFAULTS = {
         language: "auto",
         widgetTheme: "system",
+        simpleView: false,
+        largeTargets: false,
+        keyboardNavigation: false,
         profile: null,
         contrast: "normal",
         textSize: 100,
@@ -111,6 +114,9 @@
         closePanel: "Panel schließen",
         close: "Schließen",
         settingsCategories: "Einstellungs-Kategorien",
+        panelViewMode: "Einstellungsansicht",
+        simpleView: "Einfache Ansicht",
+        allSettings: "Alle Einstellungen",
         profiles: "Profile",
         display: "Darstellung",
         readingAids: "Lesehilfen",
@@ -129,10 +135,17 @@
         enableAdhdMode: "ADHS-Modus aktivieren",
         motorSkills: "Motorik",
         enableMotorProfile: "Profil Motorik aktivieren",
+        largeTargets: "Größere Bedienelemente",
+        enableLargeTargets: "Bedienelemente auf der Seite vergrößern",
+        keyboardNavigation: "Tastaturbedienung ergänzen",
+        enableKeyboardNavigation: "Tastaturbedienung für markierte Seitenelemente ergänzen",
+        keyboardNavigationDescription: "Ergänzt einen Tab-Stopp und die Enter-Taste für markierte eigene Links sowie Enter- und Leertaste für markierte eigene Schaltflächen ohne Tab-Stopp. Nicht alle Website-Steuerungen können erkannt werden.",
         cognitive: "Kognitiv",
         enableCognitiveProfile: "Profil Kognitiv aktivieren",
         epilepsy: "Epilepsie",
         enableEpilepsyProfile: "Profil Epilepsie aktivieren",
+        profileEnabled: "Profil aktiviert: {profile}",
+        profileDisabled: "Profil deaktiviert: {profile}",
         contrast: "Kontrast",
         normal: "Normal",
         dark: "Dunkel",
@@ -193,7 +206,7 @@
         wordSpacingCognitive: "Wortabstand für kognitive Unterstützung",
         fontSizeCognitive: "Schriftgröße für kognitive Unterstützung",
         limitTextWidthCognitive: "Textbreite für kognitive Unterstützung begrenzen",
-        stopAnimationsCognitive: "Animationen und Autoplay für kognitive Unterstützung stoppen",
+        stopAnimationsCognitive: "Animationen reduzieren und automatisch startende Videos für kognitive Unterstützung pausieren",
         textAlignCognitive: "Textausrichtung für kognitive Unterstützung",
         readingFontVisual: "Leseschrift für Sehbehinderung",
         dyslexiaFont: "Dyslexie-Leseschrift",
@@ -211,7 +224,7 @@
         enableFocusMask: "Fokusmaske aktivieren",
         maskHeight: "Höhe der Lesemaske",
         distractions: "Ablenkungen",
-        stopAnimations: "Animationen und Autoplay stoppen",
+        stopAnimations: "Animationen reduzieren und automatisch startende Videos pausieren",
         hideBanners: "Banner und Seitenleisten ausblenden",
         reading: "Lesen",
         bionicReading: "Bionic Reading",
@@ -244,8 +257,8 @@
         muted: "Gedämpft",
         sepia: "Sepia",
         reduceSaturation: "Farbsättigung reduzieren",
-        calmNotices: "Hinweise dezent anzeigen",
-        enableCalmNotices: "Dezente Hinweise aktivieren",
+        calmNotices: "Timer-Hinweise ruhiger anzeigen",
+        enableCalmNotices: "Ruhigere Timer-Hinweise aktivieren",
         resetEverything: "Alles zurücksetzen",
         magnifierTitle: "Ausschnitt unter dem Zeiger · 2×",
         readingProgressLabel: "Lesefortschritt 0%",
@@ -295,6 +308,9 @@
         closePanel: "Close panel",
         close: "Close",
         settingsCategories: "Settings categories",
+        panelViewMode: "Settings view",
+        simpleView: "Simple view",
+        allSettings: "All settings",
         profiles: "Profiles",
         display: "Display",
         readingAids: "Reading aids",
@@ -313,10 +329,17 @@
         enableAdhdMode: "Enable ADHD mode",
         motorSkills: "Motor skills",
         enableMotorProfile: "Enable motor skills profile",
+        largeTargets: "Larger controls",
+        enableLargeTargets: "Make page controls larger",
+        keyboardNavigation: "Improve keyboard access",
+        enableKeyboardNavigation: "Enable keyboard support for marked page controls",
+        keyboardNavigationDescription: "Adds a tab stop and Enter activation to marked custom links, and Enter/Space activation to marked custom buttons that lack a tab stop. It cannot make every site control keyboard-accessible.",
         cognitive: "Cognitive",
         enableCognitiveProfile: "Enable cognitive profile",
         epilepsy: "Epilepsy",
         enableEpilepsyProfile: "Enable epilepsy profile",
+        profileEnabled: "Profile activated: {profile}",
+        profileDisabled: "Profile deactivated: {profile}",
         contrast: "Contrast",
         normal: "Normal",
         dark: "Dark",
@@ -377,7 +400,7 @@
         wordSpacingCognitive: "Word spacing for cognitive support",
         fontSizeCognitive: "Font size for cognitive support",
         limitTextWidthCognitive: "Limit text width for cognitive support",
-        stopAnimationsCognitive: "Stop animations and autoplay for cognitive support",
+        stopAnimationsCognitive: "Reduce animations and pause autoplaying videos for cognitive support",
         textAlignCognitive: "Text alignment for cognitive support",
         readingFontVisual: "Reading font for visual impairment",
         dyslexiaFont: "Dyslexia reading font",
@@ -395,7 +418,7 @@
         enableFocusMask: "Enable focus mask",
         maskHeight: "Focus mask height",
         distractions: "Distractions",
-        stopAnimations: "Stop animations and autoplay",
+        stopAnimations: "Reduce animations and pause autoplaying videos",
         hideBanners: "Hide banners and sidebars",
         reading: "Reading",
         bionicReading: "Bionic Reading",
@@ -428,8 +451,8 @@
         muted: "Muted",
         sepia: "Sepia",
         reduceSaturation: "Reduce color saturation",
-        calmNotices: "Show notices discreetly",
-        enableCalmNotices: "Enable discreet notices",
+        calmNotices: "Use calmer timer notices",
+        enableCalmNotices: "Enable calmer timer notices",
         resetEverything: "Reset everything",
         magnifierTitle: "Section beneath pointer · 2×",
         readingProgressLabel: "Reading progress 0%",
@@ -479,6 +502,9 @@
         closePanel: "Cerrar panel",
         close: "Cerrar",
         settingsCategories: "Categorías de ajustes",
+        panelViewMode: "Vista de ajustes",
+        simpleView: "Vista sencilla",
+        allSettings: "Todos los ajustes",
         profiles: "Perfiles",
         display: "Visualización",
         readingAids: "Ayudas de lectura",
@@ -497,10 +523,17 @@
         enableAdhdMode: "Activar modo TDAH",
         motorSkills: "Habilidades motoras",
         enableMotorProfile: "Activar perfil de habilidades motoras",
+        largeTargets: "Controles más grandes",
+        enableLargeTargets: "Ampliar los controles de la página",
+        keyboardNavigation: "Mejorar el acceso con teclado",
+        enableKeyboardNavigation: "Activar el teclado para controles identificados de la página",
+        keyboardNavigationDescription: "Añade una parada de tabulación y activación con Intro a enlaces personalizados identificados, y activación con Intro/Espacio a botones identificados que no tengan esa parada. No puede hacer accesibles con teclado todos los controles del sitio.",
         cognitive: "Cognitivo",
         enableCognitiveProfile: "Activar perfil cognitivo",
         epilepsy: "Epilepsia",
         enableEpilepsyProfile: "Activar perfil de epilepsia",
+        profileEnabled: "Perfil activado: {profile}",
+        profileDisabled: "Perfil desactivado: {profile}",
         contrast: "Contraste",
         normal: "Normal",
         dark: "Oscuro",
@@ -561,7 +594,7 @@
         wordSpacingCognitive: "Espaciado entre palabras para apoyo cognitivo",
         fontSizeCognitive: "Tamaño de fuente para apoyo cognitivo",
         limitTextWidthCognitive: "Limitar el ancho del texto para apoyo cognitivo",
-        stopAnimationsCognitive: "Detener animaciones y reproducción automática para apoyo cognitivo",
+        stopAnimationsCognitive: "Reducir animaciones y pausar vídeos con reproducción automática para apoyo cognitivo",
         textAlignCognitive: "Alineación del texto para apoyo cognitivo",
         readingFontVisual: "Tipo de letra para discapacidad visual",
         dyslexiaFont: "Tipo de letra para dislexia",
@@ -579,7 +612,7 @@
         enableFocusMask: "Activar máscara de enfoque",
         maskHeight: "Altura de la máscara de enfoque",
         distractions: "Distracciones",
-        stopAnimations: "Detener animaciones y reproducción automática",
+        stopAnimations: "Reducir animaciones y pausar vídeos con reproducción automática",
         hideBanners: "Ocultar banners y barras laterales",
         reading: "Lectura",
         bionicReading: "Lectura biónica",
@@ -612,8 +645,8 @@
         muted: "Apagado",
         sepia: "Sepia",
         reduceSaturation: "Reducir saturación de color",
-        calmNotices: "Mostrar avisos discretamente",
-        enableCalmNotices: "Activar avisos discretos",
+        calmNotices: "Mostrar avisos del temporizador de forma más discreta",
+        enableCalmNotices: "Activar avisos más discretos del temporizador",
         resetEverything: "Restablecer todo",
         magnifierTitle: "Sección bajo el puntero · 2×",
         readingProgressLabel: "Progreso de lectura 0%",
@@ -663,6 +696,9 @@
         closePanel: "Fermer le panneau",
         close: "Fermer",
         settingsCategories: "Catégories de paramètres",
+        panelViewMode: "Affichage des paramètres",
+        simpleView: "Vue simplifiée",
+        allSettings: "Tous les paramètres",
         profiles: "Profils",
         display: "Affichage",
         readingAids: "Aides à la lecture",
@@ -681,10 +717,17 @@
         enableAdhdMode: "Activer le mode TDAH",
         motorSkills: "Habiletés motrices",
         enableMotorProfile: "Activer le profil moteur",
+        largeTargets: "Commandes plus grandes",
+        enableLargeTargets: "Agrandir les commandes de la page",
+        keyboardNavigation: "Améliorer l’accès au clavier",
+        enableKeyboardNavigation: "Activer le clavier pour les commandes identifiées de la page",
+        keyboardNavigationDescription: "Ajoute un arrêt de tabulation et l’activation avec Entrée aux liens personnalisés identifiés, et avec Entrée/Espace aux boutons personnalisés sans arrêt de tabulation. Tous les contrôles du site ne peuvent pas être rendus accessibles au clavier.",
         cognitive: "Cognitif",
         enableCognitiveProfile: "Activer le profil cognitif",
         epilepsy: "Épilepsie",
         enableEpilepsyProfile: "Activer le profil épilepsie",
+        profileEnabled: "Profil activé : {profile}",
+        profileDisabled: "Profil désactivé : {profile}",
         contrast: "Contraste",
         normal: "Normal",
         dark: "Sombre",
@@ -745,7 +788,7 @@
         wordSpacingCognitive: "Espacement des mots pour l'aide cognitive",
         fontSizeCognitive: "Taille de police pour l'aide cognitive",
         limitTextWidthCognitive: "Limiter la largeur du texte pour l'aide cognitive",
-        stopAnimationsCognitive: "Arrêter les animations et la lecture automatique pour l'aide cognitive",
+        stopAnimationsCognitive: "Réduire les animations et mettre en pause les vidéos en lecture automatique pour l'aide cognitive",
         textAlignCognitive: "Alignement du texte pour l'aide cognitive",
         readingFontVisual: "Police de lecture pour déficience visuelle",
         dyslexiaFont: "Police de lecture pour dyslexie",
@@ -763,7 +806,7 @@
         enableFocusMask: "Activer le masque de concentration",
         maskHeight: "Hauteur du masque de concentration",
         distractions: "Distractions",
-        stopAnimations: "Arrêter les animations et la lecture automatique",
+        stopAnimations: "Réduire les animations et mettre en pause les vidéos en lecture automatique",
         hideBanners: "Masquer les bannières et barres latérales",
         reading: "Lecture",
         bionicReading: "Lecture bionique",
@@ -796,8 +839,8 @@
         muted: "Atténué",
         sepia: "Sépia",
         reduceSaturation: "Réduire la saturation des couleurs",
-        calmNotices: "Afficher les avis discrètement",
-        enableCalmNotices: "Activer les avis discrets",
+        calmNotices: "Présenter les alertes du minuteur de façon plus discrète",
+        enableCalmNotices: "Activer les alertes plus discrètes du minuteur",
         resetEverything: "Tout réinitialiser",
         magnifierTitle: "Section sous le pointeur · 2×",
         readingProgressLabel: "Progression de lecture 0%",
@@ -847,6 +890,9 @@
         closePanel: "Paneel sluiten",
         close: "Sluiten",
         settingsCategories: "Instellingcategorieën",
+        panelViewMode: "Instellingenweergave",
+        simpleView: "Eenvoudige weergave",
+        allSettings: "Alle instellingen",
         profiles: "Profielen",
         display: "Weergave",
         readingAids: "Leeshulpmiddelen",
@@ -865,10 +911,17 @@
         enableAdhdMode: "ADHD-modus inschakelen",
         motorSkills: "Motoriek",
         enableMotorProfile: "Motorisch profiel inschakelen",
+        largeTargets: "Grotere bedieningselementen",
+        enableLargeTargets: "Bedieningselementen op de pagina vergroten",
+        keyboardNavigation: "Toetsenbordbediening verbeteren",
+        enableKeyboardNavigation: "Toetsenbordbediening voor herkende elementen inschakelen",
+        keyboardNavigationDescription: "Voegt een tabstop en activering met Enter toe aan herkende aangepaste links, en met Enter/Spatie aan herkende knoppen zonder tabstop. Niet alle bedieningselementen op een website kunnen hiermee toetsenbordtoegankelijk worden gemaakt.",
         cognitive: "Cognitief",
         enableCognitiveProfile: "Cognitief profiel inschakelen",
         epilepsy: "Epilepsie",
         enableEpilepsyProfile: "Epilepsieprofiel inschakelen",
+        profileEnabled: "Profiel geactiveerd: {profile}",
+        profileDisabled: "Profiel gedeactiveerd: {profile}",
         contrast: "Contrast",
         normal: "Normaal",
         dark: "Donker",
@@ -929,7 +982,7 @@
         wordSpacingCognitive: "Woordafstand voor cognitieve ondersteuning",
         fontSizeCognitive: "Tekstgrootte voor cognitieve ondersteuning",
         limitTextWidthCognitive: "Tekstbreedte voor cognitieve ondersteuning beperken",
-        stopAnimationsCognitive: "Animaties en automatisch afspelen voor cognitieve ondersteuning stoppen",
+        stopAnimationsCognitive: "Animaties verminderen en video's die automatisch afspelen pauzeren voor cognitieve ondersteuning",
         textAlignCognitive: "Tekstuitlijning voor cognitieve ondersteuning",
         readingFontVisual: "Leesletter voor visuele beperking",
         dyslexiaFont: "Leesletter voor dyslexie",
@@ -947,7 +1000,7 @@
         enableFocusMask: "Focusmasker inschakelen",
         maskHeight: "Hoogte van focusmasker",
         distractions: "Afleidingen",
-        stopAnimations: "Animaties en automatisch afspelen stoppen",
+        stopAnimations: "Animaties verminderen en video's die automatisch afspelen pauzeren",
         hideBanners: "Banners en zijbalken verbergen",
         reading: "Lezen",
         bionicReading: "Bionic Reading",
@@ -980,8 +1033,8 @@
         muted: "Gedempt",
         sepia: "Sepia",
         reduceSaturation: "Kleurverzadiging verminderen",
-        calmNotices: "Meldingen discreet tonen",
-        enableCalmNotices: "Discrete meldingen inschakelen",
+        calmNotices: "Timer-meldingen rustiger weergeven",
+        enableCalmNotices: "Rustigere timer-meldingen inschakelen",
         resetEverything: "Alles resetten",
         magnifierTitle: "Sectie onder aanwijzer · 2×",
         readingProgressLabel: "Leesvoortgang 0%",
@@ -1303,6 +1356,12 @@
         ["system", "light", "dark"],
         DEFAULTS.widgetTheme
       ),
+      simpleView: booleanValue(source.simpleView, DEFAULTS.simpleView),
+      largeTargets: booleanValue(source.largeTargets, DEFAULTS.largeTargets),
+      keyboardNavigation: booleanValue(
+        source.keyboardNavigation,
+        DEFAULTS.keyboardNavigation
+      ),
       profile: nullableOneOf(source.profile, PROFILE_IDS),
       contrast: oneOf(
         source.contrast,
@@ -1507,17 +1566,36 @@
     }
     function pauseAutoplayMedia(root = document) {
       if (!shouldReduceMotion()) {
-        pausedVideos.forEach((hadAutoplay, video) => {
-          if (hadAutoplay && video.isConnected)
-            video.setAttribute("autoplay", "");
+        pausedVideos.forEach((state2, video) => {
+          video.setAttribute("autoplay", state2.autoplayAttribute);
+          if (!state2.wasPlaying) return;
+          try {
+            void video.play().catch((error) => {
+              console.warn(
+                "[accessibility-widget] Could not resume autoplay video.",
+                error
+              );
+            });
+          } catch (error) {
+            console.warn(
+              "[accessibility-widget] Could not resume autoplay video.",
+              error
+            );
+          }
         });
         pausedVideos.clear();
         return;
       }
       elementsMatching2(root, "video[autoplay]").forEach((element) => {
         if (!(element instanceof HTMLVideoElement)) return;
-        if (!pausedVideos.has(element))
-          pausedVideos.set(element, element.hasAttribute("autoplay"));
+        if (!pausedVideos.has(element)) {
+          const autoplayAttribute = element.getAttribute("autoplay");
+          if (autoplayAttribute === null) return;
+          pausedVideos.set(element, {
+            autoplayAttribute,
+            wasPlaying: !element.paused && !element.ended
+          });
+        }
         element.pause();
         element.removeAttribute("autoplay");
       });
@@ -1578,6 +1656,8 @@
     }
     function resume() {
       if (shouldReduceMotion()) return;
+      pauseAutoplayMedia();
+      updateMediaObserver();
       pausedAnimations.forEach((animation) => {
         if (animation.playState === "paused") animation.play();
       });
@@ -1699,8 +1779,13 @@ html.a11y-active {
   letter-spacing: ${(ls - 1) * 0.2}em !important;
 }
 
-body.a11y-profile-vision ${EXCLUDE} :focus-visible,
-body.a11y-profile-motor ${EXCLUDE} :focus-visible {
+body:is(
+    .a11y-profile-vision,
+    .a11y-profile-motor,
+    .a11y-keyboard-navigation
+  )
+  ${EXCLUDE}
+  :focus-visible {
   outline: 3px solid #005fcc !important;
   outline-offset: 3px !important;
 }
@@ -1723,24 +1808,20 @@ body.a11y-profile-dyslexie ${EXCLUDE} {
 }
 
 /* Motor */
-body.a11y-profile-motor ${EXCLUDE} a,
-body.a11y-profile-motor ${EXCLUDE} button,
-body.a11y-profile-motor ${EXCLUDE} input,
-body.a11y-profile-motor ${EXCLUDE} select,
-body.a11y-profile-motor ${EXCLUDE} textarea,
-body.a11y-profile-motor ${EXCLUDE} [role="button"],
-body.a11y-profile-motor ${EXCLUDE} [onclick] {
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} a,
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} button,
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} input,
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} select,
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} textarea,
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} [role="button"],
+body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} [onclick] {
   min-height: 44px !important;
   min-width: 44px !important;
   padding: 12px 18px !important;
   font-size: 1.1em !important;
 }
 /* Cognitive */
-body.a11y-profile-kognitiv${EXCLUDE} {
-  font-family: ${readingFontFamily} !important;
-  line-height: ${lh} !important;
-  letter-spacing: ${(ls - 1) * 0.2}em !important;
-}
+body.a11y-profile-kognitiv${EXCLUDE},
 body.a11y-profile-kognitiv${EXCLUDE} *:not(#a11y-widget-root) {
   font-family: ${readingFontFamily} !important;
   line-height: ${lh} !important;
@@ -2195,6 +2276,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       document.body.classList.remove(...PROFILE_CLASSES);
       if (state2.profile)
         document.body.classList.add(`a11y-profile-${state2.profile}`);
+      document.body.classList.toggle("a11y-large-targets", state2.largeTargets);
+      document.body.classList.toggle(
+        "a11y-keyboard-navigation",
+        state2.keyboardNavigation
+      );
       htmlRoot.classList.remove(...CONTRAST_CLASSES);
       htmlRoot.classList.add(`a11y-contrast-${state2.contrast}`);
       htmlRoot.classList.toggle("a11y-link-highlight", !!state2.linkHighlight);
@@ -2397,11 +2483,65 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     return elements;
   }
   function createPageOutline(outline, getState2, motion) {
+    const headingSelector2 = "h1, h2, h3, h4, h5, h6";
     const generatedHeadingIds = /* @__PURE__ */ new Map();
+    let intersectionObserver = null;
+    let resizeHandler = null;
+    let currentLink = null;
+    function clearCurrentLink() {
+      currentLink?.removeAttribute("aria-current");
+      currentLink?.classList.remove("current");
+      currentLink = null;
+    }
+    function updateCurrentLink(headings, links) {
+      if (!headings.length) {
+        clearCurrentLink();
+        return;
+      }
+      let activeHeading = null;
+      let firstVisibleHeading = null;
+      headings.forEach((heading) => {
+        const bounds = heading.getBoundingClientRect();
+        if (firstVisibleHeading === null && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          firstVisibleHeading = heading;
+        }
+        if (bounds.top <= 1) activeHeading = heading;
+      });
+      activeHeading = activeHeading ?? firstVisibleHeading;
+      const nextLink = activeHeading ? links.get(activeHeading) ?? null : null;
+      if (nextLink === currentLink) return;
+      clearCurrentLink();
+      currentLink = nextLink;
+      currentLink?.setAttribute("aria-current", "location");
+      currentLink?.classList.add("current");
+    }
+    function stopTracking() {
+      intersectionObserver?.disconnect();
+      intersectionObserver = null;
+      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+      resizeHandler = null;
+      clearCurrentLink();
+    }
+    function startTracking(headings, links) {
+      if (typeof IntersectionObserver === "undefined") return;
+      const observe = () => {
+        intersectionObserver?.disconnect();
+        const bottomInset = Math.max(0, window.innerHeight - 1);
+        intersectionObserver = new IntersectionObserver(
+          () => updateCurrentLink(headings, links),
+          { rootMargin: `0px 0px -${bottomInset}px 0px`, threshold: 0 }
+        );
+        headings.forEach((heading) => intersectionObserver?.observe(heading));
+      };
+      resizeHandler = observe;
+      window.addEventListener("resize", resizeHandler);
+      observe();
+    }
     function update() {
       outline.replaceChildren();
       outline.hidden = !getState2().summaryMode;
       if (!getState2().summaryMode) {
+        stopTracking();
         generatedHeadingIds.forEach((originalId, heading) => {
           if (originalId === null && heading.id.startsWith("a11y-heading-")) {
             heading.removeAttribute("id");
@@ -2410,11 +2550,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         generatedHeadingIds.clear();
         return;
       }
+      stopTracking();
       const headings = Array.from(
-        document.querySelectorAll("h1, h2, h3, h4, h5, h6")
+        document.querySelectorAll(headingSelector2)
       ).filter(
         (heading) => !heading.closest(`#${CONFIG.widgetId}`) && heading.textContent?.trim()
       );
+      const links = /* @__PURE__ */ new Map();
       headings.forEach((heading, index) => {
         if (!heading.id) {
           let id = `a11y-heading-${index + 1}`;
@@ -2433,8 +2575,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             block: "start"
           });
         });
+        links.set(heading, link);
         outline.appendChild(link);
       });
+      updateCurrentLink(headings, links);
+      startTracking(headings, links);
     }
     return { update };
   }
@@ -2493,6 +2638,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   });
 
   // src/features/dynamic-content.ts
+  function containsRelevantHeading(node) {
+    if (node.nodeType !== Node.ELEMENT_NODE) return false;
+    const element = node;
+    if (element.closest(widgetSelector)) return false;
+    return element.matches(headingSelector) || !!element.querySelector(headingSelector);
+  }
+  function hasHeadingChanges(records) {
+    return records.some((record) => {
+      if (record.target instanceof Element && record.target.closest(widgetSelector)) {
+        return false;
+      }
+      return [...record.addedNodes, ...record.removedNodes].some(
+        containsRelevantHeading
+      );
+    });
+  }
   function createDynamicContent({
     getState: getState2,
     motion,
@@ -2505,7 +2666,20 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     let distractionsPaused = false;
     let summaryActive = false;
     let observer = null;
+    let outlineFrame = null;
     let currentParagraph = null;
+    function cancelOutlineUpdate() {
+      if (outlineFrame === null) return;
+      window.cancelAnimationFrame(outlineFrame);
+      outlineFrame = null;
+    }
+    function scheduleOutlineUpdate() {
+      if (outlineFrame !== null) return;
+      outlineFrame = window.requestAnimationFrame(() => {
+        outlineFrame = null;
+        if (getState2().summaryMode) outline.update();
+      });
+    }
     function updateParagraphHighlight(target) {
       const state2 = getState2();
       if (!state2.highlightParagraph || !(target instanceof Element)) {
@@ -2556,17 +2730,20 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
               if (getState2().collapseLongParagraphs) collapsible.update(node);
             })
           );
-          if (getState2().summaryMode) outline.update();
+          if (getState2().summaryMode && hasHeadingChanges(records))
+            scheduleOutlineUpdate();
           readingTime.schedule();
         });
         observer.observe(document.body, { childList: true, subtree: true });
       } else if (!shouldObserve && observer) {
         observer.disconnect();
         observer = null;
+        cancelOutlineUpdate();
       }
       collapsible.update(document.body);
       if (state2.summaryMode !== summaryActive) {
         summaryActive = state2.summaryMode;
+        if (!summaryActive) cancelOutlineUpdate();
         outline.update();
       }
       if (!state2.highlightParagraph && currentParagraph) {
@@ -2580,10 +2757,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       getCurrentParagraph: () => currentParagraph
     };
   }
+  var headingSelector, widgetSelector;
   var init_dynamic_content = __esm({
     "src/features/dynamic-content.ts"() {
       "use strict";
       init_config();
+      headingSelector = "h1, h2, h3, h4, h5, h6";
+      widgetSelector = `#${CONFIG.widgetId}`;
     }
   });
 
@@ -2604,6 +2784,129 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   var init_focus_mode = __esm({
     "src/features/focus-mode.ts"() {
       "use strict";
+    }
+  });
+
+  // src/features/keyboard-navigation.ts
+  function createKeyboardNavigation() {
+    const enhanced = /* @__PURE__ */ new Map();
+    let observer = null;
+    let enabled = false;
+    function isMarkedInteractive(element) {
+      const role = element.getAttribute("role")?.trim().toLowerCase().split(/\s+/)[0] ?? null;
+      const original = enhanced.get(element);
+      if (original?.assignedRole === role && !element.hasAttribute("onclick")) {
+        return false;
+      }
+      if (role && role !== "button" && role !== "link") return false;
+      return element.hasAttribute("onclick") || role === "button" || role === "link";
+    }
+    function isDisabled(element) {
+      return element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true";
+    }
+    function enhance(element) {
+      if (enhanced.has(element) || element.hasAttribute("tabindex") || element.matches(NATIVE_CONTROL_SELECTOR) || element.closest(`#${CONFIG.widgetId}`) || isDisabled(element) || !isMarkedInteractive(element)) {
+        return;
+      }
+      const originalRole = element.getAttribute("role");
+      const assignedRole = originalRole === null || !originalRole.trim() ? "button" : null;
+      if (assignedRole) element.setAttribute("role", assignedRole);
+      element.setAttribute("tabindex", "0");
+      const keydown = (event) => {
+        if (event.target !== element || isDisabled(element)) {
+          return;
+        }
+        const role = element.getAttribute("role");
+        if (event.key === "Enter") {
+          event.preventDefault();
+          if (!event.repeat) element.click();
+        } else if (role === "button" && event.key === " ") {
+          event.preventDefault();
+        }
+      };
+      const keyup = (event) => {
+        if (event.target === element && event.key === " " && element.getAttribute("role") === "button" && !isDisabled(element)) {
+          event.preventDefault();
+          element.click();
+        }
+      };
+      element.addEventListener("keydown", keydown);
+      element.addEventListener("keyup", keyup);
+      enhanced.set(element, {
+        originalRole,
+        assignedRole,
+        keydown,
+        keyup
+      });
+    }
+    function scan(root) {
+      if (root !== document.body) enhance(root);
+      root.querySelectorAll(CUSTOM_CONTROL_SELECTOR).forEach(enhance);
+    }
+    function restore(element) {
+      const original = enhanced.get(element);
+      if (!original) return;
+      element.removeEventListener("keydown", original.keydown);
+      element.removeEventListener("keyup", original.keyup);
+      if (element.getAttribute("tabindex") === "0") {
+        element.removeAttribute("tabindex");
+      }
+      if (original.assignedRole && element.getAttribute("role") === original.assignedRole) {
+        if (original.originalRole === null) element.removeAttribute("role");
+        else element.setAttribute("role", original.originalRole);
+      }
+      enhanced.delete(element);
+    }
+    function restoreTree(root) {
+      enhanced.forEach((_original, element) => {
+        if (element === root || root.contains(element)) restore(element);
+      });
+    }
+    function setEnabled(nextEnabled) {
+      if (enabled === nextEnabled) return;
+      enabled = nextEnabled;
+      if (!enabled) {
+        observer?.disconnect();
+        observer = null;
+        enhanced.forEach((_original, element) => restore(element));
+        return;
+      }
+      scan(document.body);
+      observer = new MutationObserver((records) => {
+        records.forEach((record) => {
+          if (record.type === "attributes" && record.target instanceof HTMLElement) {
+            const element = record.target;
+            if (enhanced.has(element) && (!isMarkedInteractive(element) || isDisabled(element))) {
+              restore(element);
+            } else {
+              enhance(element);
+            }
+            return;
+          }
+          record.removedNodes.forEach((node) => {
+            if (node instanceof HTMLElement) restoreTree(node);
+          });
+          record.addedNodes.forEach((node) => {
+            if (node instanceof HTMLElement) scan(node);
+          });
+        });
+      });
+      observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["aria-disabled", "disabled", "onclick", "role"],
+        childList: true,
+        subtree: true
+      });
+    }
+    return { setEnabled };
+  }
+  var CUSTOM_CONTROL_SELECTOR, NATIVE_CONTROL_SELECTOR;
+  var init_keyboard_navigation = __esm({
+    "src/features/keyboard-navigation.ts"() {
+      "use strict";
+      init_config();
+      CUSTOM_CONTROL_SELECTOR = '[onclick], [role="button"], [role="link"]';
+      NATIVE_CONTROL_SELECTOR = 'a[href], button, input, select, textarea, summary, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"])';
     }
   });
 
@@ -3131,7 +3434,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     range.setEnd(endNode, Math.min(endOffset, endNode.nodeValue?.length ?? 0));
     return range;
   }
-  function createTextToSpeech(status, getState2, t2) {
+  function createTextToSpeech(status, getState2, t2, getCurrentParagraph = () => null) {
     let utterance = null;
     let speechRoot = null;
     let baseOffset = 0;
@@ -3177,9 +3480,29 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           offset = prefix.toString().length;
         } catch {
         }
-        return { root, text: selection.toString(), offset };
+        return {
+          root,
+          text: selection.toString(),
+          offset,
+          languageElement: element?.closest("[lang]") ?? null
+        };
       }
-      return { root: document.body, text: "", offset: -1 };
+      const paragraph = getCurrentParagraph();
+      const text2 = paragraph?.textContent ?? "";
+      if (paragraph && text2.trim()) {
+        return {
+          root: paragraph,
+          text: text2,
+          offset: 0,
+          languageElement: paragraph.closest("[lang]")
+        };
+      }
+      return {
+        root: document.body,
+        text: "",
+        offset: -1,
+        languageElement: null
+      };
     }
     function start() {
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
@@ -3209,7 +3532,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         });
       }
       utterance = new SpeechSynthesisUtterance(source.text);
-      utterance.lang = detectLanguage(getState2().language);
+      utterance.lang = source.languageElement?.getAttribute("lang")?.trim() || detectLanguage(getState2().language);
       utterance.rate = getState2().speechRate;
       utterance.onboundary = (event) => highlightSentence(event.charIndex || 0);
       utterance.onend = () => {
@@ -3529,6 +3852,40 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         flex: 1;
       }
 
+      .view-mode-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-bottom: 12px;
+        padding: 4px;
+        border-radius: 10px;
+        background: #f0f1f3;
+      }
+      .view-mode-btn {
+        min-height: 44px;
+        padding: 8px;
+        border: 1px solid #d6dae1;
+        border-radius: 8px;
+        background: #fff;
+        color: #333;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .view-mode-btn.active {
+        border-color: #005fcc;
+        background: #e6f0ff;
+        color: #005fcc;
+      }
+      .view-mode-btn:focus-visible {
+        outline: 3px solid #ff6600;
+        outline-offset: 2px;
+      }
+      .speech-status:empty {
+        display: none;
+      }
+
       /* ── Settings Search ────────────────────────────────────── */
       .settings-search {
         display: flex;
@@ -3605,6 +3962,35 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
       /* ── Tab Panels ─────────────────────────────────────────── */
       .tab-panel.hidden { display: none !important; }
+      .simple-view-options {
+        display: none;
+        margin-top: 16px;
+      }
+      .simple-view-options .range-row,
+      .simple-view-options .toggle-row {
+        margin-bottom: 8px;
+        padding: 10px;
+        border: 1px solid #e3e8ef;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+      .simple-view-options .contrast-grid {
+        margin-bottom: 12px;
+      }
+      #a11y-panel[data-simple-view="true"]:not(.searching) .language-row,
+      #a11y-panel[data-simple-view="true"]:not(.searching) .widget-theme-row,
+      #a11y-panel[data-simple-view="true"]:not(.searching) .tabs,
+      #a11y-panel[data-simple-view="true"]:not(.searching) #tab-display,
+      #a11y-panel[data-simple-view="true"]:not(.searching) #tab-reading,
+      #a11y-panel[data-simple-view="true"]:not(.searching) #reset-all {
+        display: none !important;
+      }
+      #a11y-panel[data-simple-view="true"]:not(.searching) #simple-profile-options {
+        display: block !important;
+      }
+      #a11y-panel[data-simple-view="true"]:not(.searching) #simple-view-options {
+        display: block;
+      }
 
       /* ── Section Labels ─────────────────────────────────────── */
       .section-label {
@@ -3784,6 +4170,15 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         font-weight: 600;
         font-size: 16px;
         color: #333;
+      }
+      .toggle-description {
+        display: block;
+        max-width: 34rem;
+        margin-top: 4px;
+        color: #555;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.4;
       }
       .toggle {
         width: 48px;
@@ -4004,6 +4399,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         text-decoration: underline;
         overflow-wrap: anywhere;
       }
+      .page-outline a.current {
+        border-radius: 4px;
+        background: #e6f0ff;
+        color: #003b7a;
+        font-weight: 700;
+        text-decoration-thickness: 2px;
+      }
       .profile-disclosure {
         margin: 16px 0;
         border: 1px solid #aebdce;
@@ -4147,6 +4549,19 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       :host([data-dark-theme]) .settings-search input::placeholder {
         color: #aeb8c6;
       }
+      :host([data-dark-theme]) .view-mode-switch {
+        background: #181818;
+      }
+      :host([data-dark-theme]) .view-mode-btn {
+        border-color: #5a5a5a;
+        background: #242424;
+        color: #cbd5e1;
+      }
+      :host([data-dark-theme]) .view-mode-btn.active {
+        border-color: #93c5fd;
+        background: #505050;
+        color: #fff;
+      }
       :host([data-dark-theme]) .panel-title,
       :host([data-dark-theme]) .stepper-value {
         color: #f1f5f9;
@@ -4166,6 +4581,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       :host([data-dark-theme]) .reading-aids-grid > .info-row {
         background: #383838;
       }
+      :host([data-dark-theme]) .simple-view-options .range-row,
+      :host([data-dark-theme]) .simple-view-options .toggle-row {
+        border-color: #4a4a4a;
+        background: #383838;
+      }
       :host([data-dark-theme]) .icon-btn:hover {
         background: #4a4a4a;
       }
@@ -4179,6 +4599,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       :host([data-dark-theme]) .stepper-btn,
       :host([data-dark-theme]) .align-btn,
       :host([data-dark-theme]) .toggle-label,
+      :host([data-dark-theme]) .toggle-description,
       :host([data-dark-theme]) .range-row,
       :host([data-dark-theme]) .select-row,
       :host([data-dark-theme]) .info-row,
@@ -4243,6 +4664,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       :host([data-dark-theme]) .calm-notice button,
       :host([data-dark-theme]) .page-outline a {
         color: #e0e0e0;
+      }
+      :host([data-dark-theme]) .page-outline a.current {
+        background: #383838;
+        color: #93c5fd;
       }
       :host([data-dark-theme]) .calm-notice.assertive {
         background: #450a0a;
@@ -4311,12 +4736,29 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     select.innerHTML = languageOptions(state2, t2, displayLanguage);
     select.value = String(state2.language);
   }
+  function syncProfileButtons(root, profile) {
+    root.querySelectorAll(".profile-btn").forEach((button) => {
+      const active = button.dataset.profile === profile;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+  function syncViewMode(root, simpleView) {
+    const panel = root.querySelector("#a11y-panel");
+    if (panel) panel.dataset.simpleView = String(simpleView);
+    root.querySelectorAll("[data-view-mode]").forEach((button) => {
+      const active = button.dataset.viewMode === (simpleView ? "simple" : "all");
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
   function selectRow(state2, t2, options) {
+    const className = options.extraClass ? ` ${options.extraClass}` : "";
     const choices = options.options.map(
       (option) => `<option value="${option.value}"${selectedAttribute(state2, options.setting, option.value)} data-i18n="${option.labelKey}">${t2(option.labelKey)}</option>`
     ).join("");
     return `
-    <label class="select-row" for="${options.id}">
+    <label class="select-row${className}" for="${options.id}">
       ${text(options.labelKey, t2)}
       <select id="${options.id}" data-setting="${options.setting}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}">
         ${choices}
@@ -4333,11 +4775,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   }
   function toggleRow(state2, t2, options) {
     const className = options.extraClass ? ` ${options.extraClass}` : "";
-    const description = options.extraClass ? `<span class="link-highlight-description" id="link-highlight-description" data-i18n="highlightLinksDescription">${t2("highlightLinksDescription")}</span>` : "";
+    const description = options.descriptionKey ? `<span class="toggle-description" id="${options.setting}-description" data-i18n="${options.descriptionKey}">${t2(options.descriptionKey)}</span>` : options.extraClass ? `<span class="link-highlight-description" id="link-highlight-description" data-i18n="highlightLinksDescription">${t2("highlightLinksDescription")}</span>` : "";
+    const describedBy = options.descriptionKey ? ` aria-describedby="${options.setting}-description"` : options.extraClass ? ' aria-describedby="link-highlight-description"' : "";
     return `
     <div class="toggle-row${className}">
       <span class="toggle-label">${text(options.labelKey, t2)}${description}</span>
-      <button class="toggle" role="switch" aria-checked="${state2[options.setting]}" data-toggle="${options.setting}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}"${options.extraClass ? ' aria-describedby="link-highlight-description"' : ""}>
+      <button class="toggle" role="switch" aria-checked="${state2[options.setting]}" data-toggle="${options.setting}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}"${describedBy}>
         <span class="toggle-thumb"></span>
       </button>
     </div>`;
@@ -4373,11 +4816,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           </svg>
         </button>
 
-        <div id="a11y-panel" class="panel hidden" role="dialog" data-i18n-label="settingsDialog" aria-label="${t2("settingsDialog")}" tabindex="-1">
+        <div id="a11y-panel" class="panel hidden" data-simple-view="${state2.simpleView}" role="dialog" data-i18n-label="settingsDialog" aria-label="${t2("settingsDialog")}" tabindex="-1">
           <div class="panel-header">
             <div class="panel-heading">
               <span class="panel-title" data-i18n="settings">${t2("settings")}</span>
               <span id="save-status" class="save-status" role="status" aria-live="polite" aria-atomic="true"></span>
+              <span id="profile-status" class="save-status" role="status" aria-live="polite" aria-atomic="true"></span>
             </div>
             <button id="a11y-close" class="icon-btn" data-i18n-label="closePanel" aria-label="${t2("closePanel")}" data-i18n-title="close" title="${t2("close")}">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
@@ -4386,6 +4830,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             </button>
           </div>
           <div class="panel-body">
+            <div class="view-mode-switch" role="group" data-i18n-label="panelViewMode" aria-label="${t2("panelViewMode")}">
+              <button class="view-mode-btn" type="button" data-view-mode="simple" aria-pressed="${state2.simpleView}" data-i18n="simpleView">${t2("simpleView")}</button>
+              <button class="view-mode-btn" type="button" data-view-mode="all" aria-pressed="${!state2.simpleView}" data-i18n="allSettings">${t2("allSettings")}</button>
+            </div>
+            <div id="speech-status" class="inline-status speech-status" role="status" aria-live="polite"></div>
 
             <label class="select-row language-row" for="language-select">
               ${text("language", t2)}
@@ -4399,6 +4848,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       labelKey: "widgetAppearance",
       setting: "widgetTheme",
       ariaKey: "widgetAppearance",
+      extraClass: "widget-theme-row",
       options: [
         { value: "system", labelKey: "system" },
         { value: "light", labelKey: "light" },
@@ -4413,36 +4863,57 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
               </svg>
               <input id="settings-search" type="search" data-i18n-placeholder="searchSettings" placeholder="${t2("searchSettings")}" data-i18n-label="searchSettings" aria-label="${t2("searchSettings")}" autocomplete="off">
             </div>
-            <p id="settings-search-empty" class="settings-search-empty" hidden data-i18n="noSettingsFound">${t2("noSettingsFound")}</p>
+            <p id="settings-search-empty" class="settings-search-empty" role="status" aria-live="polite" aria-atomic="true" hidden data-i18n="noSettingsFound">${t2("noSettingsFound")}</p>
 
             <nav class="tabs" role="tablist" data-i18n-label="settingsCategories" aria-label="${t2("settingsCategories")}">
-              <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-profiles" id="btn-profiles" data-i18n="profiles">${t2("profiles")}</button>
               <button class="tab" role="tab" aria-selected="false" aria-controls="tab-display" id="btn-display" tabindex="-1" data-i18n="display">${t2("display")}</button>
-              <button class="tab" role="tab" aria-selected="false" aria-controls="tab-reading" id="btn-reading" tabindex="-1" data-i18n="readingAids">${t2("readingAids")}</button>
+              <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-reading" id="btn-reading" data-i18n="readingAids">${t2("readingAids")}</button>
             </nav>
 
-            <div class="tab-panel" id="tab-profiles" role="tabpanel" aria-labelledby="btn-profiles">
+            <div class="tab-panel hidden" id="simple-profile-options">
               <div class="section-label" data-i18n="presets">${t2("presets")}</div>
               <div class="profile-grid">
-                <button class="profile-btn" data-profile="vision" data-i18n-label="enableVisualProfile" aria-label="${t2("enableVisualProfile")}">
+                <button class="profile-btn" data-profile="vision" aria-pressed="${state2.profile === "vision"}" data-i18n-label="visualImpairment" aria-label="${t2("visualImpairment")}">
                   <span class="profile-icon">👁</span><span class="profile-name" data-i18n="visualImpairment">${t2("visualImpairment")}</span>
                 </button>
-                <button class="profile-btn" data-profile="dyslexie" data-i18n-label="enableDyslexiaProfile" aria-label="${t2("enableDyslexiaProfile")}">
+                <button class="profile-btn" data-profile="dyslexie" aria-pressed="${state2.profile === "dyslexie"}" data-i18n-label="dyslexia" aria-label="${t2("dyslexia")}">
                   <span class="profile-icon">📖</span><span class="profile-name" data-i18n="dyslexia">${t2("dyslexia")}</span>
                 </button>
-                <button class="profile-btn" data-profile="adhs" data-i18n-label="enableAdhdMode" aria-label="${t2("enableAdhdMode")}">
+                <button class="profile-btn" data-profile="adhs" aria-pressed="${state2.profile === "adhs"}" data-i18n-label="adhdMode" aria-label="${t2("adhdMode")}">
                   <span class="profile-icon">🧠</span><span class="profile-name" data-i18n="adhdMode">${t2("adhdMode")}</span>
                 </button>
-                <button class="profile-btn" data-profile="motor" data-i18n-label="enableMotorProfile" aria-label="${t2("enableMotorProfile")}">
+                <button class="profile-btn" data-profile="motor" aria-pressed="${state2.profile === "motor"}" data-i18n-label="motorSkills" aria-label="${t2("motorSkills")}">
                   <span class="profile-icon">🖱</span><span class="profile-name" data-i18n="motorSkills">${t2("motorSkills")}</span>
                 </button>
-                <button class="profile-btn" data-profile="kognitiv" data-i18n-label="enableCognitiveProfile" aria-label="${t2("enableCognitiveProfile")}">
+                <button class="profile-btn" data-profile="kognitiv" aria-pressed="${state2.profile === "kognitiv"}" data-i18n-label="cognitive" aria-label="${t2("cognitive")}">
                   <span class="profile-icon">💡</span><span class="profile-name" data-i18n="cognitive">${t2("cognitive")}</span>
                 </button>
-                <button class="profile-btn" data-profile="epilepsie" data-i18n-label="enableEpilepsyProfile" aria-label="${t2("enableEpilepsyProfile")}">
+                <button class="profile-btn" data-profile="epilepsie" aria-pressed="${state2.profile === "epilepsie"}" data-i18n-label="epilepsy" aria-label="${t2("epilepsy")}">
                   <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="epilepsy">${t2("epilepsy")}</span>
                 </button>
               </div>
+              ${toggleRow(state2, t2, { labelKey: "largeTargets", setting: "largeTargets", ariaKey: "enableLargeTargets" })}
+            </div>
+
+            <div id="simple-view-options" class="simple-view-options">
+              ${rangeRow(state2, t2, { id: "simple-text-size", labelKey: "textSize", setting: "textSize", ariaKey: "fontSize", min: 60, max: 400, step: 10 })}
+              ${rangeRow(state2, t2, { id: "simple-line-height", labelKey: "lineHeight", setting: "lineHeight", ariaKey: "lineHeight", min: 60, max: 220, step: 5 })}
+              <div class="section-label" data-i18n="contrast">${t2("contrast")}</div>
+              <div class="contrast-grid">
+                <button class="contrast-btn${state2.contrast === "normal" ? " active" : ""}" data-contrast="normal" aria-pressed="${state2.contrast === "normal"}" data-i18n="normal">${t2("normal")}</button>
+                <button class="contrast-btn${state2.contrast === "dark" ? " active" : ""}" data-contrast="dark" aria-pressed="${state2.contrast === "dark"}" data-i18n="dark">${t2("dark")}</button>
+                <button class="contrast-btn${state2.contrast === "light" ? " active" : ""}" data-contrast="light" aria-pressed="${state2.contrast === "light"}" data-i18n="light">${t2("light")}</button>
+                <button class="contrast-btn${state2.contrast === "high" ? " active" : ""}" data-contrast="high" aria-pressed="${state2.contrast === "high"}" data-i18n="highContrast">${t2("highContrast")}</button>
+              </div>
+              ${toggleRow(state2, t2, { labelKey: "keyboardNavigation", setting: "keyboardNavigation", ariaKey: "enableKeyboardNavigation", descriptionKey: "keyboardNavigationDescription" })}
+              ${toggleRow(state2, t2, { labelKey: "stopAnimations", setting: "reduceDistractions", ariaKey: "stopAnimations" })}
+              <div class="section-label" data-i18n="readAloud">${t2("readAloud")}</div>
+              <div class="action-row">
+                <button class="action-btn" type="button" data-speech="play" data-i18n-label="readAloudSelection" aria-label="${t2("readAloudSelection")}" data-i18n="readAloud">${t2("readAloud")}</button>
+                <button class="action-btn" type="button" data-speech="pause" data-i18n-label="pauseReading" aria-label="${t2("pauseReading")}" data-i18n="pause">${t2("pause")}</button>
+                <button class="action-btn" type="button" data-speech="stop" data-i18n-label="stopReading" aria-label="${t2("stopReading")}" data-i18n="stop">${t2("stop")}</button>
+              </div>
+              <p class="speech-hint" data-i18n="speechStartHint">${t2("speechStartHint")}</p>
             </div>
 
             <div class="tab-panel hidden" id="tab-display" role="tabpanel" aria-labelledby="btn-display">
@@ -4466,7 +4937,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
               </div>
             </div>
 
-            <div class="tab-panel hidden" id="tab-reading" role="tabpanel" aria-labelledby="btn-reading">
+            <div class="tab-panel" id="tab-reading" role="tabpanel" aria-labelledby="btn-reading">
               <details class="profile-disclosure" data-profile-settings="general" open>
                 <summary data-i18n="generalReadingAids">${t2("generalReadingAids")}</summary>
                 <div class="profile-settings-content reading-aids-grid">
@@ -4503,7 +4974,6 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   </div>
                   <p class="speech-hint" data-i18n="speechStartHint">${t2("speechStartHint")}</p>
                   ${rangeRow(state2, t2, { id: "speech-rate", labelKey: "speechRate", setting: "speechRate", ariaKey: "speechRate", min: 0.7, max: 1.5, step: 0.1 })}
-                  <div id="speech-status" class="inline-status" role="status" aria-live="polite"></div>
                 </div>
               </details>
 
@@ -4711,6 +5181,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     const searchEmpty = shadow.querySelector(
       "#settings-search-empty"
     );
+    const panel = shadow.querySelector("#a11y-panel");
+    const viewModeButtons = Array.from(
+      shadow.querySelectorAll("[data-view-mode]")
+    );
     const tabButtons = Array.from(
       shadow.querySelectorAll("button.tab")
     );
@@ -4719,15 +5193,35 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     );
     const originalDetails = /* @__PURE__ */ new Map();
     const searchableSelector = ".profile-btn, .toggle-row, .range-row, .select-row, .stepper-row, .contrast-btn, .align-btn, .action-row, .timer-settings, .info-row, .section-label, .profile-disclosure > summary";
+    viewModeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.viewMode;
+        if (mode !== "simple" && mode !== "all") return;
+        setSetting("simpleView", mode === "simple");
+        hooks.applyChange();
+        hooks.onViewModeChange(mode);
+      });
+    });
+    function updateSearchEmpty(noResults) {
+      if (!searchEmpty) return;
+      if (noResults && searchEmpty.hidden) {
+        searchEmpty.hidden = false;
+        searchEmpty.textContent = ctx.t("noSettingsFound");
+      } else if (!noResults && !searchEmpty.hidden) {
+        searchEmpty.textContent = "";
+        searchEmpty.hidden = true;
+      }
+    }
     searchInput?.addEventListener("input", () => {
       const query = searchInput.value.trim().toLocaleLowerCase();
+      panel?.classList.toggle("searching", Boolean(query));
       if (!query) {
-        searchEmpty?.setAttribute("hidden", "");
+        updateSearchEmpty(false);
         tabButtons.forEach((button) => {
           button.hidden = false;
         });
-        tabPanels.forEach((panel) => {
-          panel.hidden = false;
+        tabPanels.forEach((panel2) => {
+          panel2.hidden = false;
         });
         shadow.querySelectorAll(searchableSelector).forEach((element) => {
           element.hidden = false;
@@ -4739,10 +5233,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         const activeTab = tabButtons.find(
           (button) => button.classList.contains("active")
         );
-        tabPanels.forEach((panel) => {
-          panel.classList.toggle(
+        tabPanels.forEach((panel2) => {
+          panel2.classList.toggle(
             "hidden",
-            panel.id !== activeTab?.getAttribute("aria-controls")
+            panel2.id !== activeTab?.getAttribute("aria-controls")
           );
         });
         return;
@@ -4782,25 +5276,30 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         button.hidden = false;
       });
       let firstMatchingPanel = null;
-      tabPanels.forEach((panel) => {
+      tabPanels.forEach((panel2) => {
         const tabButton = tabButtons.find(
-          (button) => button.getAttribute("aria-controls") === panel.id
+          (button) => button.getAttribute("aria-controls") === panel2.id
         );
         const tabMatches = tabButton ? `${tabButton.textContent ?? ""}`.toLocaleLowerCase().includes(query) : false;
         const hasMatch = tabMatches || Array.from(
-          panel.querySelectorAll(searchableSelector)
+          panel2.querySelectorAll(searchableSelector)
         ).some((candidate) => matches.has(candidate));
-        panel.hidden = !hasMatch;
-        panel.classList.toggle("hidden", !hasMatch);
-        if (hasMatch && !firstMatchingPanel) firstMatchingPanel = panel;
+        panel2.hidden = !hasMatch;
+        panel2.classList.toggle("hidden", !hasMatch);
+        if (hasMatch && !firstMatchingPanel) firstMatchingPanel = panel2;
       });
-      tabButtons.forEach((button) => {
-        const active = button.getAttribute("aria-controls") === firstMatchingPanel?.id;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-selected", String(active));
-        button.setAttribute("tabindex", active ? "0" : "-1");
-      });
-      searchEmpty?.toggleAttribute("hidden", firstMatchingPanel !== null);
+      const matchingTabButton = firstMatchingPanel ? tabButtons.find(
+        (button) => button.getAttribute("aria-controls") === firstMatchingPanel?.id
+      ) : void 0;
+      if (matchingTabButton) {
+        tabButtons.forEach((button) => {
+          const active = button === matchingTabButton;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+          button.setAttribute("tabindex", active ? "0" : "-1");
+        });
+      }
+      updateSearchEmpty(firstMatchingPanel === null);
     });
     ctx.shadow.querySelector("#language-select")?.addEventListener("change", (event) => {
       const value = event.currentTarget.value;
@@ -4812,10 +5311,18 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       button.addEventListener("click", () => {
         const profile = button.dataset.profile;
         if (!profile) return;
+        const profileName = button.querySelector(".profile-name")?.textContent?.trim() || profile;
         const preset = PROFILE_PRESETS[profile];
         const state2 = getState();
         if (preset) {
-          if (state2.profile !== profile) {
+          if (state2.profile === profile) {
+            Object.keys(preset).forEach((key) => {
+              Object.assign(state2, {
+                [key]: DEFAULTS[key]
+              });
+            });
+            state2.profile = null;
+          } else {
             const previous = state2.profile ? PROFILE_PRESETS[state2.profile] : void 0;
             if (previous) {
               Object.keys(previous).forEach((key) => {
@@ -4842,12 +5349,14 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         shadow.querySelectorAll("[data-profile-settings]").forEach((details) => {
           details.toggleAttribute(
             "open",
-            details.dataset.profileSettings === "general" || details.dataset.profileSettings === profile
+            details.dataset.profileSettings === "general" || state2.profile === profile && details.dataset.profileSettings === profile
           );
           if (details.hasAttribute("open")) scrollTarget = details;
         });
         hooks.applyChange();
-        if (preset) hooks.onPresetApplied(scrollTarget);
+        hooks.onProfileChange(profileName, state2.profile === profile);
+        if (preset && state2.profile === profile)
+          hooks.onPresetApplied(scrollTarget);
       });
     });
     shadow.querySelector("#reset-all")?.addEventListener("click", hooks.onReset);
@@ -5119,10 +5628,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     const speech = createTextToSpeech(
       get(shadow, "#speech-status"),
       getState,
-      t2
+      t2,
+      dynamic.getCurrentParagraph
     );
     const tabs = setupTabs(shadow);
     const theme = setupWidgetTheme(host, getState);
+    const keyboardNavigation = createKeyboardNavigation();
     function refreshDynamicText() {
       pomodoro.refreshText();
       readingTime.refreshText();
@@ -5132,13 +5643,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     function syncUI() {
       theme.update();
+      keyboardNavigation.setEnabled(getState().keyboardNavigation);
       updateLanguageOptions(languageSelect, getState(), language(), t2);
-      shadow.querySelectorAll(".profile-btn").forEach((button) => {
-        button.classList.toggle(
-          "active",
-          button.dataset.profile === getState().profile
-        );
-      });
+      syncViewMode(shadow, getState().simpleView);
+      syncProfileButtons(shadow, getState().profile);
       shadow.querySelectorAll(".contrast-btn").forEach((button) => {
         const active = button.dataset.contrast === getState().contrast;
         button.classList.toggle("active", active);
@@ -5182,8 +5690,18 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     setupControls(ctx, {
       applyChange,
+      onViewModeChange: () => {
+        if (!panel.classList.contains("searching")) {
+          tabs.switchTab("btn-reading");
+        }
+      },
       onLanguageChange: () => {
         const current = language();
+        const profileStatus = shadow.getElementById("profile-status");
+        if (profileStatus) {
+          profileStatus.textContent = "";
+          profileStatus.classList.remove("visible");
+        }
         host.lang = current;
         setDocumentLanguage(current);
         applyTranslations(shadow, current);
@@ -5194,6 +5712,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       onReset: () => {
         speech.stop();
         resetState();
+        const profileStatus = shadow.getElementById("profile-status");
+        if (profileStatus) {
+          profileStatus.textContent = "";
+          profileStatus.classList.remove("visible");
+        }
         pomodoro.reset();
         magnifier.clear();
         readingTime.resetScope();
@@ -5201,7 +5724,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         shadow.querySelectorAll("[data-profile-settings]").forEach((details) => {
           details.open = details.dataset.profileSettings === "general";
         });
-        tabs.switchTab("btn-profiles");
+        tabs.switchTab("btn-reading");
         applyTranslations(shadow, language());
         syncUI();
         if (originalDocumentLanguage === null) {
@@ -5213,6 +5736,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         ctx.save();
       },
       onPresetApplied: (scrollTarget) => {
+        if (getState().simpleView) return;
         tabs.switchTab("btn-reading");
         if (!scrollTarget) return;
         window.requestAnimationFrame(() => {
@@ -5221,6 +5745,14 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             behavior: motion.shouldReduceMotion() ? "auto" : "smooth"
           });
         });
+      },
+      onProfileChange: (profileName, enabled) => {
+        const status = shadow.getElementById("profile-status");
+        if (!status) return;
+        status.textContent = t2(enabled ? "profileEnabled" : "profileDisabled", {
+          profile: profileName
+        });
+        status.classList.add("visible");
       },
       onSpeech: (action) => {
         if (action === "play") speech.start();
@@ -5277,7 +5809,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         panel.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         )
-      );
+      ).filter((element) => element.getClientRects().length > 0);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -5376,6 +5908,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       init_page_outline();
       init_dynamic_content();
       init_focus_mode();
+      init_keyboard_navigation();
       init_pomodoro();
       init_reading_magnifier();
       init_reading_progress();
