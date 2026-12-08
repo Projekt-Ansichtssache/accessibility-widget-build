@@ -68,7 +68,16 @@
         colorTheme: "normal",
         reducedSaturation: false,
         calmNotifications: true,
-        rulerHeight: 100
+        rulerHeight: 100,
+        // Motor accessibility additions
+        widgetPosition: "bottom-left",
+        closeOnOutsideClick: true,
+        largeCursor: false,
+        strongFocusRing: false,
+        targetSpacing: false,
+        doubleClickProtection: false,
+        dwellClick: false,
+        dwellTime: 1200
       };
       STEPPERS = {
         textSize: { step: 10, min: 60, max: 400 },
@@ -290,7 +299,14 @@
         readingTimeApprox: "ca. {minutes} Min.",
         searchSettings: "Einstellungen suchen",
         noSettingsFound: "Keine passenden Einstellungen gefunden",
-        speechStartHint: "Markiere die gewünschte Textstelle, um sie vorzulesen."
+        speechStartHint: "Markiere die gewünschte Textstelle, um sie vorzulesen.",
+        decreaseValue: "Wert verringern",
+        increaseValue: "Wert erhöhen",
+        widgetPosition: "Widget-Position",
+        positionBottomLeft: "Unten links",
+        positionBottomRight: "Unten rechts",
+        positionTopLeft: "Oben links",
+        positionTopRight: "Oben rechts"
       };
     }
   });
@@ -484,7 +500,14 @@
         readingTimeApprox: "approx. {minutes} min",
         searchSettings: "Search settings",
         noSettingsFound: "No matching settings found",
-        speechStartHint: "Select the text you want read aloud, then press Read aloud."
+        speechStartHint: "Select the text you want read aloud, then press Read aloud.",
+        decreaseValue: "Decrease value",
+        increaseValue: "Increase value",
+        widgetPosition: "Widget position",
+        positionBottomLeft: "Bottom left",
+        positionBottomRight: "Bottom right",
+        positionTopLeft: "Top left",
+        positionTopRight: "Top right"
       };
     }
   });
@@ -678,7 +701,14 @@
         readingTimeApprox: "aprox. {minutes} min",
         searchSettings: "Buscar ajustes",
         noSettingsFound: "No se encontraron ajustes",
-        speechStartHint: "Selecciona el texto que quieres escuchar y pulsa «Leer en voz alta»."
+        speechStartHint: "Selecciona el texto que quieres escuchar y pulsa «Leer en voz alta».",
+        decreaseValue: "Disminuir valor",
+        increaseValue: "Aumentar valor",
+        widgetPosition: "Posición del widget",
+        positionBottomLeft: "Abajo a la izquierda",
+        positionBottomRight: "Abajo a la derecha",
+        positionTopLeft: "Arriba a la izquierda",
+        positionTopRight: "Arriba a la derecha"
       };
     }
   });
@@ -872,7 +902,14 @@
         readingTimeApprox: "env. {minutes} min",
         searchSettings: "Rechercher dans les paramètres",
         noSettingsFound: "Aucun paramètre correspondant",
-        speechStartHint: "Sélectionnez le texte à lire, puis appuyez sur « Lire à voix haute »."
+        speechStartHint: "Sélectionnez le texte à lire, puis appuyez sur « Lire à voix haute ».",
+        decreaseValue: "Diminuer la valeur",
+        increaseValue: "Augmenter la valeur",
+        widgetPosition: "Position du widget",
+        positionBottomLeft: "En bas à gauche",
+        positionBottomRight: "En bas à droite",
+        positionTopLeft: "En haut à gauche",
+        positionTopRight: "En haut à droite"
       };
     }
   });
@@ -1066,7 +1103,14 @@
         readingTimeApprox: "ca. {minutes} min",
         searchSettings: "Instellingen zoeken",
         noSettingsFound: "Geen overeenkomende instellingen gevonden",
-        speechStartHint: "Selecteer de tekst die je wilt horen en druk op ‘Voorlezen’."
+        speechStartHint: "Selecteer de tekst die je wilt horen en druk op ‘Voorlezen’.",
+        decreaseValue: "Waarde verlagen",
+        increaseValue: "Waarde verhogen",
+        widgetPosition: "Widgetpositie",
+        positionBottomLeft: "Onder links",
+        positionBottomRight: "Onder rechts",
+        positionTopLeft: "Boven links",
+        positionTopRight: "Boven rechts"
       };
     }
   });
@@ -1306,6 +1350,13 @@
           constrainLineWidth: true,
           reduceDistractions: true,
           calmNotifications: true
+        },
+        motor: {
+          strongFocusRing: true,
+          targetSpacing: true,
+          reduceDistractions: true,
+          closeOnOutsideClick: false,
+          lineHeight: 130
         }
       };
       PREVIOUS_DYSLEXIA_PRESETS = [
@@ -1459,7 +1510,32 @@
         source.calmNotifications,
         DEFAULTS.calmNotifications
       ),
-      rulerHeight: numberValue(source.rulerHeight, DEFAULTS.rulerHeight)
+      rulerHeight: numberValue(source.rulerHeight, DEFAULTS.rulerHeight),
+      // Motor accessibility additions
+      widgetPosition: oneOf(
+        source.widgetPosition,
+        ["bottom-left", "bottom-right", "top-left", "top-right"],
+        DEFAULTS.widgetPosition
+      ),
+      closeOnOutsideClick: booleanValue(
+        source.closeOnOutsideClick,
+        DEFAULTS.closeOnOutsideClick
+      ),
+      largeCursor: booleanValue(source.largeCursor, DEFAULTS.largeCursor),
+      strongFocusRing: booleanValue(
+        source.strongFocusRing,
+        DEFAULTS.strongFocusRing
+      ),
+      targetSpacing: booleanValue(source.targetSpacing, DEFAULTS.targetSpacing),
+      doubleClickProtection: booleanValue(
+        source.doubleClickProtection,
+        DEFAULTS.doubleClickProtection
+      ),
+      dwellClick: booleanValue(source.dwellClick, DEFAULTS.dwellClick),
+      dwellTime: Math.min(
+        3e3,
+        Math.max(500, numberValue(source.dwellTime, DEFAULTS.dwellTime))
+      )
     };
   }
   function migrateState(current) {
@@ -3823,8 +3899,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         color: #9b1c1c;
       }
       .icon-btn {
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
         border: none;
         background: transparent;
         border-radius: 8px;
@@ -3937,6 +4013,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .tab {
         flex: 1;
+        min-height: 44px;
         padding: 8px 6px;
         border: none;
         background: transparent;
@@ -3946,6 +4023,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         color: #555;
         cursor: pointer;
         transition: background 0.15s, color 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .tab:hover {
         color: #1a1a2e;
@@ -4053,6 +4133,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         gap: 6px;
       }
       .contrast-btn {
+        min-height: 44px;
         padding: 8px 4px;
         border: 2px solid #e8e8e8;
         background: #fafbfc;
@@ -4062,6 +4143,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         cursor: pointer;
         transition: border-color 0.15s, background 0.15s;
         color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .contrast-btn:hover {
         border-color: #005fcc;
@@ -4083,8 +4167,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         gap: 8px;
       }
       .stepper-btn {
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         border: 2px solid #ddd;
         background: #fafbfc;
         border-radius: 8px;
@@ -4107,15 +4191,49 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .stepper-btn.reset {
         margin-left: auto;
+        width: 44px;
+        height: 44px;
         font-size: 16px;
         color: #888;
         border-color: transparent;
         background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .stepper-btn.reset:hover {
         color: #d33;
         border-color: transparent;
         background: #fff0f0;
+      }
+      .range-stepper-btn {
+        width: 44px;
+        height: 44px;
+        border: 2px solid #ddd;
+        background: #fafbfc;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .range-stepper-btn:hover {
+        border-color: #005fcc;
+        background: #f0f7ff;
+      }
+      .range-stepper-btn:focus-visible {
+        outline: 3px solid #ff6600;
+        outline-offset: 2px;
+      }
+      .range-stepper-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        border-color: #ddd;
+        background: #f0f0f0;
       }
       .stepper-value {
         min-width: 60px;
@@ -4132,6 +4250,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .align-btn {
         flex: 1;
+        min-height: 44px;
         padding: 8px 6px;
         border: 2px solid #e8e8e8;
         background: #fafbfc;
@@ -4141,6 +4260,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         cursor: pointer;
         transition: border-color 0.15s, background 0.15s;
         color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .align-btn:hover {
         border-color: #005fcc;
@@ -4182,14 +4304,17 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .toggle {
         width: 48px;
-        height: 26px;
+        height: 44px;
         border: none;
-        border-radius: 13px;
+        border-radius: 22px;
         background: #ccc;
         position: relative;
         cursor: pointer;
         transition: background 0.2s;
         flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .toggle.on {
         background: #005fcc;
@@ -4200,8 +4325,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .toggle-thumb {
         position: absolute;
-        top: 3px;
-        left: 3px;
+        top: 12px;
+        left: 4px;
         width: 20px;
         height: 20px;
         background: #fff;
@@ -4211,7 +4336,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         pointer-events: none;
       }
       .toggle.on .toggle-thumb {
-        transform: translateX(22px);
+        transform: translateX(20px);
       }
 
       .range-row,
@@ -4241,7 +4366,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .select-row select,
       .timer-settings input {
-        min-height: 42px;
+        min-height: 44px;
         max-width: 62%;
         padding: 6px 8px;
         border: 1px solid #767676;
@@ -4374,7 +4499,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         font-size: 14px;
       }
       .calm-notice button {
-        min-height: 40px;
+        min-height: 44px;
         border: 0;
         background: transparent;
         color: #004b9b;
@@ -4771,6 +4896,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     <label class="range-row" for="${options.id}">
       <span>${text(options.labelKey, t2)} <output data-value-for="${options.setting}">${output}</output></span>
       <input id="${options.id}" class="range-control" type="range" min="${options.min}" max="${options.max}" step="${options.step}" data-setting="${options.setting}" value="${String(state2[options.setting])}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}">
+      <button class="range-stepper-btn" data-action="${options.setting}-down" data-i18n-label="decreaseValue" aria-label="${t2("decreaseValue")}">−</button>
+      <button class="range-stepper-btn" data-action="${options.setting}-up" data-i18n-label="increaseValue" aria-label="${t2("increaseValue")}">+</button>
     </label>`;
   }
   function toggleRow(state2, t2, options) {
@@ -4965,6 +5092,19 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   ${toggleRow(state2, t2, { labelKey: "markHeadings", setting: "headingHighlight", ariaKey: "markHeadings" })}
                   ${toggleRow(state2, t2, { labelKey: "grayscale", setting: "grayscale", ariaKey: "enableGrayscale" })}
                   ${toggleRow(state2, t2, { labelKey: "readingMagnifier", setting: "readingMagnifier", ariaKey: "enableReadingMagnifier" })}
+
+                  ${selectRow(state2, t2, {
+      id: "widget-position",
+      labelKey: "widgetPosition",
+      setting: "widgetPosition",
+      ariaKey: "widgetPosition",
+      options: [
+        { value: "bottom-left", labelKey: "positionBottomLeft" },
+        { value: "bottom-right", labelKey: "positionBottomRight" },
+        { value: "top-left", labelKey: "positionTopLeft" },
+        { value: "top-right", labelKey: "positionTopRight" }
+      ]
+    })}
 
                   <div class="section-label" data-i18n="readAloud">${t2("readAloud")}</div>
                   <div class="action-row">
@@ -5401,6 +5541,28 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         hooks.applyChange();
       });
     });
+    shadow.querySelectorAll(".range-stepper-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const [rawKey, action] = (button.dataset.action ?? "").split("-");
+        if (!rawKey || !action) return;
+        const input = shadow.querySelector(
+          `input.range-control[data-setting="${rawKey}"]`
+        );
+        if (!input) return;
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        const step = Number(input.step) || 1;
+        const current = Number(getState()[rawKey]) || 0;
+        if (action === "up") {
+          setValidatedSetting(rawKey, Math.min(max, current + step));
+        } else if (action === "down") {
+          setValidatedSetting(rawKey, Math.max(min, current - step));
+        } else {
+          return;
+        }
+        hooks.applyChange();
+      });
+    });
     shadow.querySelectorAll(".align-btn").forEach((button) => {
       button.addEventListener("click", () => {
         const value = button.dataset.align;
@@ -5675,6 +5837,23 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           output.textContent = key === "speechRate" ? `${Number(getState()[key]).toFixed(1)}×` : `${String(getState()[key])}%`;
         });
       });
+      shadow.querySelectorAll("input.range-control").forEach((input) => {
+        const key = input.dataset.setting;
+        if (!key) return;
+        const current = Number(getState()[key]) || 0;
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        shadow.querySelectorAll(
+          `.range-stepper-btn[data-action="${key}-down"]`
+        ).forEach((button) => {
+          button.disabled = current <= min;
+        });
+        shadow.querySelectorAll(
+          `.range-stepper-btn[data-action="${key}-up"]`
+        ).forEach((button) => {
+          button.disabled = current >= max;
+        });
+      });
       readingTime.sync();
       pomodoro.sync();
       progress.update();
@@ -5797,7 +5976,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       closePanel
     );
     document.addEventListener("click", (event) => {
-      if (panelOpen && !event.composedPath().includes(wrapper)) closePanel();
+      if (panelOpen && getState().closeOnOutsideClick && !event.composedPath().includes(wrapper))
+        closePanel();
     });
     shadow.addEventListener("keydown", (event) => {
       if (event instanceof KeyboardEvent && event.key === "Escape" && panelOpen)
