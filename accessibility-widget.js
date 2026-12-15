@@ -162,7 +162,7 @@
         dwellTime: "Verweilzeit",
         keyboardNavigation: "Tastaturbedienung ergänzen",
         enableKeyboardNavigation: "Tastaturbedienung für markierte Seitenelemente ergänzen",
-        keyboardNavigationDescription: "Ergänzt einen Tab-Stopp und die Enter-Taste für markierte eigene Links sowie Enter- und Leertaste für markierte eigene Schaltflächen ohne Tab-Stopp. Nicht alle Website-Steuerungen können erkannt werden.",
+        keyboardNavigationDescription: "Ergänzt Tastaturbedienung für erkannte eigene Links und Schaltflächen (Tab, Enter/Leertaste). Nicht alle Website-Elemente werden erkannt.",
         cognitive: "Kognitiv",
         enableCognitiveProfile: "Profil Kognitiv aktivieren",
         epilepsy: "Epilepsie",
@@ -378,7 +378,7 @@
         dwellTime: "Dwell time",
         keyboardNavigation: "Improve keyboard access",
         enableKeyboardNavigation: "Enable keyboard support for marked page controls",
-        keyboardNavigationDescription: "Adds a tab stop and Enter activation to marked custom links, and Enter/Space activation to marked custom buttons that lack a tab stop. It cannot make every site control keyboard-accessible.",
+        keyboardNavigationDescription: "Adds keyboard support to recognized custom links and buttons (Tab, Enter/Space). Some site controls may remain inaccessible.",
         cognitive: "Cognitive",
         enableCognitiveProfile: "Enable cognitive profile",
         epilepsy: "Epilepsy",
@@ -594,7 +594,7 @@
         dwellTime: "Tiempo de permanencia",
         keyboardNavigation: "Mejorar el acceso con teclado",
         enableKeyboardNavigation: "Activar el teclado para controles identificados de la página",
-        keyboardNavigationDescription: "Añade una parada de tabulación y activación con Intro a enlaces personalizados identificados, y activación con Intro/Espacio a botones identificados que no tengan esa parada. No puede hacer accesibles con teclado todos los controles del sitio.",
+        keyboardNavigationDescription: "Añade soporte de teclado a enlaces y botones personalizados reconocidos (Tabulador, Intro/Espacio). Algunos controles del sitio podrían seguir sin ser accesibles.",
         cognitive: "Cognitivo",
         enableCognitiveProfile: "Activar perfil cognitivo",
         epilepsy: "Epilepsia",
@@ -810,7 +810,7 @@
         dwellTime: "Durée de survol",
         keyboardNavigation: "Améliorer l’accès au clavier",
         enableKeyboardNavigation: "Activer le clavier pour les commandes identifiées de la page",
-        keyboardNavigationDescription: "Ajoute un arrêt de tabulation et l’activation avec Entrée aux liens personnalisés identifiés, et avec Entrée/Espace aux boutons personnalisés sans arrêt de tabulation. Tous les contrôles du site ne peuvent pas être rendus accessibles au clavier.",
+        keyboardNavigationDescription: "Ajoute la navigation au clavier aux liens et boutons personnalisés détectés (Tabulation, Entrée/Espace). Certains contrôles du site peuvent rester inaccessibles.",
         cognitive: "Cognitif",
         enableCognitiveProfile: "Activer le profil cognitif",
         epilepsy: "Épilepsie",
@@ -1026,7 +1026,7 @@
         dwellTime: "Stilhoudduur",
         keyboardNavigation: "Toetsenbordbediening verbeteren",
         enableKeyboardNavigation: "Toetsenbordbediening voor herkende elementen inschakelen",
-        keyboardNavigationDescription: "Voegt een tabstop en activering met Enter toe aan herkende aangepaste links, en met Enter/Spatie aan herkende knoppen zonder tabstop. Niet alle bedieningselementen op een website kunnen hiermee toetsenbordtoegankelijk worden gemaakt.",
+        keyboardNavigationDescription: "Voegt toetsenbordbediening toe aan herkende aangepaste links en knoppen (Tab, Enter/Spatie). Sommige bedieningselementen blijven mogelijk ontoegankelijk.",
         cognitive: "Cognitief",
         enableCognitiveProfile: "Cognitief profiel inschakelen",
         epilepsy: "Epilepsie",
@@ -1859,66 +1859,496 @@
   });
 
   // src/features/contrast.ts
+  function parseColor(value) {
+    const hex = value.match(/^#([0-9a-f]{3,8})$/i)?.[1];
+    if (hex) {
+      const expanded = hex.length === 3 || hex.length === 4 ? Array.from(hex, (character) => character + character).join("") : hex;
+      if (expanded.length === 6 || expanded.length === 8) {
+        return {
+          color: [
+            parseInt(expanded.slice(0, 2), 16),
+            parseInt(expanded.slice(2, 4), 16),
+            parseInt(expanded.slice(4, 6), 16)
+          ],
+          alpha: expanded.length === 8 ? parseInt(expanded.slice(6, 8), 16) / 255 : 1
+        };
+      }
+      return null;
+    }
+    const channels = value.match(/[\d.]+/g)?.map(Number);
+    if (!channels || channels.length < 3) return null;
+    return {
+      color: [channels[0], channels[1], channels[2]],
+      alpha: channels.length > 3 ? Math.max(0, Math.min(1, channels[3])) : 1
+    };
+  }
+  function relativeLuminance(color) {
+    const linear = color.map((channel) => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+  }
+  function contrastRatio(first, second) {
+    const luminances = [relativeLuminance(first), relativeLuminance(second)].sort(
+      (a, b) => b - a
+    );
+    return (luminances[0] + 0.05) / (luminances[1] + 0.05);
+  }
+  function getHighContrastPalette(background) {
+    const black = [0, 0, 0];
+    const white = [255, 255, 255];
+    const useBlack = contrastRatio(black, background) >= contrastRatio(white, background);
+    return useBlack ? { foreground: "#000000", outline: "#ffffff" } : { foreground: "#ffffff", outline: "#000000" };
+  }
+  function sampleGradient(backgroundImage) {
+    if (!backgroundImage.includes("gradient(")) return null;
+    const colorValues = backgroundImage.match(/rgba?\([^)]*\)|#[\da-f]{3,8}\b/gi) ?? [];
+    const colors = colorValues.map(parseColor).filter((layer) => layer !== null);
+    if (colors.length === 0) return null;
+    return {
+      color: [0, 1, 2].map(
+        (channel) => Math.round(
+          colors.reduce((sum, layer) => sum + layer.color[channel], 0) / colors.length
+        )
+      ),
+      alpha: colors.reduce((sum, layer) => sum + layer.alpha, 0) / colors.length
+    };
+  }
   function createContrastAdjustments(getState2) {
     const originals = /* @__PURE__ */ new Map();
+    const sampledImages = /* @__PURE__ */ new WeakMap();
+    const watchedImages = /* @__PURE__ */ new WeakSet();
+    const requestedBackgroundImages = /* @__PURE__ */ new Map();
+    const resolvedBackgroundImages = /* @__PURE__ */ new Map();
+    let canvas = null;
+    let context = null;
+    let imageSamplesForApply = /* @__PURE__ */ new Map();
+    function restoreElement(element, original) {
+      if (original.borderColor) {
+        element.style.setProperty(
+          "border-color",
+          original.borderColor,
+          original.borderPriority
+        );
+      } else {
+        element.style.removeProperty("border-color");
+      }
+      if (original.contrastColor) {
+        element.style.setProperty(
+          CONTRAST_COLOR_PROPERTY,
+          original.contrastColor,
+          original.contrastPriority
+        );
+      } else {
+        element.style.removeProperty(CONTRAST_COLOR_PROPERTY);
+      }
+      if (original.contrastLinkColor) {
+        element.style.setProperty(
+          CONTRAST_LINK_COLOR_PROPERTY,
+          original.contrastLinkColor,
+          original.contrastLinkPriority
+        );
+      } else {
+        element.style.removeProperty(CONTRAST_LINK_COLOR_PROPERTY);
+      }
+      if (original.contrastOutline) {
+        element.style.setProperty(
+          CONTRAST_OUTLINE_PROPERTY,
+          original.contrastOutline,
+          original.contrastOutlinePriority
+        );
+      } else {
+        element.style.removeProperty(CONTRAST_OUTLINE_PROPERTY);
+      }
+      for (const [property, value, priority] of [
+        ["-webkit-text-stroke", original.textStroke, original.textStrokePriority],
+        ["text-shadow", original.textShadow, original.textShadowPriority]
+      ]) {
+        if (value) element.style.setProperty(property, value, priority);
+        else element.style.removeProperty(property);
+      }
+    }
     function restore() {
       originals.forEach((original, element) => {
-        if (!element.isConnected) return;
-        if (original.value) {
-          element.style.setProperty(
-            "border-color",
-            original.value,
-            original.priority
-          );
-        } else {
-          element.style.removeProperty("border-color");
-        }
+        if (element.isConnected) restoreElement(element, original);
       });
       originals.clear();
     }
+    function sampleImage(image, point) {
+      const src = image.currentSrc || image.src;
+      const cached = sampledImages.get(image);
+      if (!point && cached?.src === src) return cached.color;
+      if (!image.complete || !image.naturalWidth || !image.naturalHeight) {
+        if (!watchedImages.has(image)) {
+          watchedImages.add(image);
+          image.addEventListener(
+            "load",
+            () => {
+              sampledImages.delete(image);
+              if (["dark", "light", "high"].includes(getState2().contrast))
+                apply();
+            },
+            { once: true }
+          );
+        }
+        return null;
+      }
+      canvas ?? (canvas = document.createElement("canvas"));
+      canvas.width = 1;
+      canvas.height = 1;
+      context = canvas.getContext("2d", { willReadFrequently: true });
+      if (!context)
+        throw new Error(
+          "Unable to create a canvas context for contrast sampling."
+        );
+      let color;
+      try {
+        if (point) {
+          context.drawImage(image, point.x, point.y, 1, 1, 0, 0, 1, 1);
+        } else {
+          context.drawImage(image, 0, 0, 1, 1);
+        }
+        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+        color = { color: [red, green, blue], alpha: alpha / 255 };
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "SecurityError") {
+          color = null;
+        } else {
+          throw error;
+        }
+      }
+      if (!point) sampledImages.set(image, { src, color });
+      return color;
+    }
+    function getBackgroundImagePoint(element, x, y, image) {
+      const rect = element.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const style = getComputedStyle(element);
+      let width = image.naturalWidth;
+      let height = image.naturalHeight;
+      let positionValue;
+      let repeat = "no-repeat";
+      if (element.tagName === "IMG") {
+        const fit = style.objectFit ?? "fill";
+        if (fit !== "fill" && fit !== "none") {
+          const scale = fit === "cover" ? Math.max(rect.width / width, rect.height / height) : Math.min(rect.width / width, rect.height / height);
+          const fittedScale = fit === "scale-down" ? Math.min(1, scale) : scale;
+          width *= fittedScale;
+          height *= fittedScale;
+        } else if (fit === "fill") {
+          width = rect.width;
+          height = rect.height;
+        }
+        positionValue = style.objectPosition ?? "50% 50%";
+      } else {
+        const size = style.backgroundSize?.split(",")[0]?.trim() ?? "auto";
+        const sizeParts = size.split(/\s+/);
+        if (size === "cover" || size === "contain") {
+          const scale = size === "cover" ? Math.max(rect.width / width, rect.height / height) : Math.min(rect.width / width, rect.height / height);
+          width *= scale;
+          height *= scale;
+        } else if (sizeParts.length > 0) {
+          const resolveSize = (value, available, natural) => {
+            if (value === "auto") return natural;
+            if (value.endsWith("%")) return available * parseFloat(value) / 100;
+            if (value.endsWith("px")) return parseFloat(value);
+            return natural;
+          };
+          const naturalWidth = image.naturalWidth;
+          const naturalHeight = image.naturalHeight;
+          width = resolveSize(sizeParts[0], rect.width, width);
+          height = resolveSize(sizeParts[1] ?? "auto", rect.height, height);
+          if (sizeParts.length > 1 && sizeParts[1] === "auto") {
+            height = width * naturalHeight / naturalWidth;
+          } else if (sizeParts[0] === "auto" && sizeParts.length > 1) {
+            width = height * naturalWidth / naturalHeight;
+          }
+        }
+        positionValue = style.backgroundPosition?.split(",")[0] ?? "0% 0%";
+        repeat = style.backgroundRepeat?.split(",")[0]?.trim() ?? "repeat";
+      }
+      const position = positionValue.trim().split(/\s+/);
+      const resolvePosition = (value, freeSpace) => {
+        if (!value || value === "center") return freeSpace / 2;
+        if (value === "left" || value === "top") return 0;
+        if (value === "right" || value === "bottom") return freeSpace;
+        if (value.endsWith("%")) return freeSpace * parseFloat(value) / 100;
+        if (value.endsWith("px")) return parseFloat(value);
+        return 0;
+      };
+      const offsetX = resolvePosition(position[0], rect.width - width);
+      const offsetY = resolvePosition(position[1], rect.height - height);
+      let imageX = (x - rect.left - offsetX) / (width / image.naturalWidth);
+      let imageY = (y - rect.top - offsetY) / (height / image.naturalHeight);
+      const repeatsX = repeat !== "no-repeat" && repeat !== "repeat-y";
+      const repeatsY = repeat !== "no-repeat" && repeat !== "repeat-x";
+      if (imageX < 0 || imageX >= image.naturalWidth) {
+        if (!repeatsX) return null;
+        imageX = (imageX % image.naturalWidth + image.naturalWidth) % image.naturalWidth;
+      }
+      if (imageY < 0 || imageY >= image.naturalHeight) {
+        if (!repeatsY) return null;
+        imageY = (imageY % image.naturalHeight + image.naturalHeight) % image.naturalHeight;
+      }
+      return { x: Math.floor(imageX), y: Math.floor(imageY) };
+    }
+    function findLoadedImage(url) {
+      return Array.from(document.images).find(
+        (image) => image.currentSrc === url || image.src === url
+      ) ?? null;
+    }
+    function loadSameOriginBackgroundImage(url) {
+      if (requestedBackgroundImages.has(url) || resolvedBackgroundImages.has(url) || new URL(url, document.baseURI).origin !== window.location.origin) {
+        return;
+      }
+      const image = new Image();
+      requestedBackgroundImages.set(url, image);
+      image.onload = () => {
+        requestedBackgroundImages.delete(url);
+        resolvedBackgroundImages.set(url, image);
+        if (["dark", "light", "high"].includes(getState2().contrast)) apply();
+      };
+      image.onerror = () => {
+        requestedBackgroundImages.delete(url);
+        resolvedBackgroundImages.set(url, null);
+      };
+      image.src = url;
+    }
+    function sampleBackgroundImage(backgroundImage, owner, point) {
+      const urlMatch = backgroundImage.match(
+        /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)]*))\s*\)/i
+      );
+      if (urlMatch) {
+        const rawUrl = (urlMatch[1] ?? urlMatch[2] ?? urlMatch[3]).trim();
+        const url = new URL(rawUrl, document.baseURI).href;
+        const loadedImage = findLoadedImage(url);
+        const image = loadedImage ?? resolvedBackgroundImages.get(url) ?? null;
+        if (!image && !resolvedBackgroundImages.has(url)) {
+          loadSameOriginBackgroundImage(url);
+        }
+        const imagePoint = image && owner && point ? getBackgroundImagePoint(owner, point.x, point.y, image) : void 0;
+        if (image && owner && point && !imagePoint) return null;
+        const cacheKey = `${url}:${imagePoint?.x ?? "avg"}:${imagePoint?.y ?? "avg"}`;
+        if (imageSamplesForApply.has(cacheKey))
+          return imageSamplesForApply.get(cacheKey) ?? null;
+        const color = image ? sampleImage(image, imagePoint ?? void 0) : null;
+        imageSamplesForApply.set(cacheKey, color);
+        return color;
+      }
+      return sampleGradient(backgroundImage);
+    }
+    function getElementBackgroundLayer(element, point) {
+      const computed = getComputedStyle(element);
+      if (element.tagName === "IMG") {
+        const imageElement = element;
+        const image2 = sampleImage(
+          imageElement,
+          point ? getBackgroundImagePoint(element, point.x, point.y, imageElement) ?? void 0 : void 0
+        );
+        if (image2) return image2;
+      }
+      const image = sampleBackgroundImage(
+        computed.backgroundImage,
+        element,
+        point
+      );
+      if (image) return image;
+      const color = parseColor(computed.backgroundColor);
+      return color && color.alpha > 0 ? color : null;
+    }
+    function isImageBackground(element) {
+      return element.tagName === "IMG" || /url\(/i.test(getComputedStyle(element).backgroundImage);
+    }
+    function getBackgroundColor(element) {
+      const backgrounds = [];
+      const ancestors = [];
+      let hasImage = false;
+      const bounds = element.getBoundingClientRect();
+      const point = {
+        x: bounds.left + bounds.width / 2,
+        y: bounds.top + bounds.height / 2
+      };
+      for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+        ancestors.push(ancestor);
+        const computed = getComputedStyle(ancestor);
+        if (isImageBackground(ancestor)) hasImage = true;
+        const image = sampleBackgroundImage(computed.backgroundImage, ancestor);
+        if (image) backgrounds.push({ layer: image, owner: ancestor });
+        const color = parseColor(computed.backgroundColor);
+        if (color && color.alpha > 0) {
+          backgrounds.push({ layer: color, owner: ancestor });
+          if (color.alpha >= 1) break;
+        }
+      }
+      if (bounds.width > 0 && bounds.height > 0) {
+        const backgroundElement = document.elementsFromPoint(point.x, point.y).find((candidate) => {
+          if (candidate === element || candidate.contains(element) || ancestors.includes(candidate)) {
+            return false;
+          }
+          return isImageBackground(candidate) || getElementBackgroundLayer(candidate, point) !== null;
+        }) ?? findBackgroundSibling(element, ancestors, point.x, point.y);
+        if (backgroundElement) {
+          if (isImageBackground(backgroundElement)) hasImage = true;
+          const layer = getElementBackgroundLayer(backgroundElement);
+          if (layer) {
+            let commonAncestor = backgroundElement.parentElement;
+            while (commonAncestor && !ancestors.includes(commonAncestor)) {
+              commonAncestor = commonAncestor.parentElement;
+            }
+            const insertionIndex = backgrounds.findIndex(
+              (background2) => commonAncestor !== null && background2.owner.contains(commonAncestor)
+            );
+            const entry = {
+              layer,
+              owner: backgroundElement
+            };
+            if (insertionIndex >= 0) backgrounds.splice(insertionIndex, 0, entry);
+            else backgrounds.push(entry);
+          }
+        }
+      }
+      let background = [255, 255, 255];
+      for (let index = backgrounds.length - 1; index >= 0; index -= 1) {
+        const { layer } = backgrounds[index];
+        background = background.map(
+          (channel, channelIndex) => layer.color[channelIndex] * layer.alpha + channel * (1 - layer.alpha)
+        );
+      }
+      return { color: background, hasImage };
+    }
+    function findBackgroundSibling(element, ancestors, x, y) {
+      let branch = element;
+      while (branch.parentElement) {
+        const parent = branch.parentElement;
+        const siblings = Array.from(parent.children).filter((candidate) => {
+          if (candidate === branch || ancestors.includes(candidate) || candidate.contains(element)) {
+            return false;
+          }
+          const rect = candidate.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+        });
+        const background = siblings.find(isImageBackground) ?? siblings.find((candidate) => {
+          const computed = getComputedStyle(candidate);
+          return sampleBackgroundImage(computed.backgroundImage, candidate, {
+            x,
+            y
+          }) !== null;
+        }) ?? siblings.find(
+          (candidate) => getElementBackgroundLayer(candidate, { x, y }) !== null
+        );
+        if (background) return background;
+        branch = parent;
+      }
+      return null;
+    }
     function apply() {
-      if (getState2().contrast !== "high") {
+      const contrastMode = getState2().contrast;
+      if (!["dark", "light", "high"].includes(contrastMode)) {
         restore();
         return;
       }
-      document.querySelectorAll(CONTRAST_TARGETS).forEach((element) => {
-        if (!originals.has(element)) {
-          originals.set(element, {
-            value: element.style.getPropertyValue("border-color"),
-            priority: element.style.getPropertyPriority("border-color")
-          });
-        }
-        const backgrounds = [];
-        for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
-          const values = getComputedStyle(ancestor).backgroundColor.match(/[\d.]+/g)?.map(Number);
-          if (values && values.length >= 3) {
-            const alpha = values.length > 3 ? values[3] : 1;
-            backgrounds.push({ color: values.slice(0, 3), alpha });
-            if (alpha >= 1) break;
-          }
-        }
-        let background = [255, 255, 255];
-        for (let index = backgrounds.length - 1; index >= 0; index--) {
-          const layer = backgrounds[index];
-          background = background.map(
-            (channel, channelIndex) => layer.color[channelIndex] * layer.alpha + channel * (1 - layer.alpha)
-          );
-        }
-        const luminance = background[0] * 0.299 + background[1] * 0.587 + background[2] * 0.114;
-        const borderColor = luminance > 127 ? "#111" : "#fff";
-        if (element.style.getPropertyValue("border-color") !== borderColor || element.style.getPropertyPriority("border-color") !== "important") {
-          element.style.setProperty("border-color", borderColor, "important");
-        }
+      const root = document.documentElement;
+      const highContrastWasActive = root.classList.contains("a11y-contrast-high");
+      if (highContrastWasActive) root.classList.remove("a11y-contrast-high");
+      originals.forEach((original, element) => {
+        if (element.isConnected) restoreElement(element, original);
+        else originals.delete(element);
       });
+      imageSamplesForApply = /* @__PURE__ */ new Map();
+      try {
+        document.querySelectorAll(CONTRAST_TARGETS).forEach((element) => {
+          if (!originals.has(element)) {
+            originals.set(element, {
+              borderColor: element.style.getPropertyValue("border-color"),
+              borderPriority: element.style.getPropertyPriority("border-color"),
+              contrastColor: element.style.getPropertyValue(
+                CONTRAST_COLOR_PROPERTY
+              ),
+              contrastPriority: element.style.getPropertyPriority(
+                CONTRAST_COLOR_PROPERTY
+              ),
+              contrastLinkColor: element.style.getPropertyValue(
+                CONTRAST_LINK_COLOR_PROPERTY
+              ),
+              contrastLinkPriority: element.style.getPropertyPriority(
+                CONTRAST_LINK_COLOR_PROPERTY
+              ),
+              contrastOutline: element.style.getPropertyValue(
+                CONTRAST_OUTLINE_PROPERTY
+              ),
+              contrastOutlinePriority: element.style.getPropertyPriority(
+                CONTRAST_OUTLINE_PROPERTY
+              ),
+              textStroke: element.style.getPropertyValue("-webkit-text-stroke"),
+              textStrokePriority: element.style.getPropertyPriority(
+                "-webkit-text-stroke"
+              ),
+              textShadow: element.style.getPropertyValue("text-shadow"),
+              textShadowPriority: element.style.getPropertyPriority("text-shadow")
+            });
+          }
+          const background = getBackgroundColor(element);
+          const palette = getHighContrastPalette(background.color);
+          element.style.setProperty(
+            CONTRAST_COLOR_PROPERTY,
+            palette.foreground,
+            "important"
+          );
+          if (element.tagName === "A") {
+            element.style.setProperty(
+              CONTRAST_LINK_COLOR_PROPERTY,
+              palette.foreground === "#000000" ? "#005fcc" : "#ffeb3b",
+              "important"
+            );
+          }
+          element.style.setProperty(
+            CONTRAST_OUTLINE_PROPERTY,
+            palette.outline,
+            "important"
+          );
+          if (contrastMode === "high") {
+            if (background.hasImage && parseFloat(getComputedStyle(element).fontSize) >= 20) {
+              element.style.setProperty(
+                "-webkit-text-stroke",
+                "1px var(--a11y-high-contrast-outline-color, #000)",
+                "important"
+              );
+              element.style.setProperty(
+                "text-shadow",
+                "0 0 1px var(--a11y-high-contrast-outline-color, #000), 0 0 2px var(--a11y-high-contrast-outline-color, #000), 0 0 3px var(--a11y-high-contrast-outline-color, #000)",
+                "important"
+              );
+            } else {
+              element.style.setProperty(
+                "-webkit-text-stroke",
+                "0 transparent",
+                "important"
+              );
+              element.style.setProperty("text-shadow", "none", "important");
+            }
+          }
+          element.style.setProperty(
+            "border-color",
+            palette.foreground,
+            "important"
+          );
+        });
+      } finally {
+        if (highContrastWasActive) root.classList.add("a11y-contrast-high");
+      }
     }
     return { apply, restore };
   }
-  var CONTRAST_TARGETS;
+  var CONTRAST_TARGETS, CONTRAST_COLOR_PROPERTY, CONTRAST_LINK_COLOR_PROPERTY, CONTRAST_OUTLINE_PROPERTY;
   var init_contrast = __esm({
     "src/features/contrast.ts"() {
       "use strict";
       init_config();
-      CONTRAST_TARGETS = `body > :not(#${CONFIG.widgetId}), body > :not(#${CONFIG.widgetId}) *`;
+      CONTRAST_TARGETS = `body, body > :not(#${CONFIG.widgetId}), body > :not(#${CONFIG.widgetId}) *`;
+      CONTRAST_COLOR_PROPERTY = "--a11y-high-contrast-color";
+      CONTRAST_LINK_COLOR_PROPERTY = "--a11y-high-contrast-link-color";
+      CONTRAST_OUTLINE_PROPERTY = "--a11y-high-contrast-outline-color";
     }
   });
 
@@ -2059,53 +2489,46 @@ body.a11y-profile-epilepsie ${EXCLUDE} blink {
 /* ── Contrast modes ────────────────────────────────────────── */
 html.a11y-contrast-dark body {
   background-color: #000 !important;
-  color: #fff !important;
+  color: var(--a11y-high-contrast-color, #fff) !important;
+  transition: none !important;
 }
 html.a11y-contrast-dark body > :not(#a11y-widget-root),
 html.a11y-contrast-dark body > :not(#a11y-widget-root) * {
-  background-color: #000 !important;
-  background-image: none !important;
-  color: #fff !important;
-  border-color: #777 !important;
-  filter: none !important;
+  color: var(--a11y-high-contrast-color, #fff) !important;
+  border-color: var(--a11y-high-contrast-color, #fff) !important;
+  transition: none !important;
 }
 html.a11y-contrast-dark body > :not(#a11y-widget-root) a {
-  color: #8ab4f8 !important;
+  color: var(--a11y-high-contrast-link-color, #8ab4f8) !important;
 }
 
 html.a11y-contrast-light body {
   background-color: #fff !important;
-  color: #000 !important;
+  color: var(--a11y-high-contrast-color, #000) !important;
+  transition: none !important;
 }
 html.a11y-contrast-light body > :not(#a11y-widget-root),
 html.a11y-contrast-light body > :not(#a11y-widget-root) * {
-  background-color: #fff !important;
-  background-image: none !important;
-  color: #000 !important;
-  border-color: #333 !important;
-  filter: none !important;
+  color: var(--a11y-high-contrast-color, #000) !important;
+  border-color: var(--a11y-high-contrast-color, #000) !important;
+  transition: none !important;
 }
 html.a11y-contrast-light body > :not(#a11y-widget-root) a {
-  color: #005fcc !important;
+  color: var(--a11y-high-contrast-link-color, #005fcc) !important;
 }
 
-html.a11y-contrast-high {
-  background-color: #000 !important;
-}
 html.a11y-contrast-high body {
-  background-color: #000 !important;
-  color: #ff0 !important;
+  color: var(--a11y-high-contrast-color, #ff0) !important;
 }
 html.a11y-contrast-high body > :not(#a11y-widget-root),
 html.a11y-contrast-high body > :not(#a11y-widget-root) * {
-  background-color: transparent !important;
-  color: #ff0 !important;
-  border-color: #ff0 !important;
+  color: var(--a11y-high-contrast-color, #ff0) !important;
+  border-color: var(--a11y-high-contrast-color, #ff0) !important;
   box-shadow: none !important;
   filter: none !important;
 }
 html.a11y-contrast-high body ${EXCLUDE} a {
-  color: #0ff !important;
+  color: var(--a11y-high-contrast-color, #0ff) !important;
   font-weight: 700 !important;
   text-decoration: underline !important;
   text-decoration-thickness: 3px !important;
@@ -2113,11 +2536,11 @@ html.a11y-contrast-high body ${EXCLUDE} a {
 }
 html.a11y-contrast-high body > :not(#a11y-widget-root):focus-visible,
 html.a11y-contrast-high body > :not(#a11y-widget-root) :focus-visible {
-  outline: 4px solid #ff0 !important;
+  outline: 4px solid var(--a11y-high-contrast-color, #ff0) !important;
   outline-offset: 3px !important;
 }
 html.a11y-contrast-high body > :not(#a11y-widget-root) ::placeholder {
-  color: #ff0 !important;
+  color: var(--a11y-high-contrast-color, #ff0) !important;
   opacity: 1 !important;
 }
 html.a11y-contrast-high body > :not(#a11y-widget-root) ::selection {
@@ -2150,9 +2573,17 @@ html.a11y-link-highlight body${EXCLUDE} a * {
   padding-bottom: 0 !important;
   border-radius: 0 !important;
 }
+html.a11y-link-highlight.a11y-contrast-dark body${EXCLUDE} a,
+html.a11y-link-highlight.a11y-contrast-dark body${EXCLUDE} a * {
+  color: var(--a11y-high-contrast-link-color, #8ab4f8) !important;
+}
+html.a11y-link-highlight.a11y-contrast-light body${EXCLUDE} a,
+html.a11y-link-highlight.a11y-contrast-light body${EXCLUDE} a * {
+  color: var(--a11y-high-contrast-link-color, #005fcc) !important;
+}
 html.a11y-link-highlight.a11y-contrast-high body${EXCLUDE} a,
 html.a11y-link-highlight.a11y-contrast-high body${EXCLUDE} a * {
-  color: #ffeb3b !important;
+  color: var(--a11y-high-contrast-link-color, #ffeb3b) !important;
 }
 
 /* ── Heading highlight ─────────────────────────────────────── */
@@ -3984,6 +4415,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     return `
       :host {
         all: initial;
+        --panel-neutral-text: #000;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         font-size: 16px;
         line-height: 1.4;
@@ -4650,9 +5082,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         max-width: 34rem;
         margin-top: 4px;
         color: #555;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 400;
         line-height: 1.4;
+        hyphens: auto;
       }
       .toggle {
         width: 48px;
@@ -4742,7 +5175,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       .speech-hint {
         margin: 0 0 10px;
         color: #555;
-        font-size: 13px;
+        font-size: 15px;
+        line-height: 1.4;
       }
       .action-btn,
       .reset-all-btn {
@@ -4922,7 +5356,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         padding-bottom: 6px;
         border-bottom: 1px solid #d5dee8;
         color: #526173;
-        font-size: 12px;
+        font-size: 14px;
       }
       .reading-aids-grid > .toggle-row,
       .reading-aids-grid > .select-row {
@@ -4971,9 +5405,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .link-highlight-description {
         color: #526173;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 400;
-        line-height: 1.35;
+        line-height: 1.4;
+      }
+      .link-highlight-setting .toggle-label,
+      .link-highlight-description {
+        font-size: 16px;
       }
       .reading-aids-grid > .section-label,
       .reading-aids-grid > .range-row,
@@ -5010,6 +5448,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
 
       :host([data-dark-theme]) {
+        --panel-neutral-text: #fff;
         color: #f1f5f9;
         color-scheme: dark;
       }
@@ -5177,6 +5616,45 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       :host([data-dark-theme]) .link-highlight-description {
         color: #bdbdbd;
+      }
+
+      .panel :is(
+        .icon-btn,
+        .panel-title,
+        .view-mode-btn:not(.active),
+        .settings-search,
+        .settings-search input,
+        .settings-search-empty,
+        .tab:not(.active),
+        .section-label,
+        .profile-name,
+        .contrast-btn:not(.active),
+        .stepper-btn,
+        .stepper-value,
+        .align-btn:not(.active),
+        .toggle-label,
+        .toggle-description,
+        .range-row,
+        .select-row,
+        .info-row,
+        .speech-hint,
+        .timer-settings label,
+        .inline-status,
+        .calm-notice,
+        .profile-disclosure summary,
+        .link-highlight-description
+      ) {
+        color: var(--panel-neutral-text);
+      }
+      .panel .settings-search input::placeholder {
+        color: var(--panel-neutral-text);
+      }
+      :host([data-dark-theme]) .panel .settings-search input::placeholder,
+      :host([data-dark-theme]) .panel .action-btn,
+      :host([data-dark-theme]) .panel .reset-all-btn,
+      :host([data-dark-theme]) .panel .calm-notice button,
+      :host([data-dark-theme]) .panel .page-outline a:not(.current) {
+        color: var(--panel-neutral-text);
       }
 
       @media (max-width: 420px) {
