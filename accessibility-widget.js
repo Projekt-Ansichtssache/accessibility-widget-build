@@ -56,6 +56,7 @@
         readingProgress: false,
         readingMagnifier: false,
         speechRate: 1,
+        speechVoice: "auto",
         readingTime: false,
         pomodoroEnabled: false,
         pomodoroMinutes: 25,
@@ -71,6 +72,8 @@
         rulerHeight: 100,
         // Motor accessibility additions
         widgetPosition: "bottom-left",
+        widgetPositionX: null,
+        widgetPositionY: null,
         closeOnOutsideClick: true,
         largeCursor: false,
         strongFocusRing: false,
@@ -146,6 +149,17 @@
         enableMotorProfile: "Profil Motorik aktivieren",
         largeTargets: "Größere Bedienelemente",
         enableLargeTargets: "Bedienelemente auf der Seite vergrößern",
+        largeCursor: "Großer Mauszeiger",
+        enableLargeCursor: "Einen größeren Mauszeiger auf der Seite verwenden",
+        strongFocusRing: "Deutlicher Fokusring",
+        enableStrongFocusRing: "Einen auffälligen Fokusring anzeigen",
+        targetSpacing: "Abstand zwischen Zielen",
+        enableTargetSpacing: "Abstand um interaktive Elemente hinzufügen",
+        doubleClickProtection: "Doppelklick-Schutz",
+        enableDoubleClickProtection: "Schnelle wiederholte Klicks auf Seitenelemente verhindern",
+        dwellClick: "Verweil-Klick",
+        enableDwellClick: "Ein Seitenelement durch Verweilen darüber aktivieren",
+        dwellTime: "Verweilzeit",
         keyboardNavigation: "Tastaturbedienung ergänzen",
         enableKeyboardNavigation: "Tastaturbedienung für markierte Seitenelemente ergänzen",
         keyboardNavigationDescription: "Ergänzt einen Tab-Stopp und die Enter-Taste für markierte eigene Links sowie Enter- und Leertaste für markierte eigene Schaltflächen ohne Tab-Stopp. Nicht alle Website-Steuerungen können erkannt werden.",
@@ -161,18 +175,18 @@
         light: "Hell",
         highContrast: "Hoher Kontrast",
         textSize: "Textgröße",
-        decreaseTextSize: "Textgröße verkleinern",
-        increaseTextSize: "Textgröße vergrößern",
-        resetTextSize: "Textgröße zurücksetzen",
+        decreaseTextSize: "− Textgröße verkleinern",
+        increaseTextSize: "+ Textgröße vergrößern",
+        resetTextSize: "↺ Textgröße zurücksetzen",
         reset: "Zurücksetzen",
         lineHeight: "Zeilenabstand",
-        decreaseLineHeight: "Zeilenabstand verkleinern",
-        increaseLineHeight: "Zeilenabstand vergrößern",
-        resetLineHeight: "Zeilenabstand zurücksetzen",
+        decreaseLineHeight: "− Zeilenabstand verkleinern",
+        increaseLineHeight: "+ Zeilenabstand vergrößern",
+        resetLineHeight: "↺ Zeilenabstand zurücksetzen",
         letterSpacing: "Buchstabenabstand",
-        decreaseLetterSpacing: "Buchstabenabstand verkleinern",
-        increaseLetterSpacing: "Buchstabenabstand vergrößern",
-        resetLetterSpacing: "Buchstabenabstand zurücksetzen",
+        decreaseLetterSpacing: "− Buchstabenabstand verkleinern",
+        increaseLetterSpacing: "+ Buchstabenabstand vergrößern",
+        resetLetterSpacing: "↺ Buchstabenabstand zurücksetzen",
         textAlign: "Textausrichtung",
         default: "Standard",
         left: "Links",
@@ -204,6 +218,9 @@
         stopReading: "Vorlesen beenden",
         stop: "Stopp",
         speechRate: "Sprechtempo",
+        speechVoice: "Stimme für Vorlesen",
+        speechVoiceAutomatic: "Automatisch (beste verfügbare Stimme)",
+        speechLocalVoiceUnavailable: "Keine passende Offline-Stimme verfügbar. Installiere eine lokale Stimme in Browser oder Betriebssystem.",
         fontSize: "Schriftgröße",
         fontSizeVisual: "Schriftgröße für Sehbehinderung",
         lineHeightVisual: "Zeilenabstand für Sehbehinderung",
@@ -300,13 +317,14 @@
         searchSettings: "Einstellungen suchen",
         noSettingsFound: "Keine passenden Einstellungen gefunden",
         speechStartHint: "Markiere die gewünschte Textstelle, um sie vorzulesen.",
-        decreaseValue: "Wert verringern",
-        increaseValue: "Wert erhöhen",
+        decreaseValue: "− Wert verringern",
+        increaseValue: "+ Wert erhöhen",
         widgetPosition: "Widget-Position",
         positionBottomLeft: "Unten links",
         positionBottomRight: "Unten rechts",
         positionTopLeft: "Oben links",
-        positionTopRight: "Oben rechts"
+        positionTopRight: "Oben rechts",
+        closePanelOnOutsideClick: "Panel bei Klick außerhalb schließen"
       };
     }
   });
@@ -347,6 +365,17 @@
         enableMotorProfile: "Enable motor skills profile",
         largeTargets: "Larger controls",
         enableLargeTargets: "Make page controls larger",
+        largeCursor: "Large cursor",
+        enableLargeCursor: "Use a larger cursor on the page",
+        strongFocusRing: "Strong focus ring",
+        enableStrongFocusRing: "Show a prominent focus ring",
+        targetSpacing: "Space between targets",
+        enableTargetSpacing: "Add space around interactive targets",
+        doubleClickProtection: "Double-click protection",
+        enableDoubleClickProtection: "Prevent rapid repeated clicks on page controls",
+        dwellClick: "Dwell click",
+        enableDwellClick: "Activate a page control by hovering over it",
+        dwellTime: "Dwell time",
         keyboardNavigation: "Improve keyboard access",
         enableKeyboardNavigation: "Enable keyboard support for marked page controls",
         keyboardNavigationDescription: "Adds a tab stop and Enter activation to marked custom links, and Enter/Space activation to marked custom buttons that lack a tab stop. It cannot make every site control keyboard-accessible.",
@@ -362,18 +391,18 @@
         light: "Light",
         highContrast: "High contrast",
         textSize: "Text size",
-        decreaseTextSize: "Decrease text size",
-        increaseTextSize: "Increase text size",
-        resetTextSize: "Reset text size",
+        decreaseTextSize: "− Decrease text size",
+        increaseTextSize: "+ Increase text size",
+        resetTextSize: "↺ Reset text size",
         reset: "Reset",
         lineHeight: "Line height",
-        decreaseLineHeight: "Decrease line height",
-        increaseLineHeight: "Increase line height",
-        resetLineHeight: "Reset line height",
+        decreaseLineHeight: "− Decrease line height",
+        increaseLineHeight: "+ Increase line height",
+        resetLineHeight: "↺ Reset line height",
         letterSpacing: "Letter spacing",
-        decreaseLetterSpacing: "Decrease letter spacing",
-        increaseLetterSpacing: "Increase letter spacing",
-        resetLetterSpacing: "Reset letter spacing",
+        decreaseLetterSpacing: "− Decrease letter spacing",
+        increaseLetterSpacing: "+ Increase letter spacing",
+        resetLetterSpacing: "↺ Reset letter spacing",
         textAlign: "Text alignment",
         default: "Default",
         left: "Left",
@@ -405,6 +434,9 @@
         stopReading: "Stop reading",
         stop: "Stop",
         speechRate: "Speech rate",
+        speechVoice: "Reading voice",
+        speechVoiceAutomatic: "Automatic (best available voice)",
+        speechLocalVoiceUnavailable: "No matching offline voice is available. Install a local voice in your browser or operating system.",
         fontSize: "Font size",
         fontSizeVisual: "Font size for visual impairment",
         lineHeightVisual: "Line height for visual impairment",
@@ -501,13 +533,14 @@
         searchSettings: "Search settings",
         noSettingsFound: "No matching settings found",
         speechStartHint: "Select the text you want read aloud, then press Read aloud.",
-        decreaseValue: "Decrease value",
-        increaseValue: "Increase value",
+        decreaseValue: "− Decrease value",
+        increaseValue: "+ Increase value",
         widgetPosition: "Widget position",
         positionBottomLeft: "Bottom left",
         positionBottomRight: "Bottom right",
         positionTopLeft: "Top left",
-        positionTopRight: "Top right"
+        positionTopRight: "Top right",
+        closePanelOnOutsideClick: "Close panel when clicking outside"
       };
     }
   });
@@ -548,6 +581,17 @@
         enableMotorProfile: "Activar perfil de habilidades motoras",
         largeTargets: "Controles más grandes",
         enableLargeTargets: "Ampliar los controles de la página",
+        largeCursor: "Cursor grande",
+        enableLargeCursor: "Usar un cursor más grande en la página",
+        strongFocusRing: "Indicador de foco destacado",
+        enableStrongFocusRing: "Mostrar un indicador de foco destacado",
+        targetSpacing: "Espacio entre objetivos",
+        enableTargetSpacing: "Añadir espacio alrededor de los objetivos interactivos",
+        doubleClickProtection: "Protección contra dobles clics",
+        enableDoubleClickProtection: "Evitar clics repetidos rápidos en los controles de la página",
+        dwellClick: "Clic por permanencia",
+        enableDwellClick: "Activar un control de la página al mantener el cursor encima",
+        dwellTime: "Tiempo de permanencia",
         keyboardNavigation: "Mejorar el acceso con teclado",
         enableKeyboardNavigation: "Activar el teclado para controles identificados de la página",
         keyboardNavigationDescription: "Añade una parada de tabulación y activación con Intro a enlaces personalizados identificados, y activación con Intro/Espacio a botones identificados que no tengan esa parada. No puede hacer accesibles con teclado todos los controles del sitio.",
@@ -563,18 +607,18 @@
         light: "Claro",
         highContrast: "Alto contraste",
         textSize: "Tamaño del texto",
-        decreaseTextSize: "Reducir tamaño del texto",
-        increaseTextSize: "Aumentar tamaño del texto",
-        resetTextSize: "Restablecer tamaño del texto",
+        decreaseTextSize: "− Reducir tamaño del texto",
+        increaseTextSize: "+ Aumentar tamaño del texto",
+        resetTextSize: "↺ Restablecer tamaño del texto",
         reset: "Restablecer",
         lineHeight: "Altura de línea",
-        decreaseLineHeight: "Reducir altura de línea",
-        increaseLineHeight: "Aumentar altura de línea",
-        resetLineHeight: "Restablecer altura de línea",
+        decreaseLineHeight: "− Reducir altura de línea",
+        increaseLineHeight: "+ Aumentar altura de línea",
+        resetLineHeight: "↺ Restablecer altura de línea",
         letterSpacing: "Espaciado entre letras",
-        decreaseLetterSpacing: "Reducir espaciado entre letras",
-        increaseLetterSpacing: "Aumentar espaciado entre letras",
-        resetLetterSpacing: "Restablecer espaciado entre letras",
+        decreaseLetterSpacing: "− Reducir espaciado entre letras",
+        increaseLetterSpacing: "+ Aumentar espaciado entre letras",
+        resetLetterSpacing: "↺ Restablecer espaciado entre letras",
         textAlign: "Alineación del texto",
         default: "Predeterminado",
         left: "Izquierda",
@@ -606,6 +650,9 @@
         stopReading: "Detener lectura",
         stop: "Detener",
         speechRate: "Velocidad de lectura",
+        speechVoice: "Voz de lectura",
+        speechVoiceAutomatic: "Automática (mejor voz disponible)",
+        speechLocalVoiceUnavailable: "No hay una voz sin conexión adecuada. Instala una voz local en el navegador o el sistema operativo.",
         fontSize: "Tamaño de fuente",
         fontSizeVisual: "Tamaño de fuente para discapacidad visual",
         lineHeightVisual: "Altura de línea para discapacidad visual",
@@ -702,13 +749,14 @@
         searchSettings: "Buscar ajustes",
         noSettingsFound: "No se encontraron ajustes",
         speechStartHint: "Selecciona el texto que quieres escuchar y pulsa «Leer en voz alta».",
-        decreaseValue: "Disminuir valor",
-        increaseValue: "Aumentar valor",
+        decreaseValue: "− Disminuir valor",
+        increaseValue: "+ Aumentar valor",
         widgetPosition: "Posición del widget",
         positionBottomLeft: "Abajo a la izquierda",
         positionBottomRight: "Abajo a la derecha",
         positionTopLeft: "Arriba a la izquierda",
-        positionTopRight: "Arriba a la derecha"
+        positionTopRight: "Arriba a la derecha",
+        closePanelOnOutsideClick: "Cerrar el panel al hacer clic fuera"
       };
     }
   });
@@ -749,6 +797,17 @@
         enableMotorProfile: "Activer le profil moteur",
         largeTargets: "Commandes plus grandes",
         enableLargeTargets: "Agrandir les commandes de la page",
+        largeCursor: "Grand curseur",
+        enableLargeCursor: "Utiliser un curseur plus grand sur la page",
+        strongFocusRing: "Contour de focus renforcé",
+        enableStrongFocusRing: "Afficher un contour de focus bien visible",
+        targetSpacing: "Espacement des éléments",
+        enableTargetSpacing: "Ajouter de l’espace autour des éléments interactifs",
+        doubleClickProtection: "Protection contre les doubles clics",
+        enableDoubleClickProtection: "Éviter les clics répétés rapides sur les commandes",
+        dwellClick: "Clic par survol",
+        enableDwellClick: "Activer une commande en maintenant le curseur dessus",
+        dwellTime: "Durée de survol",
         keyboardNavigation: "Améliorer l’accès au clavier",
         enableKeyboardNavigation: "Activer le clavier pour les commandes identifiées de la page",
         keyboardNavigationDescription: "Ajoute un arrêt de tabulation et l’activation avec Entrée aux liens personnalisés identifiés, et avec Entrée/Espace aux boutons personnalisés sans arrêt de tabulation. Tous les contrôles du site ne peuvent pas être rendus accessibles au clavier.",
@@ -764,18 +823,18 @@
         light: "Clair",
         highContrast: "Contraste élevé",
         textSize: "Taille du texte",
-        decreaseTextSize: "Diminuer la taille du texte",
-        increaseTextSize: "Augmenter la taille du texte",
-        resetTextSize: "Réinitialiser la taille du texte",
+        decreaseTextSize: "− Diminuer la taille du texte",
+        increaseTextSize: "+ Augmenter la taille du texte",
+        resetTextSize: "↺ Réinitialiser la taille du texte",
         reset: "Réinitialiser",
         lineHeight: "Interligne",
-        decreaseLineHeight: "Diminuer l'interligne",
-        increaseLineHeight: "Augmenter l'interligne",
-        resetLineHeight: "Réinitialiser l'interligne",
+        decreaseLineHeight: "− Diminuer l'interligne",
+        increaseLineHeight: "+ Augmenter l'interligne",
+        resetLineHeight: "↺ Réinitialiser l'interligne",
         letterSpacing: "Espacement des lettres",
-        decreaseLetterSpacing: "Diminuer l'espacement des lettres",
-        increaseLetterSpacing: "Augmenter l'espacement des lettres",
-        resetLetterSpacing: "Réinitialiser l'espacement des lettres",
+        decreaseLetterSpacing: "− Diminuer l'espacement des lettres",
+        increaseLetterSpacing: "+ Augmenter l'espacement des lettres",
+        resetLetterSpacing: "↺ Réinitialiser l'espacement des lettres",
         textAlign: "Alignement du texte",
         default: "Par défaut",
         left: "Gauche",
@@ -807,6 +866,9 @@
         stopReading: "Arrêter la lecture",
         stop: "Arrêter",
         speechRate: "Vitesse de lecture",
+        speechVoice: "Voix de lecture",
+        speechVoiceAutomatic: "Automatique (meilleure voix disponible)",
+        speechLocalVoiceUnavailable: "Aucune voix hors ligne adaptée. Installez une voix locale dans le navigateur ou le système d’exploitation.",
         fontSize: "Taille de police",
         fontSizeVisual: "Taille de police pour déficience visuelle",
         lineHeightVisual: "Interligne pour déficience visuelle",
@@ -903,13 +965,14 @@
         searchSettings: "Rechercher dans les paramètres",
         noSettingsFound: "Aucun paramètre correspondant",
         speechStartHint: "Sélectionnez le texte à lire, puis appuyez sur « Lire à voix haute ».",
-        decreaseValue: "Diminuer la valeur",
-        increaseValue: "Augmenter la valeur",
+        decreaseValue: "− Diminuer la valeur",
+        increaseValue: "+ Augmenter la valeur",
         widgetPosition: "Position du widget",
         positionBottomLeft: "En bas à gauche",
         positionBottomRight: "En bas à droite",
         positionTopLeft: "En haut à gauche",
-        positionTopRight: "En haut à droite"
+        positionTopRight: "En haut à droite",
+        closePanelOnOutsideClick: "Fermer le panneau lors d’un clic extérieur"
       };
     }
   });
@@ -950,6 +1013,17 @@
         enableMotorProfile: "Motorisch profiel inschakelen",
         largeTargets: "Grotere bedieningselementen",
         enableLargeTargets: "Bedieningselementen op de pagina vergroten",
+        largeCursor: "Grote cursor",
+        enableLargeCursor: "Een grotere cursor op de pagina gebruiken",
+        strongFocusRing: "Duidelijke focusrand",
+        enableStrongFocusRing: "Een opvallende focusrand tonen",
+        targetSpacing: "Ruimte tussen doelen",
+        enableTargetSpacing: "Ruimte toevoegen rond interactieve elementen",
+        doubleClickProtection: "Bescherming tegen dubbelklikken",
+        enableDoubleClickProtection: "Snel herhaald klikken op bedieningselementen voorkomen",
+        dwellClick: "Klikken door stilhouden",
+        enableDwellClick: "Een bedieningselement activeren door de cursor erboven stil te houden",
+        dwellTime: "Stilhoudduur",
         keyboardNavigation: "Toetsenbordbediening verbeteren",
         enableKeyboardNavigation: "Toetsenbordbediening voor herkende elementen inschakelen",
         keyboardNavigationDescription: "Voegt een tabstop en activering met Enter toe aan herkende aangepaste links, en met Enter/Spatie aan herkende knoppen zonder tabstop. Niet alle bedieningselementen op een website kunnen hiermee toetsenbordtoegankelijk worden gemaakt.",
@@ -965,18 +1039,18 @@
         light: "Licht",
         highContrast: "Hoog contrast",
         textSize: "Tekstgrootte",
-        decreaseTextSize: "Tekst kleiner maken",
-        increaseTextSize: "Tekst groter maken",
-        resetTextSize: "Tekstgrootte resetten",
+        decreaseTextSize: "− Tekst kleiner maken",
+        increaseTextSize: "+ Tekst groter maken",
+        resetTextSize: "↺ Tekstgrootte resetten",
         reset: "Resetten",
         lineHeight: "Regelhoogte",
-        decreaseLineHeight: "Regelhoogte verkleinen",
-        increaseLineHeight: "Regelhoogte vergroten",
-        resetLineHeight: "Regelhoogte resetten",
+        decreaseLineHeight: "− Regelhoogte verkleinen",
+        increaseLineHeight: "+ Regelhoogte vergroten",
+        resetLineHeight: "↺ Regelhoogte resetten",
         letterSpacing: "Letterafstand",
-        decreaseLetterSpacing: "Letterafstand verkleinen",
-        increaseLetterSpacing: "Letterafstand vergroten",
-        resetLetterSpacing: "Letterafstand resetten",
+        decreaseLetterSpacing: "− Letterafstand verkleinen",
+        increaseLetterSpacing: "+ Letterafstand vergroten",
+        resetLetterSpacing: "↺ Letterafstand resetten",
         textAlign: "Tekstuitlijning",
         default: "Standaard",
         left: "Links",
@@ -1008,6 +1082,9 @@
         stopReading: "Voorlezen stoppen",
         stop: "Stoppen",
         speechRate: "Snelheid",
+        speechVoice: "Voorleesstem",
+        speechVoiceAutomatic: "Automatisch (beste beschikbare stem)",
+        speechLocalVoiceUnavailable: "Geen passende offline stem beschikbaar. Installeer een lokale stem in de browser of het besturingssysteem.",
         fontSize: "Tekstgrootte",
         fontSizeVisual: "Tekstgrootte voor visuele beperking",
         lineHeightVisual: "Regelhoogte voor visuele beperking",
@@ -1104,13 +1181,14 @@
         searchSettings: "Instellingen zoeken",
         noSettingsFound: "Geen overeenkomende instellingen gevonden",
         speechStartHint: "Selecteer de tekst die je wilt horen en druk op ‘Voorlezen’.",
-        decreaseValue: "Waarde verlagen",
-        increaseValue: "Waarde verhogen",
+        decreaseValue: "− Waarde verlagen",
+        increaseValue: "+ Waarde verhogen",
         widgetPosition: "Widgetpositie",
         positionBottomLeft: "Onder links",
         positionBottomRight: "Onder rechts",
         positionTopLeft: "Boven links",
-        positionTopRight: "Boven rechts"
+        positionTopRight: "Boven rechts",
+        closePanelOnOutsideClick: "Paneel sluiten bij klikken buiten het paneel"
       };
     }
   });
@@ -1357,6 +1435,12 @@
           reduceDistractions: true,
           closeOnOutsideClick: false,
           lineHeight: 130
+        },
+        epilepsie: {
+          reduceDistractions: true,
+          hideDistractions: true,
+          reducedSaturation: true,
+          calmNotifications: true
         }
       };
       PREVIOUS_DYSLEXIA_PRESETS = [
@@ -1397,6 +1481,9 @@
   }
   function booleanValue(value, fallback) {
     return typeof value === "boolean" ? value : fallback;
+  }
+  function nullablePosition(value) {
+    return typeof value === "number" && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : null;
   }
   function normalizeState(raw) {
     const source = typeof raw === "object" && raw !== null ? raw : {};
@@ -1476,6 +1563,7 @@
         DEFAULTS.readingMagnifier
       ),
       speechRate: numberValue(source.speechRate, DEFAULTS.speechRate),
+      speechVoice: typeof source.speechVoice === "string" && source.speechVoice.length <= 512 ? source.speechVoice : DEFAULTS.speechVoice,
       readingTime: booleanValue(source.readingTime, DEFAULTS.readingTime),
       pomodoroEnabled: booleanValue(
         source.pomodoroEnabled,
@@ -1517,6 +1605,8 @@
         ["bottom-left", "bottom-right", "top-left", "top-right"],
         DEFAULTS.widgetPosition
       ),
+      widgetPositionX: nullablePosition(source.widgetPositionX),
+      widgetPositionY: nullablePosition(source.widgetPositionY),
       closeOnOutsideClick: booleanValue(
         source.closeOnOutsideClick,
         DEFAULTS.closeOnOutsideClick
@@ -1557,6 +1647,17 @@
       );
       if (usesDefaultTypography || usesPreviousPreset) {
         Object.assign(current, PROFILE_PRESETS.dyslexie);
+        migrated = true;
+      }
+    }
+    if (current.profile === "epilepsie") {
+      const epilepsyPreset = PROFILE_PRESETS.epilepsie;
+      const presetKeys = Object.keys(epilepsyPreset ?? {});
+      const allDefaults = presetKeys.every(
+        (key) => current[key] === DEFAULTS[key]
+      );
+      if (allDefaults) {
+        Object.assign(current, epilepsyPreset);
         migrated = true;
       }
     }
@@ -1825,7 +1926,6 @@
   function buildGlobalCSS(state2, t2) {
     const txtScale = state2.textSize / 100;
     const lh = state2.lineHeight / 100;
-    const ls = state2.letterSpacing / 100;
     const wordSpacing = (state2.wordSpacing / 100 - 1) * 0.25;
     const fontFamilies = {
       system: "Arial, Helvetica, sans-serif",
@@ -1852,7 +1952,6 @@ html.a11y-active {
 }
 html.a11y-active {
   line-height: ${lh} !important;
-  letter-spacing: ${(ls - 1) * 0.2}em !important;
 }
 
 body:is(
@@ -1860,11 +1959,27 @@ body:is(
     .a11y-profile-motor,
     .a11y-keyboard-navigation
   )
-  ${EXCLUDE}
-  :focus-visible {
+  ${EXCLUDE}:focus-visible {
   outline: 3px solid #005fcc !important;
   outline-offset: 3px !important;
 }
+
+${state2.strongFocusRing ? `
+body ${EXCLUDE}:focus-visible {
+  outline: 4px solid #ff6600 !important;
+  outline-offset: 4px !important;
+}` : ""}
+
+${state2.largeCursor ? `
+body ${EXCLUDE},
+body ${EXCLUDE} * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 3v34l9-9 7 15 7-3-7-15h14z' fill='white' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 8 3, auto !important;
+}` : ""}
+
+${state2.targetSpacing ? `
+body ${EXCLUDE}:is(a, button, input, select, textarea, [role="button"], [onclick]) {
+  margin: 0.25em !important;
+}` : ""}
 
 /* ── Profiles ──────────────────────────────────────────────── */
 
@@ -1877,31 +1992,21 @@ html.a11y-page-filter body > :not(#a11y-widget-root) {
 body.a11y-profile-dyslexie${EXCLUDE},
 body.a11y-profile-dyslexie ${EXCLUDE} {
   font-family: ${readingFontFamily} !important;
-  letter-spacing: ${(ls - 1) * 0.2}em !important;
   word-spacing: ${wordSpacing}em !important;
   line-height: ${lh} !important;
   text-align: left !important;
 }
 
-/* Motor */
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} a,
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} button,
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} input,
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} select,
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} textarea,
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} [role="button"],
-body:is(.a11y-profile-motor, .a11y-large-targets) ${EXCLUDE} [onclick] {
-  min-height: 44px !important;
-  min-width: 44px !important;
-  padding: 12px 18px !important;
-  font-size: 1.1em !important;
+/* Larger targets – make every interactive element clearly bigger. */
+body.a11y-large-targets ${EXCLUDE}:is(a, button, input, select, textarea, [role="button"], [role="link"], [onclick]) {
+  min-height: 48px !important;
+  min-width: 48px !important;
 }
 /* Cognitive */
 body.a11y-profile-kognitiv${EXCLUDE},
 body.a11y-profile-kognitiv${EXCLUDE} *:not(#a11y-widget-root) {
   font-family: ${readingFontFamily} !important;
   line-height: ${lh} !important;
-  letter-spacing: ${(ls - 1) * 0.2}em !important;
 }
 body.a11y-profile-kognitiv ${EXCLUDE} img {
   max-width: 100%;
@@ -1909,13 +2014,15 @@ body.a11y-profile-kognitiv ${EXCLUDE} img {
 }
 
 /* Epilepsy – kill animations */
+/* animation: none stops animations completely (no animationend fires).
+ * transition-duration stays at 0.001s so transitionend handlers still run.
+ */
 body.a11y-profile-epilepsie > :not(#a11y-widget-root),
 body.a11y-profile-epilepsie > :not(#a11y-widget-root) *,
 body.a11y-profile-epilepsie > :not(#a11y-widget-root) *::before,
-body.a11y-profile-epilepsie > :not(#a11y-widget-root) *::after {
-  animation-duration: 0.001s !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
+body.a11y-profile-epilepsie > :not(#a11y-widget-root) *::after,
+body.a11y-profile-epilepsie > :not(#a11y-widget-root) *::marker {
+  animation: none !important;
   transition-duration: 0.001s !important;
   transition-delay: 0s !important;
   scroll-behavior: auto !important;
@@ -1924,16 +2031,27 @@ body.a11y-profile-epilepsie > :not(#a11y-widget-root) video,
 body.a11y-profile-epilepsie > :not(#a11y-widget-root) iframe {
   animation: none !important;
 }
+/* Neutralize parallax and scrolling effects under epilepsy profile */
+body.a11y-profile-epilepsie ${EXCLUDE} :is([data-parallax], [class*="parallax"]) {
+  background-attachment: scroll !important;
+  transform: none !important;
+}
+/* Stop marquee/blink under epilepsy profile */
+body.a11y-profile-epilepsie ${EXCLUDE} marquee,
+body.a11y-profile-epilepsie ${EXCLUDE} blink {
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   body > :not(#a11y-widget-root),
   body > :not(#a11y-widget-root) *,
   body > :not(#a11y-widget-root) *::before,
-  body > :not(#a11y-widget-root) *::after {
-    animation-duration: 0.001s !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
+  body > :not(#a11y-widget-root) *::after,
+  body > :not(#a11y-widget-root) *::marker {
+    animation: none !important;
     transition-duration: 0.001s !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -2322,10 +2440,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             element.style.removeProperty("letter-spacing");
           }
         } else {
-          const spacing = original.letterSpacing + (state2.letterSpacing / 100 - 1) * 0.2 * original.fontSize;
+          const spacing = original.letterSpacing + (state2.letterSpacing / 100 - 1) * 0.5 * original.fontSize;
           element.style.setProperty(
             "letter-spacing",
-            `${spacing}px`,
+            `${Number(spacing.toFixed(2))}px`,
             "important"
           );
         }
@@ -2986,6 +3104,149 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
   });
 
+  // src/features/dwell-click.ts
+  function createDwellClick(getState2, doc = document, schedule = setTimeout, cancel = clearTimeout) {
+    let enabled = false;
+    let timer = null;
+    let timerGeneration = 0;
+    let pendingTarget = null;
+    let activatedTarget = null;
+    let startX = 0;
+    let startY = 0;
+    function clearPending() {
+      timerGeneration++;
+      if (timer !== null) cancel(timer);
+      timer = null;
+      pendingTarget = null;
+    }
+    function targetFromEvent(event) {
+      const path = event.composedPath();
+      if (path.some(
+        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR)
+      )) {
+        return null;
+      }
+      for (const part of path) {
+        if (!(part instanceof Element)) continue;
+        const target = part.closest(CLICKABLE_SELECTOR);
+        if (!target) continue;
+        if (target.matches(":disabled, [aria-disabled='true']")) return null;
+        return target;
+      }
+      return null;
+    }
+    function onPointerMove(event) {
+      if (!enabled || event.pointerType !== "mouse" && event.pointerType !== "pen") {
+        clearPending();
+        return;
+      }
+      const target = targetFromEvent(event);
+      if (!target) {
+        clearPending();
+        activatedTarget = null;
+        return;
+      }
+      if (target !== activatedTarget && activatedTarget) activatedTarget = null;
+      if (target === activatedTarget) return;
+      const moved = Math.hypot(event.clientX - startX, event.clientY - startY) > 8;
+      if (pendingTarget === target && !moved) return;
+      clearPending();
+      pendingTarget = target;
+      startX = event.clientX;
+      startY = event.clientY;
+      const generation = ++timerGeneration;
+      timer = schedule(() => {
+        if (generation !== timerGeneration) return;
+        timer = null;
+        if (!enabled || !getState2().dwellClick || pendingTarget !== target || !target.isConnected || target.matches(":disabled, [aria-disabled='true']")) {
+          clearPending();
+          return;
+        }
+        pendingTarget = null;
+        activatedTarget = target;
+        target.click();
+      }, getState2().dwellTime);
+    }
+    function onPointerDown(event) {
+      clearPending();
+      activatedTarget = targetFromEvent(event);
+    }
+    function setEnabled(nextEnabled) {
+      if (enabled === nextEnabled) return;
+      enabled = nextEnabled;
+      if (enabled) {
+        doc.addEventListener("pointermove", onPointerMove);
+        doc.addEventListener("pointerdown", onPointerDown);
+      } else {
+        doc.removeEventListener("pointermove", onPointerMove);
+        doc.removeEventListener("pointerdown", onPointerDown);
+        clearPending();
+        activatedTarget = null;
+      }
+    }
+    return { setEnabled };
+  }
+  var CLICKABLE_SELECTOR, WIDGET_SELECTOR;
+  var init_dwell_click = __esm({
+    "src/features/dwell-click.ts"() {
+      "use strict";
+      init_config();
+      CLICKABLE_SELECTOR = 'a[href], button, [role="button"], [role="link"], [onclick]';
+      WIDGET_SELECTOR = `#${CONFIG.widgetId}`;
+    }
+  });
+
+  // src/features/click-guard.ts
+  function createClickGuard(getState2, doc = document) {
+    let enabled = false;
+    let lastTarget = null;
+    let lastClickAt = 0;
+    function onClick(event) {
+      if (!enabled || !getState2().doubleClickProtection || event.detail === 0 || event.button !== 0)
+        return;
+      const path = event.composedPath();
+      if (path.some(
+        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR2)
+      )) {
+        return;
+      }
+      const source = path.find(
+        (part) => part instanceof Element
+      );
+      const target = source?.closest(CLICKABLE_SELECTOR2) ?? null;
+      if (!target || target.matches(":disabled, [aria-disabled='true']")) return;
+      const now = Date.now();
+      if (target === lastTarget && now - lastClickAt >= 0 && now - lastClickAt < DOUBLE_CLICK_WINDOW) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      lastTarget = target;
+      lastClickAt = now;
+    }
+    function setEnabled(nextEnabled) {
+      if (enabled === nextEnabled) return;
+      enabled = nextEnabled;
+      if (enabled) doc.addEventListener("click", onClick, true);
+      else {
+        doc.removeEventListener("click", onClick, true);
+        lastTarget = null;
+        lastClickAt = 0;
+      }
+    }
+    return { setEnabled };
+  }
+  var CLICKABLE_SELECTOR2, WIDGET_SELECTOR2, DOUBLE_CLICK_WINDOW;
+  var init_click_guard = __esm({
+    "src/features/click-guard.ts"() {
+      "use strict";
+      init_config();
+      CLICKABLE_SELECTOR2 = 'a[href], button, input, select, textarea, [role="button"], [role="link"], [onclick]';
+      WIDGET_SELECTOR2 = `#${CONFIG.widgetId}`;
+      DOUBLE_CLICK_WINDOW = 500;
+    }
+  });
+
   // src/features/pomodoro.ts
   function formatTimer(seconds) {
     const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
@@ -3159,10 +3420,16 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   function createReadingMagnifier(container, viewport, content, getState2) {
     let source = null;
     let clone = null;
+    let sourceText = "";
+    let sourceWidth = 0;
+    let sourceHeight = 0;
     function clear() {
       container.classList.remove("visible");
       source = null;
       clone = null;
+      sourceText = "";
+      sourceWidth = 0;
+      sourceHeight = 0;
       content.replaceChildren();
     }
     function copyComputedStyles(original, copy) {
@@ -3190,8 +3457,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       const nextSource = target.closest(MAGNIFIER_SOURCE_SELECTOR) || target;
       const bounds = nextSource.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      if (nextSource !== source) {
+      if (!bounds.width || !bounds.height) {
+        clear();
+        return;
+      }
+      const text2 = nextSource.textContent ?? "";
+      if (nextSource !== source || text2 !== sourceText || bounds.width !== sourceWidth || bounds.height !== sourceHeight) {
         source = nextSource;
         clone = source.cloneNode(true);
         copyComputedStyles(source, clone);
@@ -3208,6 +3479,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         cloneStyle.setProperty("margin", "0", "important");
         cloneStyle.setProperty("transform-origin", "top left", "important");
         content.replaceChildren(clone);
+        sourceText = text2;
+        sourceWidth = bounds.width;
+        sourceHeight = bounds.height;
       }
       const scale = 2;
       const localX = Math.max(0, Math.min(bounds.width, x - bounds.left));
@@ -3223,18 +3497,28 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         `${viewport.clientHeight / 2 - localY * scale}px`,
         "important"
       );
-      const lensLeft = Math.max(8, Math.min(window.innerWidth - 308, x + 24));
-      const lensTop = Math.max(8, Math.min(window.innerHeight - 168, y + 24));
+      const lensBounds = container.getBoundingClientRect();
+      const lensWidth = lensBounds.width || 300;
+      const lensHeight = lensBounds.height || 160;
+      const gap = 20;
+      const maxLeft = Math.max(8, window.innerWidth - lensWidth - 8);
+      const maxTop = Math.max(8, window.innerHeight - lensHeight - 8);
+      const preferredLeft = x + gap + lensWidth <= window.innerWidth - 8 ? x + gap : x - gap - lensWidth;
+      const preferredTop = y + gap + lensHeight <= window.innerHeight - 8 ? y + gap : y - gap - lensHeight;
+      const lensLeft = Math.max(8, Math.min(maxLeft, preferredLeft));
+      const lensTop = Math.max(8, Math.min(maxTop, preferredTop));
       container.style.left = `${lensLeft}px`;
       container.style.top = `${lensTop}px`;
       container.classList.add("visible");
     }
     function sync() {
-      container.classList.toggle(
-        "visible",
-        !!getState2().readingMagnifier && !!clone
-      );
-      container.setAttribute("aria-hidden", String(!getState2().readingMagnifier));
+      if (!getState2().readingMagnifier) {
+        clear();
+        container.setAttribute("aria-hidden", "true");
+        return;
+      }
+      container.classList.toggle("visible", !!clone);
+      container.setAttribute("aria-hidden", "false");
     }
     return { update, sync, clear };
   }
@@ -3294,8 +3578,6 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   // src/features/reading-ruler.ts
   function createReadingRuler(ruler, focusMode, getState2) {
     let bandHeight = 0;
-    let lastX = 0;
-    let lastY = 0;
     let lastTop = 0;
     function clearBand() {
       bandHeight = 0;
@@ -3371,8 +3653,6 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         viewportHeight
       );
       const centerY = line.isImage || state2.rulerMovement === "snap" ? line.top + line.height / 2 : y;
-      lastX = x;
-      lastY = centerY;
       const top = centerY - bandHeight / 2;
       const boundedTop = Math.max(0, Math.min(viewportHeight - bandHeight, top));
       lastTop = boundedTop;
@@ -3396,11 +3676,21 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       event.preventDefault();
       const direction = event.key === "ArrowDown" ? 1 : -1;
-      const nextY = Math.max(
+      const nextTop = Math.max(
         0,
-        Math.min(window.innerHeight - 1, lastY + direction * bandHeight)
+        Math.min(
+          window.innerHeight - bandHeight,
+          lastTop + direction * bandHeight
+        )
       );
-      position(lastX, nextY);
+      lastTop = nextTop;
+      ruler.style.top = `${nextTop}px`;
+      ruler.classList.toggle(
+        "visible",
+        !!state2.readingRuler || !!state2.focusMode
+      );
+      if (state2.focusMode) focusMode.update(nextTop, bandHeight);
+      else focusMode.clear();
     }
     function update() {
       const state2 = getState2();
@@ -3473,6 +3763,29 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   });
 
   // src/features/text-to-speech.ts
+  function preferredVoice(voices, language, selectedVoice) {
+    const selected = voices.find(
+      (voice) => voice.localService && voice.voiceURI === selectedVoice
+    );
+    if (selected) return selected;
+    const normalizedLanguage = language.replace(/_/g, "-").toLowerCase();
+    const languagePrefix = normalizedLanguage.split("-")[0];
+    const candidates = voices.map((voice) => {
+      if (!voice.localService) return { voice, score: 0 };
+      const voiceLanguage = voice.lang.replace(/_/g, "-").toLowerCase();
+      if (voiceLanguage !== languagePrefix && !voiceLanguage.startsWith(`${languagePrefix}-`)) {
+        return { voice, score: 0 };
+      }
+      const name = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+      let score = voiceLanguage === normalizedLanguage ? 11 : 1;
+      if (/natural|neural/.test(name)) score += 100;
+      if (/premium|enhanced/.test(name)) score += 70;
+      if (/google/.test(name)) score += 30;
+      if (/microsoft/.test(name)) score += 25;
+      return { voice, score };
+    }).filter((candidate) => candidate.score > 0).sort((a, b) => b.score - a.score);
+    return candidates[0]?.voice;
+  }
   function createTextRange(root, start, end) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
@@ -3609,6 +3922,17 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       utterance = new SpeechSynthesisUtterance(source.text);
       utterance.lang = source.languageElement?.getAttribute("lang")?.trim() || detectLanguage(getState2().language);
+      const voices = window.speechSynthesis.getVoices();
+      const voice = preferredVoice(
+        voices,
+        utterance.lang,
+        getState2().speechVoice
+      );
+      if (!voice) {
+        setStatus("speechLocalVoiceUnavailable");
+        return;
+      }
+      utterance.voice = voice;
       utterance.rate = getState2().speechRate;
       utterance.onboundary = (event) => highlightSentence(event.charIndex || 0);
       utterance.onend = () => {
@@ -3639,6 +3963,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       start,
       pause,
       stop,
+      getVoices: () => window.speechSynthesis?.getVoices() ?? [],
       clearHighlight,
       syncHighlight,
       refreshText: () => {
@@ -3665,6 +3990,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         color: #1a1a2e;
       }
 
+      :host([data-large-cursor]),
+      :host([data-large-cursor]) * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 3v34l9-9 7 15 7-3-7-15h14z' fill='white' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 8 3, auto !important;
+      }
+      :host([data-strong-focus-ring]) :focus-visible {
+        outline: 4px solid #ff6600 !important;
+        outline-offset: 4px !important;
+      }
+      :host([data-target-spacing]) :is(button, input, select, textarea, [role="button"]) {
+        margin: 0.25em !important;
+      }
+      :host([data-large-targets]) :is(a, button, input, select, textarea, [role="button"], [role="link"], [onclick]) {
+        min-height: 48px !important;
+        min-width: 48px !important;
+      }
+
       *, *::before, *::after {
         box-sizing: border-box;
         margin: 0;
@@ -3683,11 +4024,14 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
       :host([data-reduced-motion]) *,
       :host([data-reduced-motion]) *::before,
-      :host([data-reduced-motion]) *::after {
-        animation-duration: 0.001ms !important;
-        animation-delay: 0ms !important;
-        animation-iteration-count: 1 !important;
+      :host([data-reduced-motion]) *::after,
+      :host([data-reduced-motion]) *::marker {
+        /* animation: none stops widget-internal animations completely under
+         * reduced motion; transitions keep 0.001ms so transitionend still fires.
+         */
+        animation: none !important;
         transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
         scroll-behavior: auto !important;
       }
 
@@ -3815,6 +4159,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       .trigger-btn {
         width: 56px;
         height: 56px;
+        touch-action: none;
         border-radius: 50%;
         border: none;
         background: #005fcc;
@@ -3825,6 +4170,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         cursor: pointer;
         box-shadow: 0 4px 14px rgba(0,0,0,0.25);
         transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      }
+      .trigger-btn {
+        cursor: grab;
+      }
+      .trigger-btn.dragging {
+        cursor: grabbing;
+        transition: none;
       }
       .trigger-btn:hover {
         background: #004ba3;
@@ -3967,7 +4319,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         display: flex;
         align-items: center;
         gap: 8px;
-        height: 42px;
+        height: 44px;
         margin: 14px 0 12px;
         padding: 0 11px;
         border: 2px solid #d6dae1;
@@ -3981,6 +4333,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       .settings-search input {
         min-width: 0;
+        min-height: 44px;
         flex: 1;
         border: none;
         outline: none;
@@ -4061,8 +4414,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       #a11y-panel[data-simple-view="true"]:not(.searching) .widget-theme-row,
       #a11y-panel[data-simple-view="true"]:not(.searching) .tabs,
       #a11y-panel[data-simple-view="true"]:not(.searching) #tab-display,
-      #a11y-panel[data-simple-view="true"]:not(.searching) #tab-reading,
-      #a11y-panel[data-simple-view="true"]:not(.searching) #reset-all {
+      #a11y-panel[data-simple-view="true"]:not(.searching) #tab-reading {
         display: none !important;
       }
       #a11y-panel[data-simple-view="true"]:not(.searching) #simple-profile-options {
@@ -4087,7 +4439,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       /* ── Profile Grid ───────────────────────────────────────── */
       .profile-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
       .profile-btn {
@@ -4359,9 +4711,16 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         justify-content: space-between;
         width: 100%;
       }
+      .range-controls {
+        display: grid;
+        grid-template-columns: minmax(44px, 1fr) 44px 44px;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
       .range-control {
         width: 100%;
-        min-height: 32px;
+        min-height: 44px;
         accent-color: #005fcc;
       }
       .select-row select,
@@ -4891,14 +5250,16 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     </label>`;
   }
   function rangeRow(state2, t2, options) {
-    const output = options.setting === "speechRate" ? `${Number(state2[options.setting]).toFixed(1)}×` : `${String(state2[options.setting])}%`;
+    const output = options.setting === "speechRate" ? `${Number(state2[options.setting]).toFixed(1)}×` : options.setting === "dwellTime" ? `${String(state2[options.setting])} ms` : `${String(state2[options.setting])}%`;
     return `
-    <label class="range-row" for="${options.id}">
-      <span>${text(options.labelKey, t2)} <output data-value-for="${options.setting}">${output}</output></span>
-      <input id="${options.id}" class="range-control" type="range" min="${options.min}" max="${options.max}" step="${options.step}" data-setting="${options.setting}" value="${String(state2[options.setting])}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}">
-      <button class="range-stepper-btn" data-action="${options.setting}-down" data-i18n-label="decreaseValue" aria-label="${t2("decreaseValue")}">−</button>
-      <button class="range-stepper-btn" data-action="${options.setting}-up" data-i18n-label="increaseValue" aria-label="${t2("increaseValue")}">+</button>
-    </label>`;
+    <div class="range-row">
+      <span><label for="${options.id}">${text(options.labelKey, t2)}</label> <output data-value-for="${options.setting}">${output}</output></span>
+      <div class="range-controls">
+        <input id="${options.id}" class="range-control" type="range" min="${options.min}" max="${options.max}" step="${options.step}" data-setting="${options.setting}" value="${String(state2[options.setting])}" data-i18n-label="${options.ariaKey}" aria-label="${t2(options.ariaKey)}">
+        <button type="button" class="range-stepper-btn" data-action="${options.setting}-down" data-i18n-label="decreaseValue" aria-label="${t2("decreaseValue")}">−</button>
+        <button type="button" class="range-stepper-btn" data-action="${options.setting}-up" data-i18n-label="increaseValue" aria-label="${t2("increaseValue")}">+</button>
+      </div>
+    </div>`;
   }
   function toggleRow(state2, t2, options) {
     const className = options.extraClass ? ` ${options.extraClass}` : "";
@@ -5019,11 +5380,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="epilepsy">${t2("epilepsy")}</span>
                 </button>
               </div>
-              ${toggleRow(state2, t2, { labelKey: "largeTargets", setting: "largeTargets", ariaKey: "enableLargeTargets" })}
+              ${toggleRow(state2, t2, { labelKey: "largeTargets", setting: "largeTargets", ariaKey: "largeTargets" })}
             </div>
 
             <div id="simple-view-options" class="simple-view-options">
-              ${rangeRow(state2, t2, { id: "simple-text-size", labelKey: "textSize", setting: "textSize", ariaKey: "fontSize", min: 60, max: 400, step: 10 })}
+              ${rangeRow(state2, t2, { id: "simple-text-size", labelKey: "textSize", setting: "textSize", ariaKey: "textSize", min: 60, max: 400, step: 10 })}
               ${rangeRow(state2, t2, { id: "simple-line-height", labelKey: "lineHeight", setting: "lineHeight", ariaKey: "lineHeight", min: 60, max: 220, step: 5 })}
               <div class="section-label" data-i18n="contrast">${t2("contrast")}</div>
               <div class="contrast-grid">
@@ -5032,11 +5393,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                 <button class="contrast-btn${state2.contrast === "light" ? " active" : ""}" data-contrast="light" aria-pressed="${state2.contrast === "light"}" data-i18n="light">${t2("light")}</button>
                 <button class="contrast-btn${state2.contrast === "high" ? " active" : ""}" data-contrast="high" aria-pressed="${state2.contrast === "high"}" data-i18n="highContrast">${t2("highContrast")}</button>
               </div>
-              ${toggleRow(state2, t2, { labelKey: "keyboardNavigation", setting: "keyboardNavigation", ariaKey: "enableKeyboardNavigation", descriptionKey: "keyboardNavigationDescription" })}
+              ${toggleRow(state2, t2, { labelKey: "keyboardNavigation", setting: "keyboardNavigation", ariaKey: "keyboardNavigation", descriptionKey: "keyboardNavigationDescription" })}
               ${toggleRow(state2, t2, { labelKey: "stopAnimations", setting: "reduceDistractions", ariaKey: "stopAnimations" })}
               <div class="section-label" data-i18n="readAloud">${t2("readAloud")}</div>
               <div class="action-row">
-                <button class="action-btn" type="button" data-speech="play" data-i18n-label="readAloudSelection" aria-label="${t2("readAloudSelection")}" data-i18n="readAloud">${t2("readAloud")}</button>
+                <button class="action-btn" type="button" data-speech="play" data-i18n-label="readAloud" aria-label="${t2("readAloud")}" data-i18n="readAloud">${t2("readAloud")}</button>
                 <button class="action-btn" type="button" data-speech="pause" data-i18n-label="pauseReading" aria-label="${t2("pauseReading")}" data-i18n="pause">${t2("pause")}</button>
                 <button class="action-btn" type="button" data-speech="stop" data-i18n-label="stopReading" aria-label="${t2("stopReading")}" data-i18n="stop">${t2("stop")}</button>
               </div>
@@ -5071,7 +5432,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   <div class="section-label" data-i18n="reading">${t2("reading")}</div>
                   ${rangeRow(state2, t2, { id: "general-text-size", labelKey: "fontSize", setting: "textSize", ariaKey: "fontSize", min: 60, max: 400, step: 10 })}
                   ${toggleRow(state2, t2, { labelKey: "readingProgress", setting: "readingProgress", ariaKey: "showReadingProgress" })}
-                  ${toggleRow(state2, t2, { labelKey: "showReadingTime", setting: "readingTime", ariaKey: "showEstimatedReadingTime" })}
+                  ${toggleRow(state2, t2, { labelKey: "showReadingTime", setting: "readingTime", ariaKey: "showReadingTime" })}
                   <div id="reading-time-row" class="info-row"><span data-i18n="estimatedReadingTime">${t2("estimatedReadingTime")}</span><strong id="reading-time">${t2("calculating")}</strong></div>
 
                   <div class="section-label" data-i18n="focusTools">${t2("focusTools")}</div>
@@ -5100,19 +5461,28 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       ariaKey: "widgetPosition",
       options: [
         { value: "bottom-left", labelKey: "positionBottomLeft" },
-        { value: "bottom-right", labelKey: "positionBottomRight" },
+        {
+          value: "bottom-right",
+          labelKey: "positionBottomRight"
+        },
         { value: "top-left", labelKey: "positionTopLeft" },
         { value: "top-right", labelKey: "positionTopRight" }
       ]
     })}
+                  ${toggleRow(state2, t2, {
+      labelKey: "closePanelOnOutsideClick",
+      setting: "closeOnOutsideClick",
+      ariaKey: "closePanelOnOutsideClick"
+    })}
 
                   <div class="section-label" data-i18n="readAloud">${t2("readAloud")}</div>
                   <div class="action-row">
-                    <button class="action-btn" type="button" data-speech="play" data-i18n-label="readAloudSelection" aria-label="${t2("readAloudSelection")}" data-i18n="readAloud">${t2("readAloud")}</button>
+                    <button class="action-btn" type="button" data-speech="play" data-i18n-label="readAloud" aria-label="${t2("readAloud")}" data-i18n="readAloud">${t2("readAloud")}</button>
                     <button class="action-btn" type="button" data-speech="pause" data-i18n-label="pauseReading" aria-label="${t2("pauseReading")}" data-i18n="pause">${t2("pause")}</button>
                     <button class="action-btn" type="button" data-speech="stop" data-i18n-label="stopReading" aria-label="${t2("stopReading")}" data-i18n="stop">${t2("stop")}</button>
                   </div>
                   <p class="speech-hint" data-i18n="speechStartHint">${t2("speechStartHint")}</p>
+                  ${selectRow(state2, t2, { id: "speech-voice", labelKey: "speechVoice", setting: "speechVoice", ariaKey: "speechVoice", options: [{ value: "auto", labelKey: "speechVoiceAutomatic" }] })}
                   ${rangeRow(state2, t2, { id: "speech-rate", labelKey: "speechRate", setting: "speechRate", ariaKey: "speechRate", min: 0.7, max: 1.5, step: 0.1 })}
                 </div>
               </details>
@@ -5164,9 +5534,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   ${rangeRow(state2, t2, { id: "kognitiv-letter-spacing", labelKey: "letterSpacing", setting: "letterSpacing", ariaKey: "letterSpacingCognitive", min: 100, max: 180, step: 5 })}
                   ${rangeRow(state2, t2, { id: "kognitiv-word-spacing", labelKey: "wordSpacing", setting: "wordSpacing", ariaKey: "wordSpacingCognitive", min: 80, max: 180, step: 5 })}
                   ${selectRow(state2, t2, { id: "kognitiv-text-align", labelKey: "textAlign", setting: "textAlign", ariaKey: "textAlignCognitive", options: ALIGN_OPTIONS })}
-                  ${toggleRow(state2, t2, { labelKey: "limitLongLines", setting: "constrainLineWidth", ariaKey: "limitTextWidthCognitive" })}
+                  ${toggleRow(state2, t2, { labelKey: "limitLongLines", setting: "constrainLineWidth", ariaKey: "limitLongLines" })}
                   ${toggleRow(state2, t2, { labelKey: "stopAnimations", setting: "reduceDistractions", ariaKey: "stopAnimationsCognitive" })}
-                  ${toggleRow(state2, t2, { labelKey: "calmNotices", setting: "calmNotifications", ariaKey: "enableCalmNotices" })}
+                  ${toggleRow(state2, t2, { labelKey: "calmNotices", setting: "calmNotifications", ariaKey: "calmNotices" })}
                 </div>
               </details>
 
@@ -5185,9 +5555,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                   ${toggleRow(state2, t2, { labelKey: "bionicReading", setting: "bionicReading", ariaKey: "enableBionicReading" })}
                   ${selectRow(state2, t2, { id: "reading-font", labelKey: "readingFont", setting: "readingFont", ariaKey: "readingFont", options: ADHD_FONT_OPTIONS })}
                   ${rangeRow(state2, t2, { id: "word-spacing", labelKey: "wordSpacing", setting: "wordSpacing", ariaKey: "wordSpacing", min: 80, max: 180, step: 5 })}
-                  ${toggleRow(state2, t2, { labelKey: "limitWidth60", setting: "constrainLineWidth", ariaKey: "limitTextWidth" })}
+                  ${toggleRow(state2, t2, { labelKey: "limitWidth60", setting: "constrainLineWidth", ariaKey: "limitWidth60" })}
                   ${toggleRow(state2, t2, { labelKey: "highlightCurrentParagraph", setting: "highlightParagraph", ariaKey: "highlightCurrentParagraph" })}
-                  ${toggleRow(state2, t2, { labelKey: "highlightSentenceWhileReading", setting: "highlightSentence", ariaKey: "highlightSentence" })}
+                  ${toggleRow(state2, t2, { labelKey: "highlightSentenceWhileReading", setting: "highlightSentence", ariaKey: "highlightSentenceWhileReading" })}
 
                   <div class="section-label" data-i18n="readingTimeAndTimer">${t2("readingTimeAndTimer")}</div>
                   ${toggleRow(state2, t2, { labelKey: "enableFocusTimer", setting: "pomodoroEnabled", ariaKey: "enableFocusTimer" })}
@@ -5195,15 +5565,15 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                     <div class="timer-settings">
                       <label for="pomodoro-minutes" data-i18n="focusMinutes">${t2("focusMinutes")}</label>
                       <div class="timer-duration-input">
-                        <input id="pomodoro-minutes" type="number" min="0" max="90" data-setting="pomodoroMinutes" value="${String(state2.pomodoroMinutes).padStart(2, "0")}" data-i18n-label="focusDuration" aria-label="${t2("focusDuration")}">
+                        <input id="pomodoro-minutes" type="number" min="0" max="90" data-setting="pomodoroMinutes" value="${String(state2.pomodoroMinutes).padStart(2, "0")}" data-i18n-label="focusMinutes" aria-label="${t2("focusMinutes")}">
                         <span class="timer-duration-separator" aria-hidden="true">:</span>
-                        <input id="pomodoro-seconds" type="number" min="0" max="59" step="1" data-setting="pomodoroSeconds" value="${String(state2.pomodoroSeconds).padStart(2, "0")}" data-i18n-label="focusSecondsDuration" aria-label="${t2("focusSecondsDuration")}">
+                        <input id="pomodoro-seconds" type="number" min="0" max="59" step="1" data-setting="pomodoroSeconds" value="${String(state2.pomodoroSeconds).padStart(2, "0")}" data-i18n-label="focusSeconds" aria-label="${t2("focusSeconds")}">
                       </div>
                       <label for="break-minutes" data-i18n="breakMinutes">${t2("breakMinutes")}</label>
                       <div class="timer-duration-input">
-                        <input id="break-minutes" type="number" min="0" max="30" data-setting="breakMinutes" value="${String(state2.breakMinutes).padStart(2, "0")}" data-i18n-label="breakDuration" aria-label="${t2("breakDuration")}">
+                        <input id="break-minutes" type="number" min="0" max="30" data-setting="breakMinutes" value="${String(state2.breakMinutes).padStart(2, "0")}" data-i18n-label="breakMinutes" aria-label="${t2("breakMinutes")}">
                         <span class="timer-duration-separator" aria-hidden="true">:</span>
-                        <input id="break-seconds" type="number" min="0" max="59" step="1" data-setting="breakSeconds" value="${String(state2.breakSeconds).padStart(2, "0")}" data-i18n-label="breakSecondsDuration" aria-label="${t2("breakSecondsDuration")}">
+                        <input id="break-seconds" type="number" min="0" max="59" step="1" data-setting="breakSeconds" value="${String(state2.breakSeconds).padStart(2, "0")}" data-i18n-label="breakSeconds" aria-label="${t2("breakSeconds")}">
                       </div>
                     </div>
                     <div class="action-row">
@@ -5216,7 +5586,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                       <span id="timer-notice-text"></span>
                       <button type="button" data-dismiss="timer-notice" data-i18n-label="closeNotice" aria-label="${t2("closeNotice")}" data-i18n="close">${t2("close")}</button>
                     </div>
-                    ${toggleRow(state2, t2, { labelKey: "timerTone", setting: "timerSound", ariaKey: "enableTimerTone" })}
+                    ${toggleRow(state2, t2, { labelKey: "timerTone", setting: "timerSound", ariaKey: "timerTone" })}
                   </div>
 
                   <div class="section-label" data-i18n="summaryStructure">${t2("summaryStructure")}</div>
@@ -5240,7 +5610,19 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       ]
     })}
                   ${toggleRow(state2, t2, { labelKey: "reduceSaturation", setting: "reducedSaturation", ariaKey: "reduceSaturation" })}
-                  ${toggleRow(state2, t2, { labelKey: "calmNotices", setting: "calmNotifications", ariaKey: "enableCalmNotices" })}
+                  ${toggleRow(state2, t2, { labelKey: "calmNotices", setting: "calmNotifications", ariaKey: "calmNotices" })}
+                </div>
+              </details>
+
+              <details class="profile-disclosure" data-profile-settings="motor">
+                <summary data-i18n="motorSkills">${t2("motorSkills")}</summary>
+                <div class="profile-settings-content reading-aids-grid">
+                  ${toggleRow(state2, t2, { labelKey: "largeCursor", setting: "largeCursor", ariaKey: "largeCursor" })}
+                  ${toggleRow(state2, t2, { labelKey: "strongFocusRing", setting: "strongFocusRing", ariaKey: "strongFocusRing" })}
+                  ${toggleRow(state2, t2, { labelKey: "targetSpacing", setting: "targetSpacing", ariaKey: "targetSpacing" })}
+                  ${toggleRow(state2, t2, { labelKey: "doubleClickProtection", setting: "doubleClickProtection", ariaKey: "doubleClickProtection" })}
+                  ${toggleRow(state2, t2, { labelKey: "dwellClick", setting: "dwellClick", ariaKey: "dwellClick" })}
+                  ${rangeRow(state2, t2, { id: "dwell-time", labelKey: "dwellTime", setting: "dwellTime", ariaKey: "dwellTime", min: 500, max: 3e3, step: 100 })}
                 </div>
               </details>
             </div>
@@ -5465,15 +5847,18 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           } else {
             const previous = state2.profile ? PROFILE_PRESETS[state2.profile] : void 0;
             if (previous) {
+              const newKeys = new Set(Object.keys(preset));
               Object.keys(previous).forEach((key) => {
-                Object.assign(state2, {
-                  [key]: DEFAULTS[key]
-                });
+                if (!newKeys.has(key)) {
+                  Object.assign(state2, {
+                    [key]: DEFAULTS[key]
+                  });
+                }
               });
             }
             state2.profile = profile;
+            Object.assign(state2, preset);
           }
-          Object.assign(state2, preset);
         } else {
           const previous = state2.profile ? PROFILE_PRESETS[state2.profile] : void 0;
           if (previous) {
@@ -5586,6 +5971,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         } else {
           setValidatedSetting(key, input.value);
         }
+        if (key === "widgetPosition") {
+          setSetting("widgetPositionX", null);
+          setSetting("widgetPositionY", null);
+        }
         if (key === "pomodoroMinutes" || key === "pomodoroSeconds" || key === "breakMinutes" || key === "breakSeconds") {
           hooks.onTimerSettingChange();
         }
@@ -5693,6 +6082,42 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       throw new Error(`Accessibility widget element missing: ${selector}`);
     return element;
   }
+  function syncWidgetPosition(host, wrapper, panel, position, x = null, y = null) {
+    let atTop = position.startsWith("top");
+    let atRight = position.endsWith("right");
+    if (x !== null && y !== null) {
+      const bounds = wrapper.getBoundingClientRect();
+      const left = Math.round(
+        Math.min(1, Math.max(0, x)) * Math.max(0, window.innerWidth - bounds.width)
+      );
+      const top = Math.round(
+        Math.min(1, Math.max(0, y)) * Math.max(0, window.innerHeight - bounds.height)
+      );
+      atTop = top + bounds.height / 2 >= window.innerHeight / 2;
+      atRight = left + bounds.width / 2 >= window.innerWidth / 2;
+      for (const element of [host, wrapper]) {
+        element.style.top = `${top}px`;
+        element.style.bottom = "";
+        element.style.left = `${left}px`;
+        element.style.right = "";
+      }
+      panel.style.top = atTop ? "" : "70px";
+      panel.style.bottom = atTop ? "70px" : "";
+      panel.style.left = atRight ? "" : "0";
+      panel.style.right = atRight ? "0" : "";
+      return;
+    }
+    for (const element of [host, wrapper]) {
+      element.style.top = atTop ? "20px" : "";
+      element.style.bottom = atTop ? "" : "20px";
+      element.style.left = atRight ? "" : "20px";
+      element.style.right = atRight ? "20px" : "";
+    }
+    panel.style.top = atTop ? "70px" : "";
+    panel.style.bottom = atTop ? "" : "70px";
+    panel.style.left = atRight ? "" : "0";
+    panel.style.right = atRight ? "0" : "";
+  }
   function createWidget(globalStyles, motion) {
     document.getElementById(CONFIG.widgetId)?.remove();
     const originalDocumentLanguage = document.documentElement.getAttribute("lang");
@@ -5793,9 +6218,32 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       t2,
       dynamic.getCurrentParagraph
     );
+    const speechVoiceSelect = get(shadow, "#speech-voice");
+    function updateSpeechVoiceOptions() {
+      const selected = getState().speechVoice;
+      const options = [
+        new Option(t2("speechVoiceAutomatic"), "auto"),
+        ...speech.getVoices().filter((voice) => voice.localService && voice.voiceURI).sort(
+          (a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name)
+        ).map(
+          (voice) => new Option(`${voice.name} (${voice.lang})`, voice.voiceURI)
+        )
+      ];
+      speechVoiceSelect.replaceChildren(...options);
+      speechVoiceSelect.value = options.some(
+        (option) => option.value === selected
+      ) ? selected : "auto";
+    }
+    updateSpeechVoiceOptions();
+    window.speechSynthesis?.addEventListener(
+      "voiceschanged",
+      updateSpeechVoiceOptions
+    );
     const tabs = setupTabs(shadow);
     const theme = setupWidgetTheme(host, getState);
     const keyboardNavigation = createKeyboardNavigation();
+    const dwellClick = createDwellClick(getState);
+    const clickGuard = createClickGuard(getState);
     function refreshDynamicText() {
       pomodoro.refreshText();
       readingTime.refreshText();
@@ -5805,7 +6253,21 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     function syncUI() {
       theme.update();
+      syncWidgetPosition(
+        host,
+        wrapper,
+        panel,
+        getState().widgetPosition,
+        getState().widgetPositionX,
+        getState().widgetPositionY
+      );
+      host.toggleAttribute("data-large-cursor", getState().largeCursor);
+      host.toggleAttribute("data-strong-focus-ring", getState().strongFocusRing);
+      host.toggleAttribute("data-target-spacing", getState().targetSpacing);
+      host.toggleAttribute("data-large-targets", getState().largeTargets);
       keyboardNavigation.setEnabled(getState().keyboardNavigation);
+      dwellClick.setEnabled(getState().dwellClick);
+      clickGuard.setEnabled(getState().doubleClickProtection);
       updateLanguageOptions(languageSelect, getState(), language(), t2);
       syncViewMode(shadow, getState().simpleView);
       syncProfileButtons(shadow, getState().profile);
@@ -5834,7 +6296,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         const value = String(getState()[key]);
         input.value = key === "pomodoroMinutes" || key === "pomodoroSeconds" || key === "breakMinutes" || key === "breakSeconds" ? value.padStart(2, "0") : value;
         shadow.querySelectorAll(`[data-value-for="${key}"]`).forEach((output) => {
-          output.textContent = key === "speechRate" ? `${Number(getState()[key]).toFixed(1)}×` : `${String(getState()[key])}%`;
+          output.textContent = key === "speechRate" ? `${Number(getState()[key]).toFixed(1)}×` : key === "dwellTime" ? `${String(getState()[key])} ms` : `${String(getState()[key])}%`;
         });
       });
       shadow.querySelectorAll("input.range-control").forEach((input) => {
@@ -5884,6 +6346,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         host.lang = current;
         setDocumentLanguage(current);
         applyTranslations(shadow, current);
+        updateSpeechVoiceOptions();
         updateLanguageOptions(languageSelect, getState(), current, t2);
         refreshDynamicText();
         ctx.save();
@@ -5967,10 +6430,81 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       trigger.setAttribute("aria-label", t2("openSettings"));
       trigger.focus();
     }
-    trigger.addEventListener(
-      "click",
-      () => panelOpen ? closePanel() : openPanel()
-    );
+    let dragPointerId = null;
+    let dragStart = null;
+    let dragged = false;
+    let suppressTriggerClick = false;
+    trigger.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.pointerType === "mouse" && event.button !== 0)
+        return;
+      const bounds = wrapper.getBoundingClientRect();
+      dragPointerId = event.pointerId;
+      dragStart = {
+        x: event.clientX,
+        y: event.clientY,
+        left: bounds.left,
+        top: bounds.top
+      };
+      dragged = false;
+    });
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== dragPointerId || !dragStart) return;
+      const deltaX = event.clientX - dragStart.x;
+      const deltaY = event.clientY - dragStart.y;
+      if (!dragged && Math.hypot(deltaX, deltaY) < 6) return;
+      dragged = true;
+      trigger.classList.add("dragging");
+      const bounds = wrapper.getBoundingClientRect();
+      const maxLeft = Math.max(0, window.innerWidth - bounds.width);
+      const maxTop = Math.max(0, window.innerHeight - bounds.height);
+      const left = Math.min(maxLeft, Math.max(0, dragStart.left + deltaX));
+      const top = Math.min(maxTop, Math.max(0, dragStart.top + deltaY));
+      syncWidgetPosition(
+        host,
+        wrapper,
+        panel,
+        getState().widgetPosition,
+        maxLeft ? left / maxLeft : 0,
+        maxTop ? top / maxTop : 0
+      );
+    });
+    function finishWidgetDrag(event) {
+      if (event.pointerId !== dragPointerId) return;
+      dragPointerId = null;
+      trigger.classList.remove("dragging");
+      if (dragged) {
+        const bounds = wrapper.getBoundingClientRect();
+        const maxLeft = Math.max(0, window.innerWidth - bounds.width);
+        const maxTop = Math.max(0, window.innerHeight - bounds.height);
+        setSetting(
+          "widgetPositionX",
+          maxLeft ? Math.min(1, Math.max(0, bounds.left / maxLeft)) : 0
+        );
+        setSetting(
+          "widgetPositionY",
+          maxTop ? Math.min(1, Math.max(0, bounds.top / maxTop)) : 0
+        );
+        ctx.save();
+        suppressTriggerClick = event.type === "pointerup";
+        if (suppressTriggerClick) {
+          window.setTimeout(() => {
+            suppressTriggerClick = false;
+          }, 0);
+        }
+      }
+      dragStart = null;
+      dragged = false;
+    }
+    document.addEventListener("pointerup", finishWidgetDrag);
+    document.addEventListener("pointercancel", finishWidgetDrag);
+    trigger.addEventListener("click", () => {
+      if (suppressTriggerClick) {
+        suppressTriggerClick = false;
+        return;
+      }
+      if (panelOpen) closePanel();
+      else openPanel();
+    });
     get(shadow, "#a11y-close").addEventListener(
       "click",
       closePanel
@@ -6002,8 +6536,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
     });
     let pointerFrame = 0;
+    let lastPointer = null;
     let pendingPointer = null;
     function handlePointerPosition(event) {
+      lastPointer = { x: event.clientX, y: event.clientY };
       pendingPointer = {
         x: event.clientX,
         y: event.clientY,
@@ -6050,6 +6586,18 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       collapsible.toggle(paragraph);
     });
     document.addEventListener("keydown", (event) => {
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        if (panelOpen) closePanel();
+        else openPanel();
+        return;
+      }
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        setSetting("readingRuler", !getState().readingRuler);
+        applyChange();
+        return;
+      }
       if (!(event.target instanceof Element) || !event.target.matches("p.a11y-collapsible"))
         return;
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -6062,14 +6610,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       () => {
         progress.update();
         ruler.update();
-        magnifier.sync();
+        if (lastPointer && getState().readingMagnifier) {
+          magnifier.update(lastPointer.x, lastPointer.y);
+        } else {
+          magnifier.sync();
+        }
       },
       { passive: true }
     );
     window.addEventListener("resize", () => {
       progress.update();
       ruler.update();
-      magnifier.sync();
+      if (lastPointer && getState().readingMagnifier) {
+        magnifier.update(lastPointer.x, lastPointer.y);
+      } else {
+        magnifier.sync();
+      }
     });
     onMotionPreferenceChange(() => {
       motion.applyGlobal();
@@ -6089,6 +6645,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       init_dynamic_content();
       init_focus_mode();
       init_keyboard_navigation();
+      init_dwell_click();
+      init_click_guard();
       init_pomodoro();
       init_reading_magnifier();
       init_reading_progress();
