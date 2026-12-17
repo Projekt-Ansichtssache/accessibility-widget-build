@@ -327,7 +327,13 @@
         positionBottomRight: "Unten rechts",
         positionTopLeft: "Oben links",
         positionTopRight: "Oben rechts",
-        closePanelOnOutsideClick: "Panel bei Klick außerhalb schließen"
+        closePanelOnOutsideClick: "Panel bei Klick außerhalb schließen",
+        visualImpairmentDescription: "Vergrößert Text und Abstände, erhöht den Kontrast, hebt Links und Überschriften hervor und verbessert Fokus und Zielabstände.",
+        dyslexiaDescription: "Nutzt OpenDyslexic, größere und weiter gesetzte Texte, Linksbündigkeit und ein cremefarbenes Farbschema.",
+        adhdModeDescription: "Aktiviert den Fokusmodus, reduziert Ablenkungen, zeigt den Lesefortschritt und beruhigt Benachrichtigungen.",
+        cognitiveDescription: "Nutzt Atkinson Hyperlegible, größere und weiter gesetzte linkbündige Texte, begrenzt Zeilen und reduziert Ablenkungen.",
+        motorSkillsDescription: "Verstärkt Fokusanzeige, vergrößert und trennt Ziele, schützt vor Doppelklicks und lässt das Panel geöffnet.",
+        reduceMotionProfileDescription: "Reduziert Ablenkungen und Farbsättigung, blendet Ablenkungen aus und beruhigt Benachrichtigungen."
       };
     }
   });
@@ -542,7 +548,13 @@
         positionBottomRight: "Bottom right",
         positionTopLeft: "Top left",
         positionTopRight: "Top right",
-        closePanelOnOutsideClick: "Close panel when clicking outside"
+        closePanelOnOutsideClick: "Close panel when clicking outside",
+        visualImpairmentDescription: "Increases text size and spacing, raises contrast, highlights links and headings, and improves focus and target spacing.",
+        dyslexiaDescription: "Uses OpenDyslexic with larger, more spaced text, left alignment, and a cream color theme.",
+        adhdModeDescription: "Enables focus mode, reduces distractions, shows reading progress, and uses calmer notifications.",
+        cognitiveDescription: "Uses Atkinson Hyperlegible with larger, spaced, left-aligned text, limits line width, and reduces distractions.",
+        motorSkillsDescription: "Strengthens focus indication, spaces and enlarges targets, prevents double clicks, and keeps the panel open outside clicks.",
+        reduceMotionProfileDescription: "Reduces distractions and saturation, hides distractions, and uses calmer notifications."
       };
     }
   });
@@ -757,7 +769,13 @@
         positionBottomRight: "Abajo a la derecha",
         positionTopLeft: "Arriba a la izquierda",
         positionTopRight: "Arriba a la derecha",
-        closePanelOnOutsideClick: "Cerrar el panel al hacer clic fuera"
+        closePanelOnOutsideClick: "Cerrar el panel al hacer clic fuera",
+        visualImpairmentDescription: "Aumenta el tamaño y el espaciado del texto, el contraste y resalta enlaces y títulos; mejora el foco y los objetivos.",
+        dyslexiaDescription: "Usa OpenDyslexic, texto más grande y espaciado, alineación izquierda y un tema de color crema.",
+        adhdModeDescription: "Activa el modo de enfoque, reduce distracciones, muestra el progreso de lectura y suaviza avisos.",
+        cognitiveDescription: "Usa Atkinson Hyperlegible, texto más grande y espaciado, limita líneas y reduce distracciones.",
+        motorSkillsDescription: "Refuerza el foco, amplía y separa objetivos, evita dobles clics y mantiene abierto el panel.",
+        reduceMotionProfileDescription: "Reduce distracciones y saturación, oculta elementos distractores y suaviza avisos."
       };
     }
   });
@@ -972,7 +990,13 @@
         positionBottomRight: "En bas à droite",
         positionTopLeft: "En haut à gauche",
         positionTopRight: "En haut à droite",
-        closePanelOnOutsideClick: "Fermer le panneau lors d’un clic extérieur"
+        closePanelOnOutsideClick: "Fermer le panneau lors d’un clic extérieur",
+        visualImpairmentDescription: "Agrandit le texte et les espacements, renforce le contraste, souligne liens et titres, et améliore le focus.",
+        dyslexiaDescription: "Utilise OpenDyslexic, un texte plus grand et espacé, aligné à gauche, avec un thème crème.",
+        adhdModeDescription: "Active le mode focus, réduit les distractions, affiche la progression de lecture et apaise les notifications.",
+        cognitiveDescription: "Utilise Atkinson Hyperlegible, agrandit et espace le texte, limite les lignes et réduit les distractions.",
+        motorSkillsDescription: "Renforce le focus, agrandit et espace les cibles, évite les doubles clics et garde le panneau ouvert.",
+        reduceMotionProfileDescription: "Réduit distractions et saturation, masque les éléments distrayants et apaise les notifications."
       };
     }
   });
@@ -1187,7 +1211,13 @@
         positionBottomRight: "Onder rechts",
         positionTopLeft: "Boven links",
         positionTopRight: "Boven rechts",
-        closePanelOnOutsideClick: "Paneel sluiten bij klikken buiten het paneel"
+        closePanelOnOutsideClick: "Paneel sluiten bij klikken buiten het paneel",
+        visualImpairmentDescription: "Vergroot tekst en afstand, verhoogt contrast, markeert links en koppen en verbetert focus en doelruimte.",
+        dyslexiaDescription: "Gebruikt OpenDyslexic, grotere en ruimer gespatieerde tekst, links uitgelijnd, met een crèmekleurig thema.",
+        adhdModeDescription: "Activeert focusmodus, vermindert afleiding, toont leesvoortgang en maakt meldingen rustiger.",
+        cognitiveDescription: "Gebruikt Atkinson Hyperlegible, grotere en ruimere tekst, begrenst regels en vermindert afleiding.",
+        motorSkillsDescription: "Versterkt focus, vergroot en spreidt doelen, voorkomt dubbelklikken en houdt het paneel open.",
+        reduceMotionProfileDescription: "Vermindert afleiding en verzadiging, verbergt afleiding en maakt meldingen rustiger."
       };
     }
   });
@@ -5053,6 +5083,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
       .wrapper {
         position: absolute;
+        width: 56px;
+        height: 56px;
         z-index: 999999;
         pointer-events: none;
       }
@@ -5233,10 +5265,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       /* ── Panel ──────────────────────────────────────────────── */
       .panel {
         position: absolute;
-        bottom: 70px;
-        left: 0;
         width: min(380px, calc(100vw - 40px));
+        height: min(80vh, calc(100vh - 112px));
         max-height: min(80vh, calc(100vh - 112px));
+        height: min(80dvh, calc(100dvh - 112px));
         max-height: min(80dvh, calc(100dvh - 112px));
         background: #ffffff;
         border-radius: 14px;
@@ -5482,6 +5514,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         gap: 8px;
       }
       .profile-btn {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -5505,6 +5538,48 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       .profile-btn:focus-visible {
         outline: 3px solid #ff6600;
         outline-offset: 2px;
+      }
+      .profile-tooltip {
+        position: absolute;
+        z-index: 20;
+        inset-block-end: 100%;
+        inset-inline-start: 0;
+        display: block;
+        inline-size: max-content;
+        max-inline-size: min(280px, calc(100vw - 48px));
+        padding: 10px 12px;
+        border: 1px solid #e2e2e2;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #111827;
+        box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: start;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        pointer-events: auto;
+        visibility: hidden;
+        opacity: 0;
+      }
+      .profile-btn[data-profile="dyslexie"] .profile-tooltip,
+      .profile-btn[data-profile="motor"] .profile-tooltip,
+      .profile-btn[data-profile="epilepsie"] .profile-tooltip {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+      }
+      .profile-btn[data-tooltip-open="true"] .profile-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+      :host([data-dark-theme]) .profile-tooltip {
+        border-color: #4a4a4a;
+        background: #242424;
+        color: #f1f5f9;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .profile-tooltip { transition: opacity 100ms ease-out; }
       }
       .profile-icon {
         font-size: 22px;
@@ -6319,6 +6394,56 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       button.setAttribute("aria-pressed", String(active));
     });
   }
+  function setupProfileTooltips(root) {
+    root.querySelectorAll(".profile-btn").forEach((button) => {
+      let hovered = false;
+      let focused = false;
+      let dismissed = false;
+      if (!button.querySelector("[role='tooltip']")) return;
+      const render = () => {
+        button.dataset.tooltipOpen = String(!dismissed && (hovered || focused));
+        if (!hovered && !focused) dismissed = false;
+      };
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        hovered = true;
+        render();
+      });
+      const tooltip = button.querySelector("[role='tooltip']");
+      button.addEventListener("pointerleave", (event) => {
+        if (event.relatedTarget && tooltip?.contains(event.relatedTarget)) return;
+        hovered = false;
+        render();
+      });
+      tooltip?.addEventListener("pointerenter", () => {
+        hovered = true;
+        render();
+      });
+      tooltip?.addEventListener("pointerleave", () => {
+        hovered = false;
+        render();
+      });
+      button.addEventListener("focus", () => {
+        focused = true;
+        render();
+      });
+      button.addEventListener("blur", () => {
+        focused = false;
+        render();
+      });
+      button.addEventListener("click", () => {
+        dismissed = true;
+        button.dataset.tooltipOpen = "false";
+      });
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || button.dataset.tooltipOpen !== "true") return;
+        dismissed = true;
+        button.dataset.tooltipOpen = "false";
+        event.preventDefault();
+        event.stopPropagation();
+      });
+    });
+  }
   function syncViewMode(root, simpleView) {
     const panel = root.querySelector("#a11y-panel");
     if (panel) panel.dataset.simpleView = String(simpleView);
@@ -6453,23 +6578,23 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             <div class="tab-panel hidden" id="simple-profile-options">
               <div class="section-label" data-i18n="presets">${t2("presets")}</div>
               <div class="profile-grid">
-                <button class="profile-btn" data-profile="vision" aria-pressed="${state2.profile === "vision"}" data-i18n-label="visualImpairment" aria-label="${t2("visualImpairment")}">
-                  <span class="profile-icon">👁</span><span class="profile-name" data-i18n="visualImpairment">${t2("visualImpairment")}</span>
+                <button class="profile-btn" data-profile="vision" aria-pressed="${state2.profile === "vision"}" data-i18n-label="visualImpairment" aria-label="${t2("visualImpairment")}" aria-describedby="profile-tooltip-vision">
+                  <span class="profile-icon">👁</span><span class="profile-name" data-i18n="visualImpairment">${t2("visualImpairment")}</span><span class="profile-tooltip" id="profile-tooltip-vision" role="tooltip" data-i18n="visualImpairmentDescription">${t2("visualImpairmentDescription")}</span>
                 </button>
-                <button class="profile-btn" data-profile="dyslexie" aria-pressed="${state2.profile === "dyslexie"}" data-i18n-label="dyslexia" aria-label="${t2("dyslexia")}">
-                  <span class="profile-icon">📖</span><span class="profile-name" data-i18n="dyslexia">${t2("dyslexia")}</span>
+                <button class="profile-btn" data-profile="dyslexie" aria-pressed="${state2.profile === "dyslexie"}" data-i18n-label="dyslexia" aria-label="${t2("dyslexia")}" aria-describedby="profile-tooltip-dyslexie">
+                  <span class="profile-icon">📖</span><span class="profile-name" data-i18n="dyslexia">${t2("dyslexia")}</span><span class="profile-tooltip" id="profile-tooltip-dyslexie" role="tooltip" data-i18n="dyslexiaDescription">${t2("dyslexiaDescription")}</span>
                 </button>
-                <button class="profile-btn" data-profile="adhs" aria-pressed="${state2.profile === "adhs"}" data-i18n-label="adhdMode" aria-label="${t2("adhdMode")}">
-                  <span class="profile-icon">🧠</span><span class="profile-name" data-i18n="adhdMode">${t2("adhdMode")}</span>
+                <button class="profile-btn" data-profile="adhs" aria-pressed="${state2.profile === "adhs"}" data-i18n-label="adhdMode" aria-label="${t2("adhdMode")}" aria-describedby="profile-tooltip-adhs">
+                  <span class="profile-icon">🧠</span><span class="profile-name" data-i18n="adhdMode">${t2("adhdMode")}</span><span class="profile-tooltip" id="profile-tooltip-adhs" role="tooltip" data-i18n="adhdModeDescription">${t2("adhdModeDescription")}</span>
                 </button>
-                <button class="profile-btn" data-profile="motor" aria-pressed="${state2.profile === "motor"}" data-i18n-label="motorSkills" aria-label="${t2("motorSkills")}">
-                  <span class="profile-icon">🖱</span><span class="profile-name" data-i18n="motorSkills">${t2("motorSkills")}</span>
+                <button class="profile-btn" data-profile="motor" aria-pressed="${state2.profile === "motor"}" data-i18n-label="motorSkills" aria-label="${t2("motorSkills")}" aria-describedby="profile-tooltip-motor">
+                  <span class="profile-icon">🖱</span><span class="profile-name" data-i18n="motorSkills">${t2("motorSkills")}</span><span class="profile-tooltip" id="profile-tooltip-motor" role="tooltip" data-i18n="motorSkillsDescription">${t2("motorSkillsDescription")}</span>
                 </button>
-                <button class="profile-btn" data-profile="kognitiv" aria-pressed="${state2.profile === "kognitiv"}" data-i18n-label="cognitive" aria-label="${t2("cognitive")}">
-                  <span class="profile-icon">💡</span><span class="profile-name" data-i18n="cognitive">${t2("cognitive")}</span>
+                <button class="profile-btn" data-profile="kognitiv" aria-pressed="${state2.profile === "kognitiv"}" data-i18n-label="cognitive" aria-label="${t2("cognitive")}" aria-describedby="profile-tooltip-kognitiv">
+                  <span class="profile-icon">💡</span><span class="profile-name" data-i18n="cognitive">${t2("cognitive")}</span><span class="profile-tooltip" id="profile-tooltip-kognitiv" role="tooltip" data-i18n="cognitiveDescription">${t2("cognitiveDescription")}</span>
                 </button>
-                <button class="profile-btn" data-profile="epilepsie" aria-pressed="${state2.profile === "epilepsie"}" data-i18n-label="reduceMotionProfile" aria-label="${t2("reduceMotionProfile")}">
-                  <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="reduceMotionProfile">${t2("reduceMotionProfile")}</span>
+                <button class="profile-btn" data-profile="epilepsie" aria-pressed="${state2.profile === "epilepsie"}" data-i18n-label="reduceMotionProfile" aria-label="${t2("reduceMotionProfile")}" aria-describedby="profile-tooltip-epilepsie">
+                  <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="reduceMotionProfile">${t2("reduceMotionProfile")}</span><span class="profile-tooltip" id="profile-tooltip-epilepsie" role="tooltip" data-i18n="reduceMotionProfileDescription">${t2("reduceMotionProfileDescription")}</span>
                 </button>
               </div>
               ${toggleRow(state2, t2, { labelKey: "largeTargets", setting: "largeTargets", ariaKey: "largeTargets" })}
@@ -7231,6 +7356,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     shadow.innerHTML = buildPanelMarkup(getState(), t2, language());
     get(shadow, "#a11y-widget-style").textContent = widgetCSS();
     applyTranslations(shadow, language());
+    setupProfileTooltips(shadow);
     host.lang = language();
     setSaveStatusHandler((success) => {
       const status = shadow.getElementById("save-status");
@@ -7504,6 +7630,16 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     });
     let panelOpen = false;
     function openPanel() {
+      syncWidgetPosition(
+        host,
+        wrapper,
+        panel,
+        getState().widgetPosition,
+        getState().widgetPositionX,
+        getState().widgetPositionY,
+        CONFIG.offsetX,
+        CONFIG.offsetY
+      );
       panelOpen = true;
       panel.classList.remove("hidden");
       trigger.setAttribute("aria-expanded", "true");
