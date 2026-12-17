@@ -25,7 +25,11 @@
       CONFIG = {
         storageKey: "a11y-widget-state",
         widgetId: "a11y-widget-root",
-        textSelectors: "p, li, blockquote, figcaption, td, th"
+        textSelectors: "p, li, blockquote, figcaption, td, th",
+        widgetPosition: "bottom-left",
+        offsetX: 20,
+        offsetY: 20,
+        zIndex: 999999
       };
       DEFAULTS = {
         language: "auto",
@@ -71,7 +75,7 @@
         calmNotifications: true,
         rulerHeight: 100,
         // Motor accessibility additions
-        widgetPosition: "bottom-left",
+        widgetPosition: CONFIG.widgetPosition,
         widgetPositionX: null,
         widgetPositionY: null,
         closeOnOutsideClick: true,
@@ -139,12 +143,12 @@
         automatic: "Automatisch",
         german: "Deutsch",
         english: "English",
-        visualImpairment: "Sehbehinderung",
-        enableVisualProfile: "Profil Sehbehinderung aktivieren",
-        dyslexia: "Dyslexie",
-        enableDyslexiaProfile: "Profil Dyslexie aktivieren",
-        adhdMode: "ADHS-Modus",
-        enableAdhdMode: "ADHS-Modus aktivieren",
+        visualImpairment: "Sehkomfort / Senioren",
+        enableVisualProfile: "Profil Sehkomfort aktivieren",
+        dyslexia: "Lesehilfe / Dyslexie",
+        enableDyslexiaProfile: "Profil Lesehilfe / Dyslexie aktivieren",
+        adhdMode: "ADHS · Fokus & Orientierung",
+        enableAdhdMode: "Profil Fokus & Orientierung aktivieren",
         motorSkills: "Motorik",
         enableMotorProfile: "Profil Motorik aktivieren",
         largeTargets: "Größere Bedienelemente",
@@ -165,8 +169,7 @@
         keyboardNavigationDescription: "Ergänzt Tastaturbedienung für erkannte eigene Links und Schaltflächen (Tab, Enter/Leertaste). Nicht alle Website-Elemente werden erkannt.",
         cognitive: "Kognitiv",
         enableCognitiveProfile: "Profil Kognitiv aktivieren",
-        epilepsy: "Epilepsie",
-        enableEpilepsyProfile: "Profil Epilepsie aktivieren",
+        reduceMotionProfile: "Bewegung & Reize reduzieren",
         profileEnabled: "Profil aktiviert: {profile}",
         profileDisabled: "Profil deaktiviert: {profile}",
         contrast: "Kontrast",
@@ -232,7 +235,7 @@
         wordSpacingCognitive: "Wortabstand für kognitive Unterstützung",
         fontSizeCognitive: "Schriftgröße für kognitive Unterstützung",
         limitTextWidthCognitive: "Textbreite für kognitive Unterstützung begrenzen",
-        stopAnimationsCognitive: "Animationen reduzieren und automatisch startende Videos für kognitive Unterstützung pausieren",
+        stopAnimationsCognitive: "CSS-Animationen stoppen und automatisch startende Videos für kognitive Unterstützung pausieren; nicht alle bewegten Inhalte werden erfasst",
         textAlignCognitive: "Textausrichtung für kognitive Unterstützung",
         readingFontVisual: "Leseschrift für Sehbehinderung",
         dyslexiaFont: "Dyslexie-Leseschrift",
@@ -250,7 +253,7 @@
         enableFocusMask: "Fokusmaske aktivieren",
         maskHeight: "Höhe der Lesemaske",
         distractions: "Ablenkungen",
-        stopAnimations: "Animationen reduzieren und automatisch startende Videos pausieren",
+        stopAnimations: "CSS-Animationen stoppen und automatisch startende Videos pausieren; nicht alle bewegten Inhalte werden erfasst",
         hideBanners: "Banner und Seitenleisten ausblenden",
         reading: "Lesen",
         bionicReading: "Bionic Reading",
@@ -355,12 +358,12 @@
         automatic: "Automatic",
         german: "German",
         english: "English",
-        visualImpairment: "Visual impairment",
-        enableVisualProfile: "Enable visual impairment profile",
-        dyslexia: "Dyslexia",
-        enableDyslexiaProfile: "Enable dyslexia profile",
-        adhdMode: "ADHD mode",
-        enableAdhdMode: "Enable ADHD mode",
+        visualImpairment: "Visual comfort / older adults",
+        enableVisualProfile: "Enable visual comfort profile",
+        dyslexia: "Reading support / dyslexia",
+        enableDyslexiaProfile: "Enable reading support / dyslexia profile",
+        adhdMode: "ADHD · focus & orientation",
+        enableAdhdMode: "Enable focus & orientation profile",
         motorSkills: "Motor skills",
         enableMotorProfile: "Enable motor skills profile",
         largeTargets: "Larger controls",
@@ -381,8 +384,7 @@
         keyboardNavigationDescription: "Adds keyboard support to recognized custom links and buttons (Tab, Enter/Space). Some site controls may remain inaccessible.",
         cognitive: "Cognitive",
         enableCognitiveProfile: "Enable cognitive profile",
-        epilepsy: "Epilepsy",
-        enableEpilepsyProfile: "Enable epilepsy profile",
+        reduceMotionProfile: "Motion & sensory reduction",
         profileEnabled: "Profile activated: {profile}",
         profileDisabled: "Profile deactivated: {profile}",
         contrast: "Contrast",
@@ -597,8 +599,7 @@
         keyboardNavigationDescription: "Añade soporte de teclado a enlaces y botones personalizados reconocidos (Tabulador, Intro/Espacio). Algunos controles del sitio podrían seguir sin ser accesibles.",
         cognitive: "Cognitivo",
         enableCognitiveProfile: "Activar perfil cognitivo",
-        epilepsy: "Epilepsia",
-        enableEpilepsyProfile: "Activar perfil de epilepsia",
+        reduceMotionProfile: "Reducir movimiento",
         profileEnabled: "Perfil activado: {profile}",
         profileDisabled: "Perfil desactivado: {profile}",
         contrast: "Contraste",
@@ -813,8 +814,7 @@
         keyboardNavigationDescription: "Ajoute la navigation au clavier aux liens et boutons personnalisés détectés (Tabulation, Entrée/Espace). Certains contrôles du site peuvent rester inaccessibles.",
         cognitive: "Cognitif",
         enableCognitiveProfile: "Activer le profil cognitif",
-        epilepsy: "Épilepsie",
-        enableEpilepsyProfile: "Activer le profil épilepsie",
+        reduceMotionProfile: "Réduire les mouvements",
         profileEnabled: "Profil activé : {profile}",
         profileDisabled: "Profil désactivé : {profile}",
         contrast: "Contraste",
@@ -1003,12 +1003,12 @@
         automatic: "Automatisch",
         german: "Duits",
         english: "Engels",
-        visualImpairment: "Visuele beperking",
-        enableVisualProfile: "Profiel voor visuele beperking inschakelen",
-        dyslexia: "Dyslexie",
-        enableDyslexiaProfile: "Dyslexieprofiel inschakelen",
-        adhdMode: "ADHD-modus",
-        enableAdhdMode: "ADHD-modus inschakelen",
+        visualImpairment: "Visueel comfort / senioren",
+        enableVisualProfile: "Profiel voor visueel comfort inschakelen",
+        dyslexia: "Leeshulp / dyslexie",
+        enableDyslexiaProfile: "Profiel voor leeshulp / dyslexie inschakelen",
+        adhdMode: "ADHD · focus en oriëntatie",
+        enableAdhdMode: "Profiel focus en oriëntatie inschakelen",
         motorSkills: "Motoriek",
         enableMotorProfile: "Motorisch profiel inschakelen",
         largeTargets: "Grotere bedieningselementen",
@@ -1029,8 +1029,7 @@
         keyboardNavigationDescription: "Voegt toetsenbordbediening toe aan herkende aangepaste links en knoppen (Tab, Enter/Spatie). Sommige bedieningselementen blijven mogelijk ontoegankelijk.",
         cognitive: "Cognitief",
         enableCognitiveProfile: "Cognitief profiel inschakelen",
-        epilepsy: "Epilepsie",
-        enableEpilepsyProfile: "Epilepsieprofiel inschakelen",
+        reduceMotionProfile: "Beweging en prikkels verminderen",
         profileEnabled: "Profiel geactiveerd: {profile}",
         profileDisabled: "Profiel gedeactiveerd: {profile}",
         contrast: "Contrast",
@@ -1096,7 +1095,7 @@
         wordSpacingCognitive: "Woordafstand voor cognitieve ondersteuning",
         fontSizeCognitive: "Tekstgrootte voor cognitieve ondersteuning",
         limitTextWidthCognitive: "Tekstbreedte voor cognitieve ondersteuning beperken",
-        stopAnimationsCognitive: "Animaties verminderen en video's die automatisch afspelen pauzeren voor cognitieve ondersteuning",
+        stopAnimationsCognitive: "CSS-animaties stoppen en video's die automatisch afspelen pauzeren voor cognitieve ondersteuning; niet alle bewegende inhoud wordt herkend",
         textAlignCognitive: "Tekstuitlijning voor cognitieve ondersteuning",
         readingFontVisual: "Leesletter voor visuele beperking",
         dyslexiaFont: "Leesletter voor dyslexie",
@@ -1114,7 +1113,7 @@
         enableFocusMask: "Focusmasker inschakelen",
         maskHeight: "Hoogte van focusmasker",
         distractions: "Afleidingen",
-        stopAnimations: "Animaties verminderen en video's die automatisch afspelen pauzeren",
+        stopAnimations: "CSS-animaties stoppen en video's die automatisch afspelen pauzeren; niet alle bewegende inhoud wordt herkend",
         hideBanners: "Banners en zijbalken verbergen",
         reading: "Lezen",
         bionicReading: "Bionic Reading",
@@ -1265,6 +1264,13 @@
       const manual = resolveLocale(language);
       if (manual) return manual;
     }
+    if (typeof document !== "undefined") {
+      const pageLanguage = document.documentElement?.lang;
+      if (pageLanguage) {
+        const pageLocale = resolveLocale(pageLanguage);
+        if (pageLocale) return pageLocale;
+      }
+    }
     const browserLanguages = getBrowserLanguages().map(normalizeTag).filter(Boolean);
     for (const value of browserLanguages) {
       const exact = findExactLocale(value);
@@ -1290,9 +1296,6 @@
       value,
       label: getLanguageName(value, displayLocale)
     })).sort((a, b) => a.label.localeCompare(b.label, displayLocale));
-  }
-  function setDocumentLanguage(language) {
-    document.documentElement.lang = language;
   }
   var LANGUAGE_NAME_FALLBACKS;
   var init_language = __esm({
@@ -1379,7 +1382,10 @@
           linkHighlight: true,
           headingHighlight: true,
           readingFont: "atkinson",
-          constrainLineWidth: true
+          constrainLineWidth: true,
+          strongFocusRing: true,
+          targetSpacing: true,
+          largeTargets: true
         },
         adhs: {
           focusMode: true,
@@ -1413,7 +1419,6 @@
           letterSpacing: 110,
           wordSpacing: 105,
           textAlign: "left",
-          readingRuler: true,
           focusMode: false,
           constrainLineWidth: false,
           colorTheme: "cream"
@@ -1432,6 +1437,8 @@
         motor: {
           strongFocusRing: true,
           targetSpacing: true,
+          largeTargets: true,
+          doubleClickProtection: true,
           reduceDistractions: true,
           closeOnOutsideClick: false,
           lineHeight: 130
@@ -1689,7 +1696,11 @@
     const stored = readStoredState();
     if (stored === null) return;
     state = normalizeState(stored);
-    if (migrateState(state)) writeStoredState(state);
+    const resetWidgetPosition = state.widgetPosition !== DEFAULTS.widgetPosition || state.widgetPositionX !== null || state.widgetPositionY !== null;
+    state.widgetPosition = DEFAULTS.widgetPosition;
+    state.widgetPositionX = null;
+    state.widgetPositionY = null;
+    if (migrateState(state) || resetWidgetPosition) writeStoredState(state);
   }
   function setSaveStatusHandler(handler) {
     saveStatusHandler = handler;
@@ -1699,7 +1710,11 @@
     saveStatusHandler?.(success);
   }
   function resetState() {
-    state = { ...DEFAULTS };
+    state = {
+      ...DEFAULTS,
+      language: state.language,
+      simpleView: state.simpleView
+    };
   }
   var state, saveStatusHandler;
   var init_state = __esm({
@@ -1916,6 +1931,32 @@
     };
   }
   function createContrastAdjustments(getState2) {
+    const surfaces = /* @__PURE__ */ new Map();
+    function restoreSurfaces() {
+      surfaces.forEach(({ value, priority }, element) => {
+        if (value) element.style.setProperty("background-color", value, priority);
+        else element.style.removeProperty("background-color");
+      });
+      surfaces.clear();
+    }
+    function adjustSurfaces(mode) {
+      const text2 = mode === "dark" ? [255, 255, 255] : [0, 0, 0];
+      const surface = mode === "dark" ? "#121212" : "#ffffff";
+      [
+        document.documentElement,
+        ...Array.from(document.querySelectorAll(CONTRAST_TARGETS))
+      ].forEach((element) => {
+        if (surfaces.has(element)) return;
+        const layer = parseColor(getComputedStyle(element).backgroundColor);
+        if (!layer || layer.alpha <= 0.3) return;
+        if (contrastRatio(text2, layer.color) >= 7) return;
+        surfaces.set(element, {
+          value: element.style.getPropertyValue("background-color"),
+          priority: element.style.getPropertyPriority("background-color")
+        });
+        element.style.setProperty("background-color", surface, "important");
+      });
+    }
     const originals = /* @__PURE__ */ new Map();
     const sampledImages = /* @__PURE__ */ new WeakMap();
     const watchedImages = /* @__PURE__ */ new WeakSet();
@@ -1924,6 +1965,9 @@
     let canvas = null;
     let context = null;
     let imageSamplesForApply = /* @__PURE__ */ new Map();
+    let watching = false;
+    let observer = null;
+    let refreshTimer = null;
     function restoreElement(element, original) {
       if (original.borderColor) {
         element.style.setProperty(
@@ -1963,6 +2007,7 @@
       }
       for (const [property, value, priority] of [
         ["-webkit-text-stroke", original.textStroke, original.textStrokePriority],
+        ["paint-order", original.paintOrder, original.paintOrderPriority],
         ["text-shadow", original.textShadow, original.textShadowPriority]
       ]) {
         if (value) element.style.setProperty(property, value, priority);
@@ -1970,6 +2015,8 @@
       }
     }
     function restore() {
+      restoreSurfaces();
+      stopWatching();
       originals.forEach((original, element) => {
         if (element.isConnected) restoreElement(element, original);
       });
@@ -2162,92 +2209,214 @@
     }
     function getBackgroundColor(element) {
       const backgrounds = [];
-      const ancestors = [];
       let hasImage = false;
       const bounds = element.getBoundingClientRect();
       const point = {
         x: bounds.left + bounds.width / 2,
         y: bounds.top + bounds.height / 2
       };
-      for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
-        ancestors.push(ancestor);
-        const computed = getComputedStyle(ancestor);
-        if (isImageBackground(ancestor)) hasImage = true;
-        const image = sampleBackgroundImage(computed.backgroundImage, ancestor);
-        if (image) backgrounds.push({ layer: image, owner: ancestor });
-        const color = parseColor(computed.backgroundColor);
-        if (color && color.alpha > 0) {
-          backgrounds.push({ layer: color, owner: ancestor });
-          if (color.alpha >= 1) break;
+      let opaqueHitLayer = false;
+      if (bounds.width > 0 && bounds.height > 0) {
+        const hitCandidates = document.elementsFromPoint(point.x, point.y);
+        const elementIndex = hitCandidates.indexOf(element);
+        if (elementIndex >= 0) {
+          for (const candidate of hitCandidates.slice(elementIndex)) {
+            if (candidate.closest(`#${CONFIG.widgetId}`)) continue;
+            if (isImageBackground(candidate)) hasImage = true;
+            const layer = getElementBackgroundLayer(candidate, point);
+            if (layer) {
+              if (layer.alpha >= 1) {
+                backgrounds.push(layer);
+                opaqueHitLayer = true;
+                break;
+              }
+            }
+          }
         }
       }
-      if (bounds.width > 0 && bounds.height > 0) {
-        const backgroundElement = document.elementsFromPoint(point.x, point.y).find((candidate) => {
-          if (candidate === element || candidate.contains(element) || ancestors.includes(candidate)) {
-            return false;
-          }
-          return isImageBackground(candidate) || getElementBackgroundLayer(candidate, point) !== null;
-        }) ?? findBackgroundSibling(element, ancestors, point.x, point.y);
-        if (backgroundElement) {
-          if (isImageBackground(backgroundElement)) hasImage = true;
-          const layer = getElementBackgroundLayer(backgroundElement);
+      if (!opaqueHitLayer) {
+        for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+          if (isImageBackground(ancestor)) hasImage = true;
+          const layer = getElementBackgroundLayer(ancestor, point);
           if (layer) {
-            let commonAncestor = backgroundElement.parentElement;
-            while (commonAncestor && !ancestors.includes(commonAncestor)) {
-              commonAncestor = commonAncestor.parentElement;
-            }
-            const insertionIndex = backgrounds.findIndex(
-              (background2) => commonAncestor !== null && background2.owner.contains(commonAncestor)
-            );
-            const entry = {
-              layer,
-              owner: backgroundElement
-            };
-            if (insertionIndex >= 0) backgrounds.splice(insertionIndex, 0, entry);
-            else backgrounds.push(entry);
+            backgrounds.push(layer);
+            if (layer.alpha >= 1) break;
           }
         }
       }
       let background = [255, 255, 255];
       for (let index = backgrounds.length - 1; index >= 0; index -= 1) {
-        const { layer } = backgrounds[index];
+        const layer = backgrounds[index];
         background = background.map(
           (channel, channelIndex) => layer.color[channelIndex] * layer.alpha + channel * (1 - layer.alpha)
         );
       }
       return { color: background, hasImage };
     }
-    function findBackgroundSibling(element, ancestors, x, y) {
-      let branch = element;
-      while (branch.parentElement) {
-        const parent = branch.parentElement;
-        const siblings = Array.from(parent.children).filter((candidate) => {
-          if (candidate === branch || ancestors.includes(candidate) || candidate.contains(element)) {
-            return false;
-          }
-          const rect = candidate.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-        });
-        const background = siblings.find(isImageBackground) ?? siblings.find((candidate) => {
-          const computed = getComputedStyle(candidate);
-          return sampleBackgroundImage(computed.backgroundImage, candidate, {
-            x,
-            y
-          }) !== null;
-        }) ?? siblings.find(
-          (candidate) => getElementBackgroundLayer(candidate, { x, y }) !== null
-        );
-        if (background) return background;
-        branch = parent;
+    function processElement(element) {
+      const tagName = element.tagName?.toUpperCase();
+      const directText = Array.from(element.childNodes ?? []).some(
+        (node) => node.nodeType === 3 && typeof node.nodeValue === "string" && node.nodeValue.trim().length > 0
+      );
+      if (tagName && TEXT_CONTAINER_TAGS.has(tagName) === false && directText === false && isImageBackground(element) === false) {
+        return;
       }
-      return null;
+      if (!originals.has(element)) {
+        originals.set(element, {
+          borderColor: element.style.getPropertyValue("border-color"),
+          borderPriority: element.style.getPropertyPriority("border-color"),
+          contrastColor: element.style.getPropertyValue(CONTRAST_COLOR_PROPERTY),
+          contrastPriority: element.style.getPropertyPriority(
+            CONTRAST_COLOR_PROPERTY
+          ),
+          contrastLinkColor: element.style.getPropertyValue(
+            CONTRAST_LINK_COLOR_PROPERTY
+          ),
+          contrastLinkPriority: element.style.getPropertyPriority(
+            CONTRAST_LINK_COLOR_PROPERTY
+          ),
+          contrastOutline: element.style.getPropertyValue(
+            CONTRAST_OUTLINE_PROPERTY
+          ),
+          contrastOutlinePriority: element.style.getPropertyPriority(
+            CONTRAST_OUTLINE_PROPERTY
+          ),
+          textStroke: element.style.getPropertyValue("-webkit-text-stroke"),
+          textStrokePriority: element.style.getPropertyPriority(
+            "-webkit-text-stroke"
+          ),
+          paintOrder: element.style.getPropertyValue("paint-order"),
+          paintOrderPriority: element.style.getPropertyPriority("paint-order"),
+          textShadow: element.style.getPropertyValue("text-shadow"),
+          textShadowPriority: element.style.getPropertyPriority("text-shadow")
+        });
+      }
+      const background = getBackgroundColor(element);
+      const palette = getHighContrastPalette(background.color);
+      element.style.setProperty(
+        CONTRAST_COLOR_PROPERTY,
+        palette.foreground,
+        "important"
+      );
+      if (element.tagName === "A") {
+        element.style.setProperty(
+          CONTRAST_LINK_COLOR_PROPERTY,
+          palette.foreground === "#000000" ? "#005fcc" : "#ffeb3b",
+          "important"
+        );
+      }
+      element.style.setProperty(
+        CONTRAST_OUTLINE_PROPERTY,
+        palette.outline,
+        "important"
+      );
+      if (background.hasImage) {
+        const fontSize = parseFloat(getComputedStyle(element).fontSize);
+        const baseStrokeWidth = Math.max(2, Math.round(fontSize / 10));
+        const strokeWidth = fontSize >= 20 ? Math.max(2, baseStrokeWidth * 0.8) : baseStrokeWidth;
+        element.style.setProperty(
+          "-webkit-text-stroke",
+          `${strokeWidth}px var(--a11y-high-contrast-outline-color, #000)`,
+          "important"
+        );
+        element.style.setProperty("paint-order", "stroke fill", "important");
+        element.style.setProperty("text-shadow", "none", "important");
+      } else {
+        element.style.setProperty(
+          "-webkit-text-stroke",
+          "0 transparent",
+          "important"
+        );
+        element.style.setProperty("text-shadow", "none", "important");
+      }
+      element.style.setProperty("border-color", palette.foreground, "important");
+    }
+    function isNearViewport(element) {
+      const bounds = element.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) return false;
+      const buffer = 300;
+      return bounds.bottom >= -buffer && bounds.top <= window.innerHeight + buffer && bounds.right >= -buffer && bounds.left <= window.innerWidth + buffer;
+    }
+    function refreshVisible() {
+      const mode = getState2().contrast;
+      if (mode === "dark" || mode === "light") {
+        adjustSurfaces(mode);
+        return;
+      }
+      if (mode !== "high") return;
+      imageSamplesForApply = /* @__PURE__ */ new Map();
+      const root = document.documentElement;
+      const highContrastWasActive = root.classList.contains("a11y-contrast-high");
+      if (highContrastWasActive) root.classList.remove("a11y-contrast-high");
+      try {
+        document.querySelectorAll(CONTRAST_TARGETS).forEach((element) => {
+          if (isNearViewport(element)) processElement(element);
+        });
+      } finally {
+        if (highContrastWasActive) root.classList.add("a11y-contrast-high");
+      }
+    }
+    function scheduleRefresh() {
+      if (refreshTimer !== null) return;
+      refreshTimer = window.setTimeout(() => {
+        refreshTimer = null;
+        refreshVisible();
+      }, 150);
+    }
+    function startWatching() {
+      if (watching || typeof window === "undefined" || typeof MutationObserver === "undefined" || !document.body) {
+        return;
+      }
+      watching = true;
+      window.addEventListener("scroll", scheduleRefresh, {
+        passive: true,
+        capture: true
+      });
+      window.addEventListener("resize", scheduleRefresh);
+      window.addEventListener("load", scheduleRefresh, true);
+      observer = new MutationObserver((records) => {
+        const widgetRoot = document.getElementById(CONFIG.widgetId);
+        const isWithinWidget = (node) => widgetRoot !== null && widgetRoot.contains(node);
+        const hasPageMutation = records.some((record) => {
+          if (isWithinWidget(record.target)) return false;
+          const changedNodes = [
+            ...Array.from(record.addedNodes),
+            ...Array.from(record.removedNodes)
+          ];
+          return changedNodes.length === 0 || !changedNodes.every(isWithinWidget);
+        });
+        if (hasPageMutation) scheduleRefresh();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+    function stopWatching() {
+      if (watching && typeof window !== "undefined") {
+        window.removeEventListener("scroll", scheduleRefresh, true);
+        window.removeEventListener("resize", scheduleRefresh);
+        window.removeEventListener("load", scheduleRefresh, true);
+      }
+      watching = false;
+      observer?.disconnect();
+      observer = null;
+      if (refreshTimer !== null && typeof window !== "undefined") {
+        window.clearTimeout(refreshTimer);
+      }
+      refreshTimer = null;
     }
     function apply() {
       const contrastMode = getState2().contrast;
-      if (!["dark", "light", "high"].includes(contrastMode)) {
+      if (contrastMode === "dark" || contrastMode === "light") {
+        restore();
+        adjustSurfaces(contrastMode);
+        startWatching();
+        return;
+      }
+      if (contrastMode !== "high") {
         restore();
         return;
       }
+      restoreSurfaces();
+      startWatching();
       const root = document.documentElement;
       const highContrastWasActive = root.classList.contains("a11y-contrast-high");
       if (highContrastWasActive) root.classList.remove("a11y-contrast-high");
@@ -2257,90 +2426,14 @@
       });
       imageSamplesForApply = /* @__PURE__ */ new Map();
       try {
-        document.querySelectorAll(CONTRAST_TARGETS).forEach((element) => {
-          if (!originals.has(element)) {
-            originals.set(element, {
-              borderColor: element.style.getPropertyValue("border-color"),
-              borderPriority: element.style.getPropertyPriority("border-color"),
-              contrastColor: element.style.getPropertyValue(
-                CONTRAST_COLOR_PROPERTY
-              ),
-              contrastPriority: element.style.getPropertyPriority(
-                CONTRAST_COLOR_PROPERTY
-              ),
-              contrastLinkColor: element.style.getPropertyValue(
-                CONTRAST_LINK_COLOR_PROPERTY
-              ),
-              contrastLinkPriority: element.style.getPropertyPriority(
-                CONTRAST_LINK_COLOR_PROPERTY
-              ),
-              contrastOutline: element.style.getPropertyValue(
-                CONTRAST_OUTLINE_PROPERTY
-              ),
-              contrastOutlinePriority: element.style.getPropertyPriority(
-                CONTRAST_OUTLINE_PROPERTY
-              ),
-              textStroke: element.style.getPropertyValue("-webkit-text-stroke"),
-              textStrokePriority: element.style.getPropertyPriority(
-                "-webkit-text-stroke"
-              ),
-              textShadow: element.style.getPropertyValue("text-shadow"),
-              textShadowPriority: element.style.getPropertyPriority("text-shadow")
-            });
-          }
-          const background = getBackgroundColor(element);
-          const palette = getHighContrastPalette(background.color);
-          element.style.setProperty(
-            CONTRAST_COLOR_PROPERTY,
-            palette.foreground,
-            "important"
-          );
-          if (element.tagName === "A") {
-            element.style.setProperty(
-              CONTRAST_LINK_COLOR_PROPERTY,
-              palette.foreground === "#000000" ? "#005fcc" : "#ffeb3b",
-              "important"
-            );
-          }
-          element.style.setProperty(
-            CONTRAST_OUTLINE_PROPERTY,
-            palette.outline,
-            "important"
-          );
-          if (contrastMode === "high") {
-            if (background.hasImage && parseFloat(getComputedStyle(element).fontSize) >= 20) {
-              element.style.setProperty(
-                "-webkit-text-stroke",
-                "1px var(--a11y-high-contrast-outline-color, #000)",
-                "important"
-              );
-              element.style.setProperty(
-                "text-shadow",
-                "0 0 1px var(--a11y-high-contrast-outline-color, #000), 0 0 2px var(--a11y-high-contrast-outline-color, #000), 0 0 3px var(--a11y-high-contrast-outline-color, #000)",
-                "important"
-              );
-            } else {
-              element.style.setProperty(
-                "-webkit-text-stroke",
-                "0 transparent",
-                "important"
-              );
-              element.style.setProperty("text-shadow", "none", "important");
-            }
-          }
-          element.style.setProperty(
-            "border-color",
-            palette.foreground,
-            "important"
-          );
-        });
+        document.querySelectorAll(CONTRAST_TARGETS).forEach(processElement);
       } finally {
         if (highContrastWasActive) root.classList.add("a11y-contrast-high");
       }
     }
     return { apply, restore };
   }
-  var CONTRAST_TARGETS, CONTRAST_COLOR_PROPERTY, CONTRAST_LINK_COLOR_PROPERTY, CONTRAST_OUTLINE_PROPERTY;
+  var CONTRAST_TARGETS, CONTRAST_COLOR_PROPERTY, CONTRAST_LINK_COLOR_PROPERTY, CONTRAST_OUTLINE_PROPERTY, TEXT_CONTAINER_TAGS;
   var init_contrast = __esm({
     "src/features/contrast.ts"() {
       "use strict";
@@ -2349,6 +2442,29 @@
       CONTRAST_COLOR_PROPERTY = "--a11y-high-contrast-color";
       CONTRAST_LINK_COLOR_PROPERTY = "--a11y-high-contrast-link-color";
       CONTRAST_OUTLINE_PROPERTY = "--a11y-high-contrast-outline-color";
+      TEXT_CONTAINER_TAGS = /* @__PURE__ */ new Set([
+        "A",
+        "BUTTON",
+        "INPUT",
+        "TEXTAREA",
+        "SELECT",
+        "LABEL",
+        "OPTION",
+        "P",
+        "LI",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "SPAN",
+        "STRONG",
+        "EM",
+        "SMALL",
+        "TD",
+        "TH"
+      ]);
     }
   });
 
@@ -2380,9 +2496,11 @@
 html.a11y-active {
   font-size: ${Math.round(txtScale * 100) / 100 * 100}% !important;
 }
+${state2.lineHeight !== 100 ? `
 html.a11y-active {
   line-height: ${lh} !important;
 }
+` : ""}
 
 body:is(
     .a11y-profile-vision,
@@ -2391,6 +2509,11 @@ body:is(
   )
   ${EXCLUDE}:focus-visible {
   outline: 3px solid #005fcc !important;
+  outline-offset: 3px !important;
+}
+
+body ${EXCLUDE}[data-a11y-double-click-armed] {
+  outline: 3px solid #ff6600 !important;
   outline-offset: 3px !important;
 }
 
@@ -2407,7 +2530,7 @@ body ${EXCLUDE} * {
 }` : ""}
 
 ${state2.targetSpacing ? `
-body ${EXCLUDE}:is(a, button, input, select, textarea, [role="button"], [onclick]) {
+body ${EXCLUDE}:is(${INTERACTIVE_TARGETS}) {
   margin: 0.25em !important;
 }` : ""}
 
@@ -2427,10 +2550,83 @@ body.a11y-profile-dyslexie ${EXCLUDE} {
   text-align: left !important;
 }
 
-/* Larger targets – make every interactive element clearly bigger. */
-body.a11y-large-targets ${EXCLUDE}:is(a, button, input, select, textarea, [role="button"], [role="link"], [onclick]) {
+${state2.largeTargets && state2.profile !== "motor" ? `
+/* Larger targets – keep the standalone setting independent of Motor. */
+body.a11y-large-targets ${EXCLUDE}:is(${LARGE_CONTROL_TARGETS}):not(
+    input[type="checkbox"]
+  ):not(input[type="radio"]):not(input[type="hidden"]):not(a[href]):not(
+    [role="link"]
+  ) {
+  box-sizing: border-box !important;
+  min-block-size: 48px !important;
+  min-inline-size: 48px !important;
+  touch-action: manipulation !important;
+}
+body.a11y-large-targets ${EXCLUDE}:is(a[href], [role="link"]) {
+  padding-block: max(0.75em, 12px) !important;
+  padding-inline: max(0.5em, 8px) !important;
+  touch-action: manipulation !important;
+}
+` : ""}
+
+/* Motor – enlarge detected page targets without changing the widget shadow DOM. */
+${MOTOR_TARGET_SCOPE} [data-a11y-target="block"]:not(#a11y-widget-root),
+${MOTOR_TARGET_SCOPE} [data-a11y-target="inline-box"]:not(#a11y-widget-root) {
+  box-sizing: border-box !important;
   min-height: 48px !important;
   min-width: 48px !important;
+  padding: 12px 18px !important;
+  font-size: max(1.15em, 18px) !important;
+  line-height: 1.3 !important;
+  margin: 4px !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+${MOTOR_TARGET_SCOPE} [data-a11y-target="inline-box"]:not(#a11y-widget-root) {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+${MOTOR_TARGET_SCOPE} [data-a11y-target="inline"]:not(#a11y-widget-root) {
+  display: inline !important;
+  padding: 0.3em 0.25em !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+  font-size: 1.15em !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+}
+${MOTOR_TARGET_SCOPE} [data-a11y-target="check"]:not(#a11y-widget-root) {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  margin: 8px !important;
+  cursor: pointer !important;
+  accent-color: #005fcc !important;
+}
+${MOTOR_TARGET_SCOPE} :is(
+    label[data-a11y-target="block"],
+    label[data-a11y-target="inline"],
+    label[data-a11y-target="inline-box"]
+  )
+  :is(input[type="checkbox"], input[type="radio"]) {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  margin: 8px !important;
+  cursor: pointer !important;
+  accent-color: #005fcc !important;
+}
+${MOTOR_TARGET_SCOPE} [data-a11y-target][data-a11y-icon-target="true"]:not(
+    #a11y-widget-root
+  ) {
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 /* Cognitive */
 body.a11y-profile-kognitiv${EXCLUDE},
@@ -2487,6 +2683,10 @@ body.a11y-profile-epilepsie ${EXCLUDE} blink {
 }
 
 /* ── Contrast modes ────────────────────────────────────────── */
+html.a11y-contrast-dark {
+  background-color: #000 !important;
+  transition: none !important;
+}
 html.a11y-contrast-dark body {
   background-color: #000 !important;
   color: var(--a11y-high-contrast-color, #fff) !important;
@@ -2502,6 +2702,10 @@ html.a11y-contrast-dark body > :not(#a11y-widget-root) a {
   color: var(--a11y-high-contrast-link-color, #8ab4f8) !important;
 }
 
+html.a11y-contrast-light {
+  background-color: #fff !important;
+  transition: none !important;
+}
 html.a11y-contrast-light body {
   background-color: #fff !important;
   color: var(--a11y-high-contrast-color, #000) !important;
@@ -2703,11 +2907,14 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
 `;
   }
-  var EXCLUDE;
+  var EXCLUDE, INTERACTIVE_TARGETS, LARGE_CONTROL_TARGETS, MOTOR_TARGET_SCOPE;
   var init_global = __esm({
     "src/styles/global.ts"() {
       "use strict";
       EXCLUDE = ":not(#a11y-widget-root)";
+      INTERACTIVE_TARGETS = 'a[href], area[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="tab"], [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="treeitem"], [onclick], [tabindex]:not([tabindex="-1"])';
+      LARGE_CONTROL_TARGETS = 'button, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea, summary, [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="tab"], [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="treeitem"], [onclick], [tabindex]:not([tabindex="-1"])';
+      MOTOR_TARGET_SCOPE = "body.a11y-profile-motor, body.a11y-large-targets";
     }
   });
 
@@ -2790,26 +2997,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       });
       originalTextStyles.clear();
     }
-    function applyTextAdjustments() {
+    function applyTextAdjustments(root = document.body) {
       const state2 = getState2();
       const active = state2.textSize !== 100 || state2.lineHeight !== 100 || state2.letterSpacing !== 100;
       if (!active) {
         restoreTextStyles();
         return;
       }
-      const walker = document.createTreeWalker(
-        document.body,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            const element = node.parentElement;
-            if (!node.nodeValue?.trim() || !element || element.closest(`#${CONFIG.widgetId}, script, style, noscript`)) {
-              return NodeFilter.FILTER_REJECT;
-            }
-            return NodeFilter.FILTER_ACCEPT;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const element = node.parentElement;
+          if (!node.nodeValue?.trim() || !element || element.closest(`#${CONFIG.widgetId}, script, style, noscript`)) {
+            return NodeFilter.FILTER_REJECT;
           }
+          return NodeFilter.FILTER_ACCEPT;
         }
-      );
+      });
       const textElements = /* @__PURE__ */ new Set();
       while (walker.nextNode()) {
         const parent = walker.currentNode.parentElement;
@@ -2818,9 +3021,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       textElements.forEach((element) => {
         if (originalTextStyles.has(element)) return;
         const computed = getComputedStyle(element);
-        const fontSize = parseFloat(computed.fontSize) || 16;
-        const lineHeight = computed.lineHeight === "normal" ? fontSize * 1.5 : parseFloat(computed.lineHeight);
-        const letterSpacing = computed.letterSpacing === "normal" ? 0 : parseFloat(computed.letterSpacing);
+        let inheritedStyles;
+        let ancestor = element.parentElement;
+        while (ancestor && !inheritedStyles) {
+          const original = originalTextStyles.get(ancestor);
+          if (original)
+            inheritedStyles = { original, computed: getComputedStyle(ancestor) };
+          ancestor = ancestor.parentElement;
+        }
+        const inheritedOriginal = inheritedStyles?.original;
+        const inheritedComputed = inheritedStyles?.computed;
+        const currentFontSize = parseFloat(computed.fontSize) || inheritedOriginal?.fontSize || 16;
+        const fontSize = inheritedOriginal && inheritedComputed && computed.fontSize === inheritedComputed.fontSize ? inheritedOriginal.fontSize : currentFontSize;
+        const currentLineHeight = computed.lineHeight === "normal" ? fontSize * 1.5 : parseFloat(computed.lineHeight);
+        const lineHeight = inheritedOriginal && inheritedComputed && computed.lineHeight === inheritedComputed.lineHeight ? inheritedOriginal.lineHeight : currentLineHeight;
+        const currentLetterSpacing = computed.letterSpacing === "normal" ? 0 : parseFloat(computed.letterSpacing);
+        const letterSpacing = inheritedOriginal && inheritedComputed && computed.letterSpacing === inheritedComputed.letterSpacing ? inheritedOriginal.letterSpacing : currentLetterSpacing;
         originalTextStyles.set(element, {
           fontSize,
           lineHeight: Number.isFinite(lineHeight) ? lineHeight : fontSize * 1.5,
@@ -2972,7 +3188,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       htmlRoot.classList.remove("a11y-large-cursor");
       motion.applyGlobal();
     }
-    return { apply };
+    function applyDynamic(root) {
+      const state2 = getState2();
+      if (state2.textSize === 100 && state2.lineHeight === 100 && state2.letterSpacing === 100)
+        return;
+      applyTextAdjustments(root);
+    }
+    return { apply, applyDynamic };
   }
   var PROFILE_CLASSES, CONTRAST_CLASSES;
   var init_text_adjustments = __esm({
@@ -3050,9 +3272,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const parent = node.parentElement;
-          if (!node.nodeValue?.trim() || !parent || parent.closest(
-            `#${CONFIG.widgetId}, script, style, noscript, .a11y-bionic-word, [aria-hidden="true"]`
-          )) {
+          if (!node.nodeValue?.trim() || !parent || parent.closest(EXCLUDED_TEXT_SELECTOR)) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;
@@ -3090,10 +3310,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     return { apply, restore };
   }
+  var EXCLUDED_TEXT_SELECTOR;
   var init_bionic_reading = __esm({
     "src/features/bionic-reading.ts"() {
       "use strict";
       init_config();
+      EXCLUDED_TEXT_SELECTOR = `#${CONFIG.widgetId}, script, style, noscript, input, textarea, select, [contenteditable], a[href^="mailto:"], [id^="cloak"], [class*="cloak"], [data-email-cloak], .a11y-bionic-word, [aria-hidden="true"]`;
     }
   });
 
@@ -3109,10 +3331,40 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   }
   function createPageOutline(outline, getState2, motion) {
     const headingSelector2 = "h1, h2, h3, h4, h5, h6";
+    const outlineSelector = `${headingSelector2}, main, nav, search, footer, [role="search"]`;
     const generatedHeadingIds = /* @__PURE__ */ new Map();
     let intersectionObserver = null;
     let resizeHandler = null;
     let currentLink = null;
+    function isVisible(element) {
+      let current = element;
+      while (current) {
+        if (current.hasAttribute("hidden")) return false;
+        const style = typeof getComputedStyle === "function" ? getComputedStyle(current) : null;
+        if (style?.display === "none" || style?.visibility === "hidden")
+          return false;
+        current = current.parentElement;
+      }
+      return true;
+    }
+    function getEntryLabel(element) {
+      const ariaLabel = element.getAttribute("aria-label")?.trim();
+      if (ariaLabel) return ariaLabel;
+      const labelledBy = element.getAttribute("aria-labelledby");
+      if (labelledBy) {
+        const label = labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent?.trim() ?? "").filter(Boolean).join(" ");
+        if (label) return label;
+      }
+      const heading = /^H[1-6]$/.test(element.tagName);
+      if (heading) return element.textContent?.trim() ?? "";
+      const labels = {
+        MAIN: "Main content",
+        NAV: "Navigation",
+        SEARCH: "Search",
+        FOOTER: "Footer"
+      };
+      return labels[element.tagName] ?? "Search";
+    }
     function clearCurrentLink() {
       currentLink?.removeAttribute("aria-current");
       currentLink?.classList.remove("current");
@@ -3177,9 +3429,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
       stopTracking();
       const headings = Array.from(
-        document.querySelectorAll(headingSelector2)
+        document.querySelectorAll(outlineSelector)
       ).filter(
-        (heading) => !heading.closest(`#${CONFIG.widgetId}`) && heading.textContent?.trim()
+        (heading) => !heading.closest(`#${CONFIG.widgetId}`) && isVisible(heading) && getEntryLabel(heading)
       );
       const links = /* @__PURE__ */ new Map();
       headings.forEach((heading, index) => {
@@ -3191,14 +3443,25 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         }
         const link = document.createElement("a");
         link.href = `#${encodeURIComponent(heading.id)}`;
-        link.textContent = heading.textContent?.trim() ?? "";
-        link.style.paddingInlineStart = `${(Number(heading.tagName.slice(1)) - 1) * 10}px`;
+        link.textContent = getEntryLabel(heading);
+        const level = /^H[1-6]$/.test(heading.tagName) ? Number(heading.tagName.slice(1)) : 1;
+        link.style.paddingInlineStart = `${(level - 1) * 10}px`;
         link.addEventListener("click", (event) => {
           event.preventDefault();
           heading.scrollIntoView({
             behavior: motion.shouldReduceMotion() ? "auto" : "smooth",
             block: "start"
           });
+          const hadTabIndex = heading.hasAttribute("tabindex");
+          if (!hadTabIndex) heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+          if (!hadTabIndex) {
+            heading.addEventListener(
+              "blur",
+              () => heading.removeAttribute("tabindex"),
+              { once: true }
+            );
+          }
         });
         links.set(heading, link);
         outline.appendChild(link);
@@ -3264,26 +3527,30 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
   // src/features/dynamic-content.ts
   function containsRelevantHeading(node) {
-    if (node.nodeType !== Node.ELEMENT_NODE) return false;
-    const element = node;
+    const element = node instanceof Element ? node : node.parentElement;
+    if (!element) return false;
     if (element.closest(widgetSelector)) return false;
-    return element.matches(headingSelector) || !!element.querySelector(headingSelector);
+    return element.matches(headingSelector) || element.closest(headingSelector) !== null || !!element.querySelector(headingSelector);
   }
   function hasHeadingChanges(records) {
     return records.some((record) => {
       if (record.target instanceof Element && record.target.closest(widgetSelector)) {
         return false;
       }
-      return [...record.addedNodes, ...record.removedNodes].some(
-        containsRelevantHeading
-      );
+      return [
+        ...record.type === "characterData" ? [record.target] : [],
+        ...record.addedNodes,
+        ...record.removedNodes
+      ].some(containsRelevantHeading);
     });
   }
   function createDynamicContent({
     getState: getState2,
     motion,
+    textAdjustments,
     bionic,
     collapsible,
+    motorTargets,
     outline,
     readingTime
   }) {
@@ -3291,8 +3558,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     let distractionsPaused = false;
     let summaryActive = false;
     let observer = null;
+    let mutationFrame = null;
+    const pendingMutationNodes = /* @__PURE__ */ new Set();
+    const pendingHeadingUpdate = { value: false };
     let outlineFrame = null;
     let currentParagraph = null;
+    let motorRefreshTimer = null;
+    let motorRefreshListenersActive = false;
     function cancelOutlineUpdate() {
       if (outlineFrame === null) return;
       window.cancelAnimationFrame(outlineFrame);
@@ -3304,6 +3576,101 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         outlineFrame = null;
         if (getState2().summaryMode) outline.update();
       });
+    }
+    function isWithinWidget(node) {
+      const widget = document.getElementById(CONFIG.widgetId);
+      return widget !== null && (node === widget || widget.contains(node));
+    }
+    function isBionicContent(node) {
+      if (!(node instanceof Element)) return false;
+      return node.matches(".a11y-bionic-word") || node.closest(".a11y-bionic-word") !== null;
+    }
+    function getPageElement(node) {
+      if (isWithinWidget(node) || isBionicContent(node)) return null;
+      if (node.nodeType === Node.ELEMENT_NODE) return node;
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parent = node.parentElement;
+        if (parent && !isWithinWidget(parent) && !isBionicContent(parent))
+          return parent;
+      }
+      return null;
+    }
+    function processPendingMutations() {
+      mutationFrame = null;
+      const nodes = [...pendingMutationNodes];
+      pendingMutationNodes.clear();
+      const updateOutline = pendingHeadingUpdate.value;
+      pendingHeadingUpdate.value = false;
+      if (getState2().summaryMode && updateOutline) scheduleOutlineUpdate();
+      if (!nodes.length) return;
+      nodes.forEach((node) => {
+        const element = getPageElement(node);
+        if (!element) return;
+        const current = getState2();
+        if (current.profile === "motor" || current.largeTargets)
+          motorTargets.update(element);
+        if (current.textSize !== 100 || current.lineHeight !== 100 || current.letterSpacing !== 100) {
+          textAdjustments.applyDynamic(element);
+        }
+        if (current.bionicReading) bionic.apply(element);
+        if (motion.shouldReduceMotion()) {
+          motion.pauseWithin(element);
+          motion.pauseAnimationsWithin(element);
+        }
+        if (current.collapseLongParagraphs) collapsible.update(element);
+      });
+      readingTime.schedule();
+    }
+    function scheduleMutationProcessing(records) {
+      records.forEach((record) => {
+        if (record.target instanceof Element && isWithinWidget(record.target))
+          return;
+        const addedNodes = Array.from(record.addedNodes);
+        const removedNodes = Array.from(record.removedNodes);
+        const isBionicReplacement = addedNodes.length > 0 && addedNodes.every(isBionicContent) && removedNodes.every((node) => node.nodeType === Node.TEXT_NODE);
+        if (isBionicReplacement) return;
+        const changedNodes = record.type === "characterData" ? [record.target] : [...addedNodes, ...removedNodes];
+        const pageNodes = changedNodes.map(getPageElement).filter((node) => node !== null);
+        if (!pageNodes.length) return;
+        pageNodes.forEach((node) => pendingMutationNodes.add(node));
+        pendingHeadingUpdate.value || (pendingHeadingUpdate.value = hasHeadingChanges([record]));
+      });
+      if (pendingMutationNodes.size && mutationFrame === null) {
+        mutationFrame = window.requestAnimationFrame(processPendingMutations);
+      }
+    }
+    function cancelMutationProcessing() {
+      if (mutationFrame !== null) window.cancelAnimationFrame(mutationFrame);
+      mutationFrame = null;
+      pendingMutationNodes.clear();
+      pendingHeadingUpdate.value = false;
+    }
+    function scheduleMotorRefresh() {
+      const state2 = getState2();
+      if (state2.profile !== "motor" && !state2.largeTargets || motorRefreshTimer !== null)
+        return;
+      motorRefreshTimer = window.setTimeout(() => {
+        motorRefreshTimer = null;
+        const current = getState2();
+        if (current.profile === "motor" || current.largeTargets)
+          motorTargets.update(document.body);
+      }, 150);
+    }
+    function startMotorRefreshListeners() {
+      if (motorRefreshListenersActive) return;
+      motorRefreshListenersActive = true;
+      window.addEventListener("scroll", scheduleMotorRefresh, { passive: true });
+      window.addEventListener("load", scheduleMotorRefresh, true);
+    }
+    function stopMotorRefreshListeners() {
+      if (motorRefreshTimer !== null) {
+        window.clearTimeout(motorRefreshTimer);
+        motorRefreshTimer = null;
+      }
+      if (!motorRefreshListenersActive) return;
+      motorRefreshListenersActive = false;
+      window.removeEventListener("scroll", scheduleMotorRefresh);
+      window.removeEventListener("load", scheduleMotorRefresh, true);
     }
     function updateParagraphHighlight(target) {
       const state2 = getState2();
@@ -3325,6 +3692,14 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     function update() {
       const state2 = getState2();
+      const shouldMarkMotorTargets = state2.profile === "motor" || state2.largeTargets;
+      if (shouldMarkMotorTargets) {
+        startMotorRefreshListeners();
+        motorTargets.update(document.body);
+      } else {
+        stopMotorRefreshListeners();
+        motorTargets.restore();
+      }
       if (state2.bionicReading && !bionicActive) {
         bionic.apply(document.body);
         bionicActive = true;
@@ -3341,28 +3716,18 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         motion.resume();
         distractionsPaused = false;
       }
-      const shouldObserve = state2.bionicReading || reduceMotion || state2.readingTime || state2.collapseLongParagraphs || state2.summaryMode;
+      const shouldObserve = state2.bionicReading || reduceMotion || state2.readingTime || state2.collapseLongParagraphs || state2.summaryMode || shouldMarkMotorTargets;
       if (shouldObserve && !observer) {
-        observer = new MutationObserver((records) => {
-          records.forEach(
-            (record) => record.addedNodes.forEach((node) => {
-              if (node.nodeType !== Node.ELEMENT_NODE) return;
-              if (getState2().bionicReading) bionic.apply(node);
-              if (motion.shouldReduceMotion()) {
-                motion.pauseWithin(node);
-                motion.pauseAnimationsWithin(node);
-              }
-              if (getState2().collapseLongParagraphs) collapsible.update(node);
-            })
-          );
-          if (getState2().summaryMode && hasHeadingChanges(records))
-            scheduleOutlineUpdate();
-          readingTime.schedule();
+        observer = new MutationObserver(scheduleMutationProcessing);
+        observer.observe(document.body, {
+          childList: true,
+          characterData: true,
+          subtree: true
         });
-        observer.observe(document.body, { childList: true, subtree: true });
       } else if (!shouldObserve && observer) {
         observer.disconnect();
         observer = null;
+        cancelMutationProcessing();
         cancelOutlineUpdate();
       }
       collapsible.update(document.body);
@@ -3535,6 +3900,190 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
   });
 
+  // src/features/motor-targets.ts
+  function createMotorTargets(getState2) {
+    const markedElements = /* @__PURE__ */ new Set();
+    let originalMarkers = /* @__PURE__ */ new WeakMap();
+    let pendingElements = [];
+    let pendingIndex = 0;
+    const pendingSet = /* @__PURE__ */ new Set();
+    let batchFrame = null;
+    function isEnabled() {
+      const state2 = getState2();
+      return state2.profile === "motor" || state2.largeTargets;
+    }
+    function restoreElement(element) {
+      const original = originalMarkers.get(element);
+      if (!original) return;
+      if (original.target === null) element.removeAttribute(TARGET_ATTRIBUTE);
+      else element.setAttribute(TARGET_ATTRIBUTE, original.target);
+      if (original.icon === null) element.removeAttribute(ICON_ATTRIBUTE);
+      else element.setAttribute(ICON_ATTRIBUTE, original.icon);
+      originalMarkers.delete(element);
+      markedElements.delete(element);
+    }
+    function cancelBatch() {
+      if (batchFrame !== null) {
+        window.cancelAnimationFrame(batchFrame);
+        batchFrame = null;
+      }
+      pendingElements = [];
+      pendingIndex = 0;
+      pendingSet.clear();
+    }
+    function restore() {
+      cancelBatch();
+      markedElements.forEach(restoreElement);
+      markedElements.clear();
+      originalMarkers = /* @__PURE__ */ new WeakMap();
+    }
+    function isVisible(element, style) {
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const bounds = element.getBoundingClientRect();
+      return bounds.width > 0 && bounds.height > 0;
+    }
+    function isCheckControl(element) {
+      if (element.tagName !== "INPUT") return false;
+      const type = element.getAttribute("type")?.toLowerCase();
+      return type === "checkbox" || type === "radio";
+    }
+    function isIconOnly(element) {
+      if (element.tagName !== "BUTTON" && element.tagName !== "A") return false;
+      return !element.textContent?.trim() && !!element.querySelector("svg, img");
+    }
+    function unmark(element) {
+      restoreElement(element);
+    }
+    function processElement(element) {
+      if (element.closest(WIDGET_SELECTOR)) {
+        unmark(element);
+        return;
+      }
+      const markedAncestor = element.closest(`[${TARGET_ATTRIBUTE}]`);
+      if (markedAncestor && markedAncestor !== element) {
+        unmark(element);
+        return;
+      }
+      const style = getComputedStyle(element);
+      const isSemanticControl = element.matches(INTERACTIVE_SELECTOR);
+      const hasPointerCursor = element.matches(POINTER_SCAN_SELECTOR) && style.cursor === "pointer";
+      if (!isSemanticControl && !hasPointerCursor) {
+        unmark(element);
+        return;
+      }
+      if (!isVisible(element, style)) {
+        unmark(element);
+        return;
+      }
+      if (originalMarkers.has(element)) return;
+      let target;
+      if (isCheckControl(element)) {
+        target = "check";
+      } else if (style.display === "inline") {
+        target = element.closest(TEXT_FLOW_SELECTOR) ? "inline" : "inline-box";
+      } else {
+        target = "block";
+      }
+      originalMarkers.set(element, {
+        target: element.getAttribute(TARGET_ATTRIBUTE),
+        icon: element.getAttribute(ICON_ATTRIBUTE)
+      });
+      markedElements.add(element);
+      element.setAttribute(TARGET_ATTRIBUTE, target);
+      if (isIconOnly(element)) element.setAttribute(ICON_ATTRIBUTE, "true");
+      else element.removeAttribute(ICON_ATTRIBUTE);
+    }
+    function scheduleBatch() {
+      if (batchFrame !== null) return;
+      batchFrame = window.requestAnimationFrame(() => {
+        batchFrame = null;
+        if (!isEnabled()) {
+          restore();
+          return;
+        }
+        const end = Math.min(pendingIndex + BATCH_SIZE, pendingElements.length);
+        while (pendingIndex < end) {
+          const element = pendingElements[pendingIndex];
+          pendingIndex += 1;
+          pendingSet.delete(element);
+          processElement(element);
+        }
+        if (pendingIndex < pendingElements.length) {
+          scheduleBatch();
+        } else {
+          pendingElements = [];
+          pendingIndex = 0;
+          pendingSet.clear();
+        }
+      });
+    }
+    function collectCandidates(root) {
+      const candidates = /* @__PURE__ */ new Set();
+      if (root.nodeType === Node.ELEMENT_NODE && root.matches(CANDIDATE_SELECTOR)) {
+        candidates.add(root);
+      }
+      const queryRoot = root;
+      if (typeof queryRoot.querySelectorAll === "function") {
+        queryRoot.querySelectorAll(CANDIDATE_SELECTOR).forEach((element) => candidates.add(element));
+      }
+      return [...candidates];
+    }
+    function update(root = document.body) {
+      if (!isEnabled()) {
+        restore();
+        return;
+      }
+      const candidates = collectCandidates(root);
+      const batchInProgress = batchFrame !== null || pendingIndex < pendingElements.length;
+      if (!batchInProgress && candidates.length <= BATCH_THRESHOLD) {
+        candidates.forEach(processElement);
+        return;
+      }
+      candidates.forEach((element) => {
+        if (pendingSet.has(element)) return;
+        pendingSet.add(element);
+        pendingElements.push(element);
+      });
+      scheduleBatch();
+    }
+    return { update, restore };
+  }
+  var INTERACTIVE_SELECTOR, POINTER_SCAN_SELECTOR, CANDIDATE_SELECTOR, TEXT_FLOW_SELECTOR, TARGET_ATTRIBUTE, ICON_ATTRIBUTE, WIDGET_SELECTOR, BATCH_THRESHOLD, BATCH_SIZE;
+  var init_motor_targets = __esm({
+    "src/features/motor-targets.ts"() {
+      "use strict";
+      init_config();
+      INTERACTIVE_SELECTOR = [
+        "a[href]",
+        "button",
+        'input:not([type="hidden"])',
+        "select",
+        "textarea",
+        "summary",
+        "label",
+        '[role="button"]',
+        '[role="link"]',
+        '[role="tab"]',
+        '[role="menuitem"]',
+        '[role="option"]',
+        '[role="switch"]',
+        '[role="checkbox"]',
+        '[role="radio"]',
+        '[tabindex]:not([tabindex="-1"])',
+        "[onclick]",
+        '[contenteditable="true"]'
+      ].join(", ");
+      POINTER_SCAN_SELECTOR = "div, span, li, img, svg, p, td, figure";
+      CANDIDATE_SELECTOR = `${INTERACTIVE_SELECTOR}, ${POINTER_SCAN_SELECTOR}`;
+      TEXT_FLOW_SELECTOR = "p, li, td, th, dd, blockquote, figcaption, h1, h2, h3, h4, h5, h6, label";
+      TARGET_ATTRIBUTE = "data-a11y-target";
+      ICON_ATTRIBUTE = "data-a11y-icon-target";
+      WIDGET_SELECTOR = `#${CONFIG.widgetId}`;
+      BATCH_THRESHOLD = 500;
+      BATCH_SIZE = 200;
+    }
+  });
+
   // src/features/dwell-click.ts
   function createDwellClick(getState2, doc = document, schedule = setTimeout, cancel = clearTimeout) {
     let enabled = false;
@@ -3553,7 +4102,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     function targetFromEvent(event) {
       const path = event.composedPath();
       if (path.some(
-        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR)
+        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR2)
       )) {
         return null;
       }
@@ -3617,13 +4166,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     }
     return { setEnabled };
   }
-  var CLICKABLE_SELECTOR, WIDGET_SELECTOR;
+  var CLICKABLE_SELECTOR, WIDGET_SELECTOR2;
   var init_dwell_click = __esm({
     "src/features/dwell-click.ts"() {
       "use strict";
       init_config();
       CLICKABLE_SELECTOR = 'a[href], button, [role="button"], [role="link"], [onclick]';
-      WIDGET_SELECTOR = `#${CONFIG.widgetId}`;
+      WIDGET_SELECTOR2 = `#${CONFIG.widgetId}`;
     }
   });
 
@@ -3632,21 +4181,65 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     let enabled = false;
     let lastTarget = null;
     let lastClickAt = 0;
+    let armedLink = null;
+    let armedIndicator = null;
+    let armedLinkAt = 0;
+    let armedTimer = null;
+    function clearArmedLink() {
+      armedIndicator?.removeAttribute(ARMED_LINK_ATTRIBUTE);
+      armedLink = null;
+      armedIndicator = null;
+      armedLinkAt = 0;
+      if (armedTimer !== null) {
+        doc.defaultView?.clearTimeout(armedTimer);
+        armedTimer = null;
+      }
+    }
     function onClick(event) {
       if (!enabled || !getState2().doubleClickProtection || event.detail === 0 || event.button !== 0)
         return;
       const path = event.composedPath();
       if (path.some(
-        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR2)
+        (part) => part instanceof Element && part.matches(WIDGET_SELECTOR3)
       )) {
+        clearArmedLink();
         return;
       }
       const source = path.find(
         (part) => part instanceof Element
       );
-      const target = source?.closest(CLICKABLE_SELECTOR2) ?? null;
-      if (!target || target.matches(":disabled, [aria-disabled='true']")) return;
+      const imageTarget = path.find(
+        (part) => part instanceof Element && part.tagName === "IMG"
+      ) ?? null;
+      const linkTarget = source?.closest(LINK_SELECTOR) ?? null;
+      const target = linkTarget ?? source?.closest(CLICKABLE_SELECTOR2) ?? imageTarget;
+      if (!target || target.matches(":disabled, [aria-disabled='true']")) {
+        clearArmedLink();
+        return;
+      }
       const now = Date.now();
+      const imageInteraction = !linkTarget && imageTarget !== null && !target.matches(BUTTON_CONTROL_SELECTOR);
+      if (linkTarget || imageInteraction) {
+        if (target === armedLink && now - armedLinkAt >= 0 && now - armedLinkAt < DOUBLE_CLICK_WINDOW) {
+          clearArmedLink();
+          return;
+        }
+        clearArmedLink();
+        armedLink = target;
+        armedLinkAt = now;
+        armedIndicator = target.tagName === "AREA" ? imageTarget ?? target : target;
+        armedIndicator.setAttribute(ARMED_LINK_ATTRIBUTE, "");
+        const view = doc.defaultView;
+        if (view) {
+          armedTimer = view.setTimeout(() => {
+            if (armedLink === target) clearArmedLink();
+          }, DOUBLE_CLICK_WINDOW);
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      clearArmedLink();
       if (target === lastTarget && now - lastClickAt >= 0 && now - lastClickAt < DOUBLE_CLICK_WINDOW) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -3663,18 +4256,22 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         doc.removeEventListener("click", onClick, true);
         lastTarget = null;
         lastClickAt = 0;
+        clearArmedLink();
       }
     }
     return { setEnabled };
   }
-  var CLICKABLE_SELECTOR2, WIDGET_SELECTOR2, DOUBLE_CLICK_WINDOW;
+  var CLICKABLE_SELECTOR2, LINK_SELECTOR, BUTTON_CONTROL_SELECTOR, WIDGET_SELECTOR3, DOUBLE_CLICK_WINDOW, ARMED_LINK_ATTRIBUTE;
   var init_click_guard = __esm({
     "src/features/click-guard.ts"() {
       "use strict";
       init_config();
       CLICKABLE_SELECTOR2 = 'a[href], button, input, select, textarea, [role="button"], [role="link"], [onclick]';
-      WIDGET_SELECTOR2 = `#${CONFIG.widgetId}`;
-      DOUBLE_CLICK_WINDOW = 500;
+      LINK_SELECTOR = 'a[href], area[href], [role="link"]';
+      BUTTON_CONTROL_SELECTOR = "button, input, select, textarea, [role='button']";
+      WIDGET_SELECTOR3 = `#${CONFIG.widgetId}`;
+      DOUBLE_CLICK_WINDOW = 1200;
+      ARMED_LINK_ATTRIBUTE = "data-a11y-double-click-armed";
     }
   });
 
@@ -4433,9 +5030,16 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       :host([data-target-spacing]) :is(button, input, select, textarea, [role="button"]) {
         margin: 0.25em !important;
       }
-      :host([data-large-targets]) :is(a, button, input, select, textarea, [role="button"], [role="link"], [onclick]) {
-        min-height: 48px !important;
-        min-width: 48px !important;
+      :host([data-large-targets]) :is(button, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea, [role="button"], [onclick]):not(a[href]):not([role="link"]) {
+        box-sizing: border-box !important;
+        min-block-size: 48px !important;
+        min-inline-size: 48px !important;
+        touch-action: manipulation !important;
+      }
+      :host([data-large-targets]) :is(a[href], [role="link"]) {
+        padding-block: max(0.75em, 12px) !important;
+        padding-inline: max(0.5em, 8px) !important;
+        touch-action: manipulation !important;
       }
 
       *, *::before, *::after {
@@ -4448,10 +5052,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       }
 
       .wrapper {
-        position: fixed;
-        bottom: 20px;
-        left: 20px;
+        position: absolute;
         z-index: 999999;
+        pointer-events: none;
+      }
+      .trigger-btn,
+      .panel {
+        pointer-events: auto;
       }
 
       :host([data-reduced-motion]) *,
@@ -5447,6 +6054,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         }
       }
 
+      @media (max-width: 768px) {
+        .panel {
+          width: min(380px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+          max-height: min(80dvh, calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+        }
+      }
+
       :host([data-dark-theme]) {
         --panel-neutral-text: #fff;
         color: #f1f5f9;
@@ -5833,7 +6447,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
 
             <nav class="tabs" role="tablist" data-i18n-label="settingsCategories" aria-label="${t2("settingsCategories")}">
               <button class="tab" role="tab" aria-selected="false" aria-controls="tab-display" id="btn-display" tabindex="-1" data-i18n="display">${t2("display")}</button>
-              <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-reading" id="btn-reading" data-i18n="readingAids">${t2("readingAids")}</button>
+              <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-reading" id="btn-reading" tabindex="0" data-i18n="readingAids">${t2("readingAids")}</button>
             </nav>
 
             <div class="tab-panel hidden" id="simple-profile-options">
@@ -5854,8 +6468,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
                 <button class="profile-btn" data-profile="kognitiv" aria-pressed="${state2.profile === "kognitiv"}" data-i18n-label="cognitive" aria-label="${t2("cognitive")}">
                   <span class="profile-icon">💡</span><span class="profile-name" data-i18n="cognitive">${t2("cognitive")}</span>
                 </button>
-                <button class="profile-btn" data-profile="epilepsie" aria-pressed="${state2.profile === "epilepsie"}" data-i18n-label="epilepsy" aria-label="${t2("epilepsy")}">
-                  <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="epilepsy">${t2("epilepsy")}</span>
+                <button class="profile-btn" data-profile="epilepsie" aria-pressed="${state2.profile === "epilepsie"}" data-i18n-label="reduceMotionProfile" aria-label="${t2("reduceMotionProfile")}">
+                  <span class="profile-icon">⚡</span><span class="profile-name" data-i18n="reduceMotionProfile">${t2("reduceMotionProfile")}</span>
                 </button>
               </div>
               ${toggleRow(state2, t2, { labelKey: "largeTargets", setting: "largeTargets", ariaKey: "largeTargets" })}
@@ -5904,7 +6518,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
             </div>
 
             <div class="tab-panel" id="tab-reading" role="tabpanel" aria-labelledby="btn-reading">
-              <details class="profile-disclosure" data-profile-settings="general" open>
+              <details class="profile-disclosure" data-profile-settings="general">
                 <summary data-i18n="generalReadingAids">${t2("generalReadingAids")}</summary>
                 <div class="profile-settings-content reading-aids-grid">
                   <div class="section-label" data-i18n="reading">${t2("reading")}</div>
@@ -6177,6 +6791,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
   // src/ui/controls.ts
   function setupControls(ctx, hooks) {
     const { shadow } = ctx;
+    function markProfileCustom() {
+      if (getState().profile !== null) setSetting("profile", null);
+    }
     const searchInput = shadow.querySelector("#settings-search");
     const searchEmpty = shadow.querySelector(
       "#settings-search-empty"
@@ -6348,18 +6965,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           }
           state2.profile = state2.profile === profile ? null : profile;
         }
-        let scrollTarget = null;
         shadow.querySelectorAll("[data-profile-settings]").forEach((details) => {
-          details.toggleAttribute(
-            "open",
-            details.dataset.profileSettings === "general" || state2.profile === profile && details.dataset.profileSettings === profile
-          );
-          if (details.hasAttribute("open")) scrollTarget = details;
+          details.toggleAttribute("open", false);
         });
         hooks.applyChange();
         hooks.onProfileChange(profileName, state2.profile === profile);
-        if (preset && state2.profile === profile)
-          hooks.onPresetApplied(scrollTarget);
+        if (preset && state2.profile === profile) hooks.onPresetApplied(null);
       });
     });
     shadow.querySelector("#reset-all")?.addEventListener("click", hooks.onReset);
@@ -6383,6 +6994,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         const value = button.dataset.contrast;
         if (value === "normal" || value === "dark" || value === "light" || value === "high") {
           setSetting("contrast", value);
+          markProfileCustom();
           hooks.applyChange();
         }
       });
@@ -6401,6 +7013,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         else if (action === "down")
           setSetting(key, Math.max(current - limits.step, limits.min));
         else return;
+        markProfileCustom();
         hooks.applyChange();
       });
     });
@@ -6423,6 +7036,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         } else {
           return;
         }
+        markProfileCustom();
         hooks.applyChange();
       });
     });
@@ -6431,6 +7045,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         const value = button.dataset.align;
         if (value === "standard" || value === "left" || value === "center") {
           setSetting("textAlign", value);
+          markProfileCustom();
           hooks.applyChange();
         }
       });
@@ -6453,6 +7068,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           setSetting("widgetPositionX", null);
           setSetting("widgetPositionY", null);
         }
+        markProfileCustom();
         if (key === "pomodoroMinutes" || key === "pomodoroSeconds" || key === "breakMinutes" || key === "breakSeconds") {
           hooks.onTimerSettingChange();
         }
@@ -6468,6 +7084,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         const key = button.dataset.toggle;
         if (!key) return;
         toggleBooleanSetting(key);
+        markProfileCustom();
         if (key === "timerSound") hooks.onTimerSoundChange();
         if (key === "readingRuler" && !getState().readingRuler)
           setSetting("focusMode", false);
@@ -6560,9 +7177,13 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       throw new Error(`Accessibility widget element missing: ${selector}`);
     return element;
   }
-  function syncWidgetPosition(host, wrapper, panel, position, x = null, y = null) {
-    let atTop = position.startsWith("top");
-    let atRight = position.endsWith("right");
+  function syncWidgetPosition(host, wrapper, panel, position, x = null, y = null, offsetX = CONFIG.offsetX, offsetY = CONFIG.offsetY) {
+    let opensDown = position.startsWith("top");
+    let opensRight = position.endsWith("left");
+    host.style.top = "0";
+    host.style.right = "0";
+    host.style.bottom = "0";
+    host.style.left = "0";
     if (x !== null && y !== null) {
       const bounds = wrapper.getBoundingClientRect();
       const left = Math.round(
@@ -6571,37 +7192,28 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       const top = Math.round(
         Math.min(1, Math.max(0, y)) * Math.max(0, window.innerHeight - bounds.height)
       );
-      atTop = top + bounds.height / 2 >= window.innerHeight / 2;
-      atRight = left + bounds.width / 2 >= window.innerWidth / 2;
-      for (const element of [host, wrapper]) {
-        element.style.top = `${top}px`;
-        element.style.bottom = "";
-        element.style.left = `${left}px`;
-        element.style.right = "";
-      }
-      panel.style.top = atTop ? "" : "70px";
-      panel.style.bottom = atTop ? "70px" : "";
-      panel.style.left = atRight ? "" : "0";
-      panel.style.right = atRight ? "0" : "";
-      return;
+      opensDown = top + bounds.height / 2 < window.innerHeight / 2;
+      opensRight = left + bounds.width / 2 < window.innerWidth / 2;
+      wrapper.style.top = `${top}px`;
+      wrapper.style.bottom = "";
+      wrapper.style.left = `${left}px`;
+      wrapper.style.right = "";
+    } else {
+      wrapper.style.top = opensDown ? `${offsetY}px` : "";
+      wrapper.style.bottom = opensDown ? "" : `${offsetY}px`;
+      wrapper.style.left = opensRight ? `${offsetX}px` : "";
+      wrapper.style.right = opensRight ? "" : `${offsetX}px`;
     }
-    for (const element of [host, wrapper]) {
-      element.style.top = atTop ? "20px" : "";
-      element.style.bottom = atTop ? "" : "20px";
-      element.style.left = atRight ? "" : "20px";
-      element.style.right = atRight ? "20px" : "";
-    }
-    panel.style.top = atTop ? "70px" : "";
-    panel.style.bottom = atTop ? "" : "70px";
-    panel.style.left = atRight ? "" : "0";
-    panel.style.right = atRight ? "0" : "";
+    panel.style.top = opensDown ? "70px" : "";
+    panel.style.bottom = opensDown ? "" : "70px";
+    panel.style.left = opensRight ? "0" : "";
+    panel.style.right = opensRight ? "" : "0";
   }
   function createWidget(globalStyles, motion) {
     document.getElementById(CONFIG.widgetId)?.remove();
-    const originalDocumentLanguage = document.documentElement.getAttribute("lang");
     const host = document.createElement("div");
     host.id = CONFIG.widgetId;
-    host.style.cssText = "position:fixed;bottom:20px;left:20px;z-index:999999;";
+    host.style.cssText = `position:fixed;inset:0;z-index:${CONFIG.zIndex};pointer-events:none;`;
     host.toggleAttribute("data-reduced-motion", motion.shouldReduceMotion());
     document.body.appendChild(host);
     const shadow = host.attachShadow({ mode: "open" });
@@ -6676,6 +7288,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       t2
     );
     const bionic = createBionicReading();
+    const motorTargets = createMotorTargets(getState);
     const collapsible = createCollapsibleParagraphs(getState);
     const outline = createPageOutline(
       get(shadow, "#page-outline"),
@@ -6685,8 +7298,10 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
     const dynamic = createDynamicContent({
       getState,
       motion,
+      textAdjustments: { applyDynamic: globalStyles.applyDynamic },
       bionic,
       collapsible,
+      motorTargets,
       outline,
       readingTime
     });
@@ -6737,7 +7352,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         panel,
         getState().widgetPosition,
         getState().widgetPositionX,
-        getState().widgetPositionY
+        getState().widgetPositionY,
+        CONFIG.offsetX,
+        CONFIG.offsetY
       );
       host.toggleAttribute("data-large-cursor", getState().largeCursor);
       host.toggleAttribute("data-strong-focus-ring", getState().strongFocusRing);
@@ -6822,7 +7439,6 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
           profileStatus.classList.remove("visible");
         }
         host.lang = current;
-        setDocumentLanguage(current);
         applyTranslations(shadow, current);
         updateSpeechVoiceOptions();
         updateLanguageOptions(languageSelect, getState(), current, t2);
@@ -6842,16 +7458,11 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         readingTime.resetScope();
         host.lang = language();
         shadow.querySelectorAll("[data-profile-settings]").forEach((details) => {
-          details.open = details.dataset.profileSettings === "general";
+          details.open = false;
         });
         tabs.switchTab("btn-reading");
         applyTranslations(shadow, language());
         syncUI();
-        if (originalDocumentLanguage === null) {
-          document.documentElement.removeAttribute("lang");
-        } else {
-          document.documentElement.setAttribute("lang", originalDocumentLanguage);
-        }
         refreshDynamicText();
         ctx.save();
       },
@@ -6943,7 +7554,9 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         panel,
         getState().widgetPosition,
         maxLeft ? left / maxLeft : 0,
-        maxTop ? top / maxTop : 0
+        maxTop ? top / maxTop : 0,
+        CONFIG.offsetX,
+        CONFIG.offsetY
       );
     });
     function finishWidgetDrag(event) {
@@ -7005,7 +7618,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && shadow.activeElement === first) {
+      if (event.shiftKey && (shadow.activeElement === first || shadow.activeElement === panel)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && shadow.activeElement === last) {
@@ -7123,6 +7736,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       init_dynamic_content();
       init_focus_mode();
       init_keyboard_navigation();
+      init_motor_targets();
       init_dwell_click();
       init_click_guard();
       init_pomodoro();
@@ -7151,7 +7765,12 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       init_text_adjustments();
       init_i18n();
       init_widget2();
+      var initializationKey = /* @__PURE__ */ Symbol.for(
+        "projekt-ansichtssache.accessibility-widget.initialized"
+      );
       function init() {
+        const initializedWindow = window;
+        if (initializedWindow[initializationKey]) return;
         loadState();
         const translator = (key, params) => t(key, params, detectLanguage(getState().language));
         const motion = createMotionReduction(
@@ -7171,6 +7790,7 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         }
         globalStyles.apply();
         createWidget(globalStyles, motion);
+        initializedWindow[initializationKey] = true;
       }
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init, { once: true });
