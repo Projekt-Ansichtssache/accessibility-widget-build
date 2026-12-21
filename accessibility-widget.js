@@ -6411,7 +6411,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
       });
       const tooltip = button.querySelector("[role='tooltip']");
       button.addEventListener("pointerleave", (event) => {
-        if (event.relatedTarget && tooltip?.contains(event.relatedTarget)) return;
+        if (event.relatedTarget && tooltip?.contains(event.relatedTarget))
+          return;
         hovered = false;
         render();
       });
@@ -6436,7 +6437,8 @@ body.a11y-collapse-long ${EXCLUDE} p.a11y-collapsible:focus-visible {
         button.dataset.tooltipOpen = "false";
       });
       button.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || button.dataset.tooltipOpen !== "true") return;
+        if (event.key !== "Escape" || button.dataset.tooltipOpen !== "true")
+          return;
         dismissed = true;
         button.dataset.tooltipOpen = "false";
         event.preventDefault();
