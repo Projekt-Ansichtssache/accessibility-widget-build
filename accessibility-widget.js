@@ -1469,7 +1469,7 @@
           targetSpacing: true,
           largeTargets: true,
           doubleClickProtection: true,
-          reduceDistractions: true,
+          reduceDistractions: false,
           closeOnOutsideClick: false,
           lineHeight: 130
         },
