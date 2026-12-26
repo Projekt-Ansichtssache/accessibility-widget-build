@@ -1413,6 +1413,8 @@
           headingHighlight: true,
           readingFont: "atkinson",
           constrainLineWidth: true,
+          keyboardNavigation: true,
+          largeCursor: true,
           strongFocusRing: true,
           targetSpacing: true,
           largeTargets: true
@@ -1465,6 +1467,8 @@
           calmNotifications: true
         },
         motor: {
+          keyboardNavigation: true,
+          largeCursor: true,
           strongFocusRing: true,
           targetSpacing: true,
           largeTargets: true,
